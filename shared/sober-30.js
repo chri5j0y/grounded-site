@@ -28,7 +28,7 @@
    "day": 1,
    "title": "Day One",
    "mins": 1,
-   "blurb": "Welcome. Today is enough, and Chris's rule of thumb: 80, 10, 10.",
+   "blurb": "Welcome. Today is enough, and a simple rule of thumb: 80, 10, 10.",
    "arc": "basics",
    "audio": "sober30",
    "voice": "brian",
@@ -98,7 +98,7 @@
        3
       ]
      },
-     "say": "Chris, one of Grounded's founders, keeps a rule of thumb: eighty, ten, ten. Most of your attention goes to today. A little goes to how far you have come. And a little looks ahead."
+     "say": "Here is a simple rule of thumb: eighty, ten, ten. Most of your attention goes to today. A little goes to how far you have come. And a little looks ahead."
     },
     {
      "k": "big",
@@ -981,7 +981,7 @@
      "eyebrow": "Early Days, Day 11",
      "h": "Write It Out",
      "sub": "Spirit and feelings: on the page.",
-     "say": "Day 11 is about writing, one of Chris's own tools. Settle in, and take one easy breath.",
+     "say": "Day 11 is about writing, one of the strongest tools we know. Settle in, and take one easy breath.",
      "cue": {
       "p": {
        "1": 2
@@ -992,7 +992,7 @@
      "k": "big",
      "h": "Feelings move on paper.",
      "sub": "A few honest minutes.",
-     "say": "Chris writes when feelings get heavy. He says he can literally write it out. Write fast, for your eyes only, and let the words go where they want."
+     "say": "Writing helps when feelings get heavy. You can literally write it out. Write fast, for your eyes only, and let the words go where they want."
     },
     {
      "k": "big",
@@ -1083,7 +1083,7 @@
      "k": "big",
      "h": "Move it out.",
      "sub": "A walk is a great place to start.",
-     "say": "Movement helps the brain heal, lifts mood, and eases cravings. Chris walks every day. Start where you are, at an easy pace, outside if you can."
+     "say": "Movement helps the brain heal, lifts mood, and eases cravings. The Grounded team loves a daily walk. Start where you are, at an easy pace, outside if you can."
     },
     {
      "k": "big",
@@ -8537,7 +8537,7 @@
 };
   // Where the site lives, from this script's own address, so the apps (/oak/, /birch/, /sequoia/) and the page share one path.
   var ROOT = (function () { try { var s = document.currentScript && document.currentScript.src; if (s) return new URL('..', s).href.replace(/\/$/, ''); } catch (e) {} return location.origin; })();
-  var READ = '/read.js?v=c030', LEARN = '/shared/gg-learn.js?v=c234';
+  var READ = '/read.js?v=c030', LEARN = '/shared/gg-learn.js?v=c242';
   var ACC = '#4E7D6A';
   var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   function need(src, test) { return new Promise(function (ok) { if (test()) return ok(); var s = document.createElement('script'); s.src = ROOT + src; s.onload = s.onerror = function () { ok(); }; document.head.appendChild(s); }); }

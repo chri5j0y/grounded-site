@@ -36,7 +36,7 @@ const FB = {
     {id: 'sequoia', name: 'Sequoia', color: '#7A2E1C', tagline: 'A long life, still growing.', line: 'Built for older adults, 60 and up.'},
     {id: 'willow', name: 'Willow', color: '#5D5A6E', tagline: 'Held gently, all the way home.', line: 'For the person in hospice and the people who love them.'},
     {id: 'grove', name: 'The Grove', color: '#223829', tagline: 'All ages. All stages. Growing together.', line: 'Built for families, faith communities, small groups, and teams.'},
-    {id: 'marriage', name: 'Heartwood', mark: 'heartwood/mark.svg', color: '#3F5F86', tagline: 'Your private app for the two of you, with Before the Vows and After the Vows: a place to talk, grow, and keep growing.', line: 'For every couple Chris and Kayti marry. Everything stays on your device.', url: 'growwithgrounded.com/heartwood', always: true},
+    {id: 'marriage', name: 'Heartwood', mark: 'heartwood/mark.svg', color: '#3F5F86', tagline: 'Your private app for the two of you, with Before the Vows and After the Vows: a place to talk, grow, and keep growing.', line: 'For every couple we marry. Everything stays on your device.', url: 'growwithgrounded.com/heartwood', always: true},
     {id: 'field', name: 'Grounded Field Guide', mark: 'shared/marks/fieldguide.svg', color: '#2E2118', tagline: 'Every Grounded tool and guide, in one place.', line: 'For chaplains, pastors, teachers, school counselors, and parents.', url: 'growwithgrounded.com/field-guide'}
   ],
   messages: [],

@@ -57,7 +57,7 @@
       { id: 'books', title: 'Books', desc: 'In the End, our first book: forty stories from the bedside', href: HOME + '/books.html', icon: pic('/shared/books/in-the-end-cover-600.webp'), bg: '#E6E3EE' } // BLD 1031
     ] },
     { name: 'Companion Apps', items: [
-      { id: 'heartwood', title: 'Heartwood', desc: 'For couples: the app every couple Chris and Kayti marry receives', href: HOME + '/heartwood/', icon: pic('/shared/heroes/p/site-menu-tile-heartwood-tile.webp'), bg: '#E3EAF2' },
+      { id: 'heartwood', title: 'Heartwood', desc: 'For couples: the app every couple we marry receives', href: HOME + '/heartwood/', icon: pic('/shared/heroes/p/site-menu-tile-heartwood-tile.webp'), bg: '#E3EAF2' },
       { id: 'willow', title: 'Willow', desc: 'For the last season of life, and the people who love them', href: HOME + '/willow/', icon: pic('/shared/heroes/p/site-menu-tile-willow-tile.webp'), bg: '#E8ECDD' }
     ] },
     { name: 'For a Farewell', items: [
@@ -496,7 +496,7 @@
     if (window.GGSearch && window.GGSearch.attach) return Promise.resolve(window.GGSearch);
     if (loading) return loading;
     loading = new Promise(function (ok) {
-      var s = document.createElement('script'); s.src = base + '/search.js?v=c234';
+      var s = document.createElement('script'); s.src = base + '/search.js?v=c242';
       s.onload = function () { ok(window.GGSearch); }; s.onerror = function () { loading = null; ok(null); };
       document.body.appendChild(s);
     });

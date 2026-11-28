@@ -290,7 +290,7 @@
   /* ---------- the Take-Home Sheet as a designed one-page PDF (GWG BLD 782) ----------
      ggTakeHomePdf(n, art) returns a PDF Blob: the app's painting across the top (baked into a JPEG with its mark and a
      soft shade, art.hero), the visit in words and light, the plan, Bring It Home and Meet the app QR codes, help lines,
-     and Who We Are with Chris and Kayti's photos (art.pics). n is the model from GGPrint.takeHomeModel. Text shrinks a
+     and Who We Are with the Grounded mark (art.mark). n is the model from GGPrint.takeHomeModel. Text shrinks a
      little at a time until everything fits on one page. ggPdfImage(url, w, h, o) makes the JPEGs it needs. */
   function jpegFrom(canvas, q) {
     var b64 = canvas.toDataURL('image/jpeg', q || 0.86).split(',')[1], bin = atob(b64);
@@ -435,7 +435,7 @@
       // Who We Are
       R(0, WHO_B, PW, WHO_T - WHO_B, DEEP); R(0, WHO_T - 1, PW, 1, RULE);
       var wx = X0;
-      if (art.pics) { ops.push('q ' + circ(X0 + 22, (WHO_T + WHO_B) / 2 + 6, 22) + ' W n 44 0 0 44 ' + X0 + ' ' + ((WHO_T + WHO_B) / 2 - 16) + ' cm /Im2 Do Q'); ops.push('q ' + circ(X0 + 56, (WHO_T + WHO_B) / 2 - 10, 22) + ' W n 44 0 0 44 ' + (X0 + 34) + ' ' + ((WHO_T + WHO_B) / 2 - 32) + ' cm /Im3 Do Q'); ops.push('1 0.988 0.965 RG 2 w ' + circ(X0 + 56, (WHO_T + WHO_B) / 2 - 10, 22) + ' S'); wx = X0 + 96; }
+      if (art.mark) { ops.push('q 46 0 0 46 ' + X0 + ' ' + ((WHO_T + WHO_B) / 2 - 23) + ' cm /Im2 Do Q'); wx = X0 + 64; }
       var who = n.who, wy = WHO_T - 24;
       T(who.h, wx, wy, 'F4', 14, GOLD); wy -= 14;
       wrap(text(who.p), 9, false, XR - wx).forEach(function (l) { T(l, wx, wy, 'F1', 9, INK); wy -= 11.6; });
@@ -451,7 +451,7 @@
     var cat = add(''), pgs = add('');
     var fonts = [['F1', 'Helvetica'], ['F2', 'Helvetica-Bold'], ['F3', 'Helvetica-Oblique'], ['F4', 'Times-Bold'], ['F5', 'Times-Italic']].map(function (f) { return '/' + f[0] + ' ' + add('<< /Type /Font /Subtype /Type1 /BaseFont /' + f[1] + ' /Encoding /WinAnsiEncoding >>') + ' 0 R'; }).join(' ');
     var xo = [];
-    [['Im1', art.hero], ['Im2', art.pics && art.pics[0]], ['Im3', art.pics && art.pics[1]]].forEach(function (x) {
+    [['Im1', art.hero], ['Im2', art.mark]].forEach(function (x) {
       if (!x[1]) return;
       var id = add('<< /Type /XObject /Subtype /Image /Width ' + x[1].w + ' /Height ' + x[1].h + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + x[1].data.length + ' >>\nstream\n' + x[1].data + '\nendstream');
       xo.push('/' + x[0] + ' ' + id + ' 0 R');

@@ -34,7 +34,7 @@
     { title: 'Willow', sub: 'For hospice: the person, and the people who love them. Faith cards, 22 When Life Changes guides, readings', href: '/willow/', keys: 'when life changes guides hard talks end of life dying hospice palliative caregiver family vigil doula chaplain last days readings prayers faith' },
     { title: 'Obituary Helper', sub: 'For families: guided questions and three drafts, a Death Notice, a Newspaper Obituary, and an Online Obituary', href: '/obituary-helper.html', keys: 'obituary obituaries obit death notice newspaper online memorial write writing died death funeral family survived by preceded in death' },
     { title: 'Planning a Farewell', sub: 'For families: a checklist for the first hours, the first days, the service, and after', href: '/planning-a-farewell.html', keys: 'funeral planning plan checklist what to do after death who to call someone died death certificate certificates funeral home arrangements burial cremation memorial service hospice after a death' },
-    { title: 'Heartwood', sub: 'For couples: the private app every couple Chris and Kayti marry receives, with Before the Vows and After the Vows. See a sample', href: '/heartwood/', keys: 'heartwood app couple couples engaged engagement fiance fiancee newlywed newly married marriage married wedding marriage prep relationship check-in' },
+    { title: 'Heartwood', sub: 'For couples: the private app every couple we marry receives, with Before the Vows and After the Vows. See a sample', href: '/heartwood/', keys: 'heartwood app couple couples engaged engagement fiance fiancee newlywed newly married marriage married wedding marriage prep relationship check-in' },
     { title: 'Before the Vows', sub: 'In Heartwood: each of you answers privately, then Strengths and Growing Edges and Talk About This show where you stand together', href: '/heartwood/', keys: 'before the vows engaged engagement questions inventory strengths growing edges talk about this couple' },
     { title: 'After the Vows', sub: 'In Heartwood, after your wedding: Practices for Two, the Monthly Check-in for Two, and the First-Year Check-in', href: '/heartwood/', keys: 'after the vows newlywed newlyweds newly married married couple first year anniversary monthly check-in check in' },
     { title: 'Practices for Two', sub: 'Quiet, simple practices for closeness, in Heartwood', href: '/heartwood/', keys: 'practices for two couple couples closeness connection breathing together eye contact hug walk evening check-in marriage' },
@@ -239,7 +239,7 @@
     ITEMS = [];
     WAIT.forEach(function (el) { el.textContent = 'Getting everything ready...'; });
     loading = Promise.all([
-      load('/maple/guides.js?v=c197'), load('/aspen/guides.js?v=c197'), load('/pine/guides.js?v=c234'), load('/birch/guides.js?v=c234'), load('/oak/guides.js?v=c234'), load('/sequoia/guides.js?v=c234'), load('/willow/guides.js?v=c183'), load('/grove/guides.js?v=c197'), loadGrove(), loadBooks()
+      load('/maple/guides.js?v=c197'), load('/aspen/guides.js?v=c197'), load('/pine/guides.js?v=c234'), load('/birch/guides.js?v=c234'), load('/oak/guides.js?v=c242'), load('/sequoia/guides.js?v=c234'), load('/willow/guides.js?v=c183'), load('/grove/guides.js?v=c197'), loadGrove(), loadBooks()
     ]).then(function () {
       TOOLS.forEach(function (t) { add({ type: 'tool', title: t.title, sub: t.sub, keys: t.keys, href: t.href }); });
       PAGES.forEach(function (t) { add({ type: 'page', title: t.title, sub: t.sub, keys: t.keys, href: t.href }); });

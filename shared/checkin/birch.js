@@ -49,7 +49,7 @@
   var FILES = [
     '/shared/gg-parts.js?v=c212',
     '/birch/checkin.js?v=b929',
-    '/birch/practices.js?v=c209',
+    '/birch/practices.js?v=c242',
     '/shared/gg-life.js?v=c197',
     '/shared/gg-life-kit.js?v=b888',
     '/shared/practice-rhythm.js?v=c209',

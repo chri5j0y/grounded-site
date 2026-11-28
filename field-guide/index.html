@@ -674,17 +674,17 @@ body.cd-noscroll{overflow:hidden;}
 <script src="../shared/gg-app.js?v=c007"></script>
 <script src="../shared/gg-backup.js?v=c140"></script>
 <script src="../shared/gg-filelock.js?v=b766"></script>
-<script src="../shared/gg-pdf.js?v=b803"></script>
+<script src="../shared/gg-pdf.js?v=c242"></script>
 <script src="../shared/gg-bridge.js?v=b782"></script>
 <script src="../read.js?v=c030"></script>
 <script src="../shared/gg-sources.js?v=c220"></script>
-<script src="../shared/gg-learn.js?v=c234"></script>
+<script src="../shared/gg-learn.js?v=c242"></script>
 <script src="../shared/gg-parts.js?v=c212"></script>
-<script src="../shared/gg-print.js?v=c228"></script>
+<script src="../shared/gg-print.js?v=c242"></script>
 <script src="../shared/grove-scene.js?v=b929"></script>
 <script src="../shared/gg-grove-row.js?v=b907"></script>
 <script src="qr.js?v=b862"></script>
-<script src="share.js?v=c238"></script>
+<script src="share.js?v=c242"></script>
 <script src="share-studio.js?v=c211"></script>
 <script src="../shared/gg-listen.js?v=b817"></script>
 <script src="../shared/gg-readings.js?v=c210"></script>
@@ -701,7 +701,7 @@ body.cd-noscroll{overflow:hidden;}
 <script src="member-acct.js?v=b950"></script>
 <script src="../shared/gg-live.js?v=c184"></script>
 <script src="live-fg.js?v=c184"></script>
-<script src="../shared/gg-stories.js?v=c234"></script>
+<script src="../shared/gg-stories.js?v=c242"></script>
 <script src="vault.js?v=c228"></script>
 <script src="offline.js?v=b798"></script>
 <script>
@@ -1031,7 +1031,7 @@ async function handleLock(mode){
   } catch(e){
     // A Supporter code opens Grounded Stories only (BLD 785): say so kindly and point the way.
     if ((mode === 'access' || mode === 'renew') && !(e && e.message === 'ended') && await fgStoriesCode(($('#l1') || {}).value || '')){ m.innerHTML = 'That code opens Grounded Stories. <a href="../stories.html">Open Grounded Stories</a> and enter it there.'; return; }
-    m.textContent = e && e.message === 'ended' ? 'That access code has ended. Reach out for a new one.' : (mode !== 'create') ? "That access code didn't work. Check with Chris." : 'Something went wrong. Please try again.';
+    m.textContent = e && e.message === 'ended' ? 'That access code has ended. Reach out for a new one.' : (mode !== 'create') ? "That access code didn't work. Check with a Founder." : 'Something went wrong. Please try again.';
   }
 }
 // True when a code opens Grounded Stories (stories/data.js, loaded only when needed). Nothing is kept.
@@ -1566,7 +1566,7 @@ function vTraining(){
   const wel = `  <div class="card"><p class="purpose">${esc(T.welcome)}</p></div>
   <div class="card"><h3>Our Values</h3>${T.values.map(v => `<p style="margin-top:10px"><b style="font-family:'Cormorant Garamond',serif;font-size:21px">${esc(v[0])}</b><br><span class="muted">${esc(v[1])}</span></p>`).join('')}</div>`, core = `  <div class="card"><h3>Core Skills</h3><ul class="checklist" style="margin-top:8px">${T.competencies.map(x => `<li>${icon('check')}<span>${esc(x)}</span></li>`).join('')}</ul></div>`, lev = `  <div class="card"><h3>Three levels for every service</h3><div class="lv" style="margin-top:10px">${T.levels.map(l => `<div><b>${esc(l[0])}</b><p class="muted" style="font-size:15px;margin-top:4px">${esc(l[1])}</p></div>`).join('')}</div>
    <h4 style="margin-top:18px">My progress</h4><div style="overflow-x:auto"><table class="prog-table"><tr><th>Service</th>${T.levels.map(l => `<th>${esc(l[0])}</th>`).join('')}<th>Signed off by</th></tr>
-   ${svcs.map(([k,l]) => `<tr><td>${l}</td>${T.levels.map((lv,i) => `<td><input type="checkbox" aria-label="${l} ${lv[0]}" data-tp="${k}_${i}" ${P[k+'_'+i]?'checked':''}></td>`).join('')}<td><input type="text" data-tp="${k}_by" value="${esc(P[k+'_by']||'')}" style="min-width:120px;padding:8px"></td></tr>`).join('')}</table></div></div>`, scen = `  <div class="card"><h3>Practice Scenarios</h3><p class="muted">Role-play these with Chris or another practitioner. Swap roles, then talk about what you noticed.</p>${T.scenarios.map((s,i) => `<p style="margin-top:12px"><b>${i+1}. ${esc(s[0])}.</b> ${esc(s[1])}</p>`).join('')}</div>`, agr = `  <div class="card"><h3>Practitioner Agreement</h3><ul class="checklist" style="margin-top:8px">${T.agreement.map(x => `<li>${icon('check')}<span>${esc(x)}</span></li>`).join('')}</ul>
+   ${svcs.map(([k,l]) => `<tr><td>${l}</td>${T.levels.map((lv,i) => `<td><input type="checkbox" aria-label="${l} ${lv[0]}" data-tp="${k}_${i}" ${P[k+'_'+i]?'checked':''}></td>`).join('')}<td><input type="text" data-tp="${k}_by" value="${esc(P[k+'_by']||'')}" style="min-width:120px;padding:8px"></td></tr>`).join('')}</table></div></div>`, scen = `  <div class="card"><h3>Practice Scenarios</h3><p class="muted">Role-play these with a Founder or another practitioner. Swap roles, then talk about what you noticed.</p>${T.scenarios.map((s,i) => `<p style="margin-top:12px"><b>${i+1}. ${esc(s[0])}.</b> ${esc(s[1])}</p>`).join('')}</div>`, agr = `  <div class="card"><h3>Practitioner Agreement</h3><ul class="checklist" style="margin-top:8px">${T.agreement.map(x => `<li>${icon('check')}<span>${esc(x)}</span></li>`).join('')}</ul>
    ${DATA.training.agreed ? `<p class="pill sage" style="margin-top:10px">Agreed ${nice(DATA.training.agreed)}</p>` : `<label class="cb"><input type="checkbox" data-act-cb="agree"> I have read and agree to the practitioner agreement.</label>`}
    <div class="row" style="margin-top:12px"><button class="btn btn-line" data-act="print-agreement">${icon('print')} Save or Print Agreement to Sign</button><button class="btn btn-line" data-act="print-cert">${icon('print')} Save or Print Certificate</button></div></div>`;
   const ticks = svcs.reduce((n, [k]) => n + T.levels.filter((lv, i) => P[k + '_' + i]).length, 0), tAll = svcs.length * T.levels.length;
@@ -1574,7 +1574,7 @@ function vTraining(){
     {k: 'welcome', title: 'Welcome and Our Values', desc: 'A welcome, and the values Grounded holds.', n: T.values.length + (T.values.length === 1 ? ' value' : ' values')},
     {k: 'core', title: 'Core Skills', desc: 'The skills every Grounded practitioner grows.', n: T.competencies.length + (T.competencies.length === 1 ? ' skill' : ' skills')},
     {k: 'levels', title: 'Three Levels and My Progress', desc: 'Three levels for every service, and a place to check off each one.', n: ticks + ' of ' + tAll + ' checked'},
-    {k: 'scen', title: 'Practice Scenarios', desc: 'Role-plays to practice with Chris or another practitioner.', n: T.scenarios.length + (T.scenarios.length === 1 ? ' scenario' : ' scenarios')},
+    {k: 'scen', title: 'Practice Scenarios', desc: 'Role-plays to practice with a Founder or another practitioner.', n: T.scenarios.length + (T.scenarios.length === 1 ? ' scenario' : ' scenarios')},
     {k: 'agree', title: 'Practitioner Agreement', desc: 'Read it, agree, and save or print it to sign. Your certificate is here too.', n: DATA.training.agreed ? 'Agreed ' + nice(DATA.training.agreed) : 'Ready to read and agree'},
     LGM() ? lgmCardInfo() : null];
   // Walking with Illness and Disability: Guide Training (BLD 759) opens here too, with the progress Guides keep in Learn (DATA.lgmod).
@@ -1618,7 +1618,7 @@ const RP_DEF = {
     ['Any sign a person may harm themselves or someone else', 'Words, plans, giving things away, a sudden calm after despair, a gut feeling: act, even when unsure. Stay with the person and connect together with 988 (call or text). When the risk feels high, or they choose to wait, report to the appropriate authority: 911, or the county mobile crisis team (in Minnesota, call **CRISIS, that is **274747, from a cell phone). Together with 988 or the crisis team, talk about making home safer for now: medicines and anything that could cause harm put away, locked, or held by someone they trust. In hospice, call the hospice\'s 24/7 line first. A threat against another person: call 911. Tell the person what you are doing and why, with kindness.'],
     ['A child may be abused or neglected', 'Now or within the past three years: report immediately, no later than 24 hours, to the county child protection agency or law enforcement (Minn. Stat. 260E.06). A written report follows within 72 hours (weekends and holidays excluded) when the agency asks for one. Clergy report too, except information that is privileged under Minn. Stat. 595.02, subd. 1(c).'],
     ['A vulnerable adult may be maltreated', 'Report immediately, no later than 24 hours, to MAARC, 1-844-880-1574, open 24/7 (Minn. Stat. 626.557).'],
-    ['Tell Chris or Kayti the same day', 'No names in texts or email; a call is best.'],
+    ['Tell a Founder the same day', 'No names in texts or email; a call is best.'],
     ['Write a short factual note in the visit record', 'What was said, what you did, who you reported to, and when. Facts only.'],
     ['Follow your instincts', 'When in doubt, check it out. See something, say something. A good faith report is protected by law, and a report that turns out unneeded is always better than a missed one.']
   ],
@@ -1656,7 +1656,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#rp-ful
 // Every Report a Concern card names the Grounded Response Plan (BLD 887), with the same timelines and numbers.
 function rpAlign(kind){
   const lines = ['Danger right now, or a threat against another person: call 911.', 'Any sign of harm to self: stay with them and connect together with 988 (call or text). In Minnesota, the county mobile crisis team is **CRISIS (**274747) from a cell phone.' + (kind === 'hospice' ? ' The hospice 24/7 line first.' : ''),
-    'A child: report within 24 hours to county child protection or police.', 'A vulnerable adult: report within 24 hours to MAARC, 1-844-880-1574, open 24/7.', 'Tell Chris or Kayti the same day, and write a short, facts-only note.'];
+    'A child: report within 24 hours to county child protection or police.', 'A vulnerable adult: report within 24 hours to MAARC, 1-844-880-1574, open 24/7.', 'Tell a Founder the same day, and write a short, facts-only note.'];
   return `<div class="card rp-align" style="border-left:4px solid var(--gold)"><h3>The Grounded Response Plan</h3><ul style="margin-top:8px;padding-left:20px">${lines.map(x => `<li style="margin-top:4px">${esc(x)}</li>`).join('')}</ul><div class="row" style="margin-top:10px">${rpBtn()}</div></div>`;
 }
 // "If Harm Comes Up": the panel each visit runner shows where the old safety step was. Nothing is asked; the guide
@@ -1673,7 +1673,7 @@ const HM_DEF = {
     presence: ['Listen more than you speak, and let silence do its work.', 'Stay calm, warm, and unhurried.', 'In hospice, call the hospice\'s 24/7 line first, any hour.']}
 };
 const HM_LEAD = 'Ask open questions and stay curious, without judgement or expectation. When harm comes up on its own, stay present and follow the Grounded Response Plan.';
-const HM_DID = ['Stayed present and listened', 'Called 911', 'Connected with 988 together', 'Called the county crisis team', 'Called the hospice 24/7 line', 'Reported to child protection or police', 'Reported to MAARC', 'Told Chris or Kayti'];
+const HM_DID = ['Stayed present and listened', 'Called 911', 'Connected with 988 together', 'Called the county crisis team', 'Called the hospice 24/7 line', 'Reported to child protection or police', 'Reported to MAARC', 'Told a Founder'];
 const hmNew = () => ({up:false, did:[], note:''});
 const hmOf = r => { if (!r.harm || typeof r.harm !== 'object') r.harm = hmNew(); if (!Array.isArray(r.harm.did)) r.harm.did = []; return r.harm; };
 function hmText(kind, S){
@@ -3020,7 +3020,7 @@ function certAct(a, v){
   return false;
 }
 // Certificates, guide posters, and flyers (shared/gg-print.js), loaded the first time one is asked for.
-function fgPrint(){ return new Promise(ok => { if (window.GGPrint) return ok(); const s = document.createElement('script'); s.src = '../shared/gg-print.js?v=c228'; s.onload = s.onerror = () => ok(); document.head.appendChild(s); }); }
+function fgPrint(){ return new Promise(ok => { if (window.GGPrint) return ok(); const s = document.createElement('script'); s.src = '../shared/gg-print.js?v=c242'; s.onload = s.onerror = () => ok(); document.head.appendChild(s); }); }
 // The certificate and two posters for a finished Guide training. tree: maple, aspen, pine, birch, oak, sequoia, willow.
 // GWG BLD 797: printed through the Certificates list, in the Certified Grounded Guide wording.
 function fgGuideCert(tree, st, signed, M, guide){
@@ -10089,7 +10089,7 @@ let HD = null, HD_WAIT = null, HD_FAIL = false;
 function htLoad(){
   if (HD || HD_WAIT) return;
   HD_FAIL = false;
-  HD_WAIT = Promise.all(['../maple/guides.js?v=c197', '../aspen/guides.js?v=c197', '../oak/guides.js?v=c234', '../willow/guides.js?v=c183', '../sequoia/guides.js?v=c234', '../pine/guides.js?v=c234', '../birch/guides.js?v=c234'].map(u => fetch(u, {cache:'no-cache'}).then(r => { if (!r.ok) throw 0; return r.text(); })))
+  HD_WAIT = Promise.all(['../maple/guides.js?v=c197', '../aspen/guides.js?v=c197', '../oak/guides.js?v=c242', '../willow/guides.js?v=c183', '../sequoia/guides.js?v=c234', '../pine/guides.js?v=c234', '../birch/guides.js?v=c234'].map(u => fetch(u, {cache:'no-cache'}).then(r => { if (!r.ok) throw 0; return r.text(); })))
     .then(([a, b, c, d, e, f, g]) => {
       const run = src => { const w = {}; new Function('window', src)(w); return w; };
       const sp = run(a).MAPLE_GUIDES, sa = run(b).ASPEN_GUIDES, st = run(c).OAK_GUIDES;

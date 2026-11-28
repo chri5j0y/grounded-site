@@ -3087,7 +3087,7 @@
   function books(tool, id) { return (LINKS[tool + ':' + id] || []).filter(function (b) { return BOOKS[b]; }); }
   function html(tool, id) {
     var list = books(tool, id); if (!list.length) return '';
-    return '<section class="gg-shelf no-print"><h3>From Chris\'s shelf</h3><p class="gg-shelf-lead">Books from twenty years of study that sit close to this.</p><ul>'
+    return '<section class="gg-shelf no-print"><h3>From the Grounded shelf</h3><p class="gg-shelf-lead">Books from twenty years of study that sit close to this.</p><ul>'
       + list.map(function (b) { return '<li><a href="/library/#book=' + b + '"><b>' + esc(BOOKS[b][0]) + '</b></a> <span>' + esc(BOOKS[b][1]) + '</span></li>'; }).join('')
       + '</ul></section>';
   }

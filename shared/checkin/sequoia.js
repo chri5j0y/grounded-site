@@ -37,7 +37,7 @@
   var TREE = 'sequoia';
   var FILES = [
     '/sequoia/checkin.js?v=b929',
-    '/sequoia/practices.js?v=c209',
+    '/sequoia/practices.js?v=c242',
     '/shared/gg-parts.js?v=c212',
     '/shared/gg-life.js?v=c197',
     '/shared/practice-rhythm.js?v=c209',
