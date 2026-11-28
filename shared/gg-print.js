@@ -421,7 +421,7 @@
   var TH_APP = { maple: 'Maple', aspen: 'Aspen', pine: 'Pine', birch: 'Birch', oak: 'Oak', sequoia: 'Sequoia', willow: 'Willow', grove: 'The Grove' };
   var TH_KIND = { maple: 'kids', aspen: 'kids', willow: 'gentle' };
   var TH_WHO = { h: 'Who We Are',
-    p: 'We are Chris and Kayti Joy, of Saint Cloud, Minnesota. We lead ceremonies for life\'s big days, from weddings, blessings, and new beginnings to celebrations of life, and we give talks and trainings for churches, schools, and teams. All faith traditions and everything in-between are welcome here. We would love to hear from you.',
+    p: 'We are the Grounded team, in Saint Cloud, Minnesota. We lead ceremonies for life\'s big days, from weddings, blessings, and new beginnings to celebrations of life, and we give talks and trainings for churches, schools, and teams. All faith traditions and everything in-between are welcome here. We would love to hear from you.',
     contact: 'growwithgrounded.com  ·  hello@growwithgrounded.com' };
   var TH_WORDS = { strong: 'Strength', steady: 'Steady', edge: 'Growing Edge' };
   function thWatchUrl(tr) { return SITE + (T[tr] ? T[tr].path : '/') + '#watch'; }
@@ -486,7 +486,7 @@
     side += '<div class="th-card th-watch" data-qr="watch"><div class="th-qr" data-url="' + esc(n.watch.url) + '">' + thQR(n.watch.url, 'QR code: ' + n.watch.title) + '</div><div><h3 class="serif">' + esc(n.watch.title) + '</h3><p>' + esc(n.watch.line) + '</p><span>' + esc(n.watch.short) + '</span></div></div>';
     if (n.help) side += '<div class="th-card th-help"><h3 class="serif">' + esc(n.help.h) + '</h3><ul>' + n.help.li.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>';
     side += '</aside>';
-    var who = '<div class="th-who"><span class="th-pics"><img src="' + A('/kayti-joy-avatar.jpg') + '" alt="Kayti Joy"><img src="' + A('/chris.jpg?v=b830') + '" alt="Chris Joy"></span><div><h3 class="serif">' + esc(n.who.h) + '</h3><p>' + esc(n.who.p) + '</p><p class="th-contact">' + esc(n.who.contact) + '</p></div><img class="th-logo" src="' + A('/favicon.svg') + '" alt=""></div>';
+    var who = '<div class="th-who"><img class="th-mark" src="' + A('/favicon.svg') + '" alt="Grow With Grounded"><div><h3 class="serif">' + esc(n.who.h) + '</h3><p>' + esc(n.who.p) + '</p><p class="th-contact">' + esc(n.who.contact) + '</p></div></div>';
     return '<div class="th th-' + n.kind + (n.title.length > 24 ? ' th-long' : '') + '" style="--c:' + n.color + ';--ink2:' + n.ink + '">' + hero + '<div class="th-body" data-fit>' + main + side + '</div>' + who + '<div class="th-foot">' + esc(n.foot) + '</div></div>';
   }
   var TH_CSS = [
@@ -530,7 +530,7 @@
     '.th-watch p{font-size:8.8pt;line-height:1.3;margin:0;}.th-watch>div{min-width:0;}.th-watch span{display:block;font-size:7.2pt;color:#6B5A4D;margin-top:3px;overflow-wrap:anywhere;}',
     '.th-help ul{margin:0;padding-left:1.05em;font-size:calc(8.2pt * var(--z));line-height:1.3;}.th-help li{margin-top:2px;}',
     '.th-who{flex:none;display:flex;align-items:center;gap:0.2in;background:#F2ECE0;border-top:1px solid #E3D8C4;padding:0.14in 0.55in;}',
-    '.th-pics{flex:none;display:flex;}.th-pics img{width:0.62in;height:0.62in;border-radius:50%;object-fit:cover;border:2px solid #FFFCF6;}.th-pics img+img{margin-left:-0.16in;}',
+    '.th-mark{flex:none;width:0.62in;height:auto;}',
     '.th-who h3{color:#8B5E1A;font-size:13pt;margin:0;}.th-who p{font-size:8.6pt;line-height:1.35;margin:2px 0 0;}.th-who .th-contact{font-weight:700;color:#8B5E1A;font-size:9pt;margin-top:3px;}',
     '.th-logo{flex:none;width:0.5in;height:auto;opacity:.9;}',
     '.th-foot{flex:none;font-size:7.4pt;color:#7A6A5D;padding:0.07in 0.55in 0.16in;background:#F2ECE0;}',
@@ -578,7 +578,7 @@
   function needPdf() {
     return new Promise(function (ok) {
       if (window.ggTakeHomePdf) return ok();
-      var s = document.createElement('script'); s.src = A('/shared/gg-pdf.js?v=b803'); s.onload = s.onerror = function () { ok(); }; document.head.appendChild(s);
+      var s = document.createElement('script'); s.src = A('/shared/gg-pdf.js?v=c242'); s.onload = s.onerror = function () { ok(); }; document.head.appendChild(s);
     });
   }
   function loadImg(u) { return new Promise(function (ok) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = function () { ok(null); }; i.src = u; }); }
@@ -596,8 +596,8 @@
       };
       return Promise.all([
         ggPdfImage(A('/shared/heroes/' + tr + '-wide.webp'), 1224, 300, { x: (HX[tr] == null ? 50 : HX[tr]) / 100, y: 0.58, paint: shade, q: 0.84 }),
-        ggPdfImage(A('/kayti-joy-avatar.jpg'), 176, 176, { y: 0.35 }), ggPdfImage(A('/chris.jpg?v=b830'), 176, 176, { y: 0.35 })
-      ]).then(function (x) { return { hero: x[0], pics: x[1] && x[2] ? [x[1], x[2]] : null }; });
+        ggPdfImage(A('/favicon.svg'), 176, 176, { bg: '#F2ECE0' })
+      ]).then(function (x) { return { hero: x[0], mark: x[1] || null }; });
     });
     return ART[tr];
   }

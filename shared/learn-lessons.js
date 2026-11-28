@@ -3924,8 +3924,8 @@ window.GG_LEARN = {
   },
   {
    "id": "maple-shelf",
-   "title": "From Chris's Shelf",
-   "who": "Lessons drawn from the books on Chris's shelf, in our own words.",
+   "title": "From the Grounded Shelf",
+   "who": "Lessons drawn from the books on the Grounded shelf, in our own words.",
    "lessons": [
     {
      "id": "mp-sh-trees",
@@ -3941,7 +3941,7 @@ window.GG_LEARN = {
       {
        "k": "title",
        "hero": "maple",
-       "eyebrow": "From Chris’s Shelf, Lesson 1",
+       "eyebrow": "From the Grounded Shelf, Lesson 1",
        "h": "Trees Help Each Other",
        "sub": "A forest is a family of trees.",
        "say": "Today we are going on a walk into a forest, to learn something wonderful about trees. Trees help each other. And people can help each other too."
@@ -4084,7 +4084,7 @@ window.GG_LEARN = {
       {
        "k": "title",
        "hero": "maple",
-       "eyebrow": "From Chris’s Shelf, Lesson 2",
+       "eyebrow": "From the Grounded Shelf, Lesson 2",
        "h": "Be Like the Rabbit",
        "sub": "Come close. Listen. Wait.",
        "say": "This lesson is about a gentle way to help a friend who feels sad or upset. We call it being like the rabbit."
@@ -5290,8 +5290,8 @@ window.GG_LEARN = {
   {
    "id": "maple-shelf-try",
    "kind": "support",
-   "title": "Practices From Chris's Shelf",
-   "who": "Short practices drawn from the books on Chris's shelf.",
+   "title": "Practices From the Grounded Shelf",
+   "who": "Short practices drawn from the books on the Grounded shelf.",
    "lessons": [
     {
      "id": "mp-st-memory-box",
@@ -5307,7 +5307,7 @@ window.GG_LEARN = {
       {
        "k": "title",
        "hero": "maple",
-       "eyebrow": "Practices From Chris’s Shelf",
+       "eyebrow": "Practices From the Grounded Shelf",
        "h": "A Memory Box for Someone We Miss",
        "sub": "A special place for happy memories.",
        "say": "When we miss someone we love, it helps to keep our memories somewhere special. Maybe the person you miss died, or moved far away. Today we will make a memory box, so you can remember them any time you want."
@@ -5431,7 +5431,7 @@ window.GG_LEARN = {
       {
        "k": "title",
        "hero": "maple",
-       "eyebrow": "Practices From Chris’s Shelf",
+       "eyebrow": "Practices From the Grounded Shelf",
        "h": "Soak Up the Good",
        "sub": "Hold a happy moment like warm sunshine.",
        "say": "Happy moments can zip by really fast. Today we will learn to slow down and soak them up, the way a sponge soaks up water. It is called Soak Up the Good."
@@ -6967,14 +6967,14 @@ window.GG_LEARN = {
         ],
         [
          "Stories from Grounded",
-         "Real stories from Chris"
+         "Real stories from the bedside"
         ],
         [
          "When Life Changes",
          "Guides for the hard talks"
         ]
        ],
-       "say": "Further down the Grown-ups tab, Why each part matters shares the research behind each part, with links to read more. Stories from Grounded has real stories from Chris, the chaplain behind Grow With Grounded. And When Life Changes opens guides for talking with a middle schooler about hard things."
+       "say": "Further down the Grown-ups tab, Why each part matters shares the research behind each part, with links to read more. Stories from Grounded has real stories from our chaplain's years at the bedside. And When Life Changes opens guides for talking with a middle schooler about hard things."
       },
       {
        "k": "big",
@@ -9418,8 +9418,8 @@ window.GG_LEARN = {
   },
   {
    "id": "aspen-shelf",
-   "title": "From Chris's Shelf",
-   "who": "Lessons drawn from the books on Chris's shelf, in our own words.",
+   "title": "From the Grounded Shelf",
+   "who": "Lessons drawn from the books on the Grounded shelf, in our own words.",
    "lessons": [
     {
      "id": "as-sh-garden",
@@ -9435,7 +9435,7 @@ window.GG_LEARN = {
       {
        "k": "title",
        "hero": "aspen",
-       "eyebrow": "From Chris’s Shelf, Lesson 1",
+       "eyebrow": "From the Grounded Shelf, Lesson 1",
        "h": "A Garden That Helps Us Heal",
        "sub": "Fresh air, friends, and something growing.",
        "say": "This lesson visits a story written more than a hundred years ago, about three young people who grew stronger in a garden. We will read a few short lines from it, and find what it can teach us today."
@@ -11415,7 +11415,7 @@ window.GG_LEARN = {
              "Ready to add to your plan"
             ]
            ],
-           "say": "Some practices are marked From the Bedside. They grew out of real stories from Chris’s work as a chaplain, like Lion’s Breath and One Woodpecker. Each one links to its story."
+           "say": "Some practices are marked From the Bedside. They grew out of real stories from the bedside, like Lion’s Breath and One Woodpecker. Each one links to its story."
           },
           {
            "k": "points",
@@ -13012,8 +13012,8 @@ window.GG_LEARN = {
       ] },
       {
        "id": "oak-shelf",
-       "title": "From Chris's Shelf",
-       "who": "Lessons drawn from the books on Chris's shelf, in our own words.",
+       "title": "From the Grounded Shelf",
+       "who": "Lessons drawn from the books on the Grounded shelf, in our own words.",
        "pages": [
         "ok-pg-baby-memories"
        ],
@@ -13031,7 +13031,7 @@ window.GG_LEARN = {
           {
            "k": "title",
            "hero": "oak",
-           "eyebrow": "From Chris’s Shelf, Lesson 1",
+           "eyebrow": "From the Grounded Shelf, Lesson 1",
            "h": "Grief Is Love We Carry",
            "sub": "Honesty, patience, and company for the road.",
            "say": "This lesson is about grief, and about carrying it well. If you are grieving right now, welcome. Take this at your own pace, and pause whenever you need to."
@@ -13157,7 +13157,7 @@ window.GG_LEARN = {
           {
            "k": "title",
            "hero": "oak",
-           "eyebrow": "From Chris’s Shelf, Lesson 2",
+           "eyebrow": "From the Grounded Shelf, Lesson 2",
            "h": "Three Paths to Meaning",
            "sub": "What we give, what we love, how we meet hard days.",
            "say": "This lesson is about meaning, the sense that your life matters and points somewhere. Meaning can grow in every season, even the hardest ones."
@@ -13290,7 +13290,7 @@ window.GG_LEARN = {
           {
            "k": "title",
            "hero": "oak",
-           "eyebrow": "From Chris’s Shelf, Lesson 3",
+           "eyebrow": "From the Grounded Shelf, Lesson 3",
            "h": "Your Body Can Feel Safe Again",
            "sub": "Rhythm, breath, movement, and connection.",
            "say": "This lesson is about what happens in the body after hard experiences, and the paths that help it feel safe again. Be gentle with yourself as you watch. You can pause anytime."
@@ -13420,7 +13420,7 @@ window.GG_LEARN = {
           {
            "k": "title",
            "hero": "oak",
-           "eyebrow": "From Chris’s Shelf, Lesson 4",
+           "eyebrow": "From the Grounded Shelf, Lesson 4",
            "h": "From Reacting to Creating",
            "sub": "Focus on what you want, and step into a new role.",
            "say": "This lesson is about a shift that changes how we meet problems. From reacting to what happens, to creating what we want."
@@ -13559,7 +13559,7 @@ window.GG_LEARN = {
           {
            "k": "title",
            "hero": "oak",
-           "eyebrow": "From Chris’s Shelf, Lesson 5",
+           "eyebrow": "From the Grounded Shelf, Lesson 5",
            "h": "Rooted Together",
            "sub": "What forests teach us about connection.",
            "say": "This lesson is about Branches, your relationships, and what a forest can teach us about growing strong together."
@@ -13689,7 +13689,7 @@ window.GG_LEARN = {
           {
            "k": "title",
            "hero": "oak",
-           "eyebrow": "From Chris’s Shelf, Lesson 6",
+           "eyebrow": "From the Grounded Shelf, Lesson 6",
            "h": "Truly Meeting Someone",
            "sub": "Full attention, one real meeting at a time.",
            "say": "This lesson is about truly meeting someone. Turning toward the people we love with our whole attention."
@@ -13825,7 +13825,7 @@ window.GG_LEARN = {
          "n": 1,
          "title": "The Healthy Tree",
          "mins": 6,
-         "blurb": "Your tree, tend four and grow two, and Chris's three kinds of tools: mind, body, and spirit.",
+         "blurb": "Your tree, tend four and grow two, and three kinds of tools: mind, body, and spirit.",
          "sources": [
           "samhsarec"
          ],
@@ -13913,7 +13913,7 @@ window.GG_LEARN = {
            "cue": {
             "at": [1, 3, 5]
            },
-           "say": "Chris keeps three kinds of tools close, and each one tends a part of the tree. For his mind, he meditates on his breath through the day, and gives his full attention to whatever he is doing. That is Bark. For his body, he walks every day and goes for a long run once a week. That is Leaves. And for spirit, which for him means his feelings, he writes. He says he can literally write it out. For many people, spirit also reaches down into Roots, to whatever they hold above everything."
+           "say": "Grounded keeps three kinds of tools close, and each one tends a part of the tree. For the mind, meditate on your breath through the day, and give your full attention to whatever you are doing. That is Bark. For the body, walk every day, and try a long, easy run once a week. That is Leaves. And for spirit, which here means your feelings, write. You can literally write it out. For many people, spirit also reaches down into Roots, to whatever they hold above everything."
           },
           {
            "k": "big",
@@ -13954,7 +13954,7 @@ window.GG_LEARN = {
            "k": "big",
            "h": "Small steps still count.",
            "sub": "Tend one part a little each day.",
-           "say": "You get to heal one small piece at a time. Chris puts it simply. As long as he keeps moving in the right direction, he is making progress. Each video in this series offers one tool for one part of your tree."
+           "say": "You get to heal one small piece at a time. Put simply, as long as you keep moving in the right direction, you are making progress. Each video in this series offers one tool for one part of your tree."
           },
           {
            "k": "big",
@@ -14040,13 +14040,14 @@ window.GG_LEARN = {
           },
           {
            "k": "story",
-           "eyebrow": "From Chris's Notebook",
-           "title": "Living Sober",
+           "chris": false,
+           "eyebrow": "From the Grounded Team",
+           "title": "A Morning Meditation",
            "lines": [
             "Even a short morning meditation can change the whole day."
            ],
            "lesson": "A few minutes can set the tone.",
-           "say": "Meditation is one of the healthy ways Chris, one of Grounded's founders, turns to when he wants to feel better. He says even a short morning meditation can change the whole day."
+           "say": "Meditation is one of the healthiest ways we know to feel better. Even a short morning meditation can change the whole day."
           },
           {
            "k": "big",
@@ -14430,15 +14431,16 @@ window.GG_LEARN = {
           },
           {
            "k": "story",
-           "eyebrow": "From Chris's Notebook",
-           "title": "Living Sober",
+           "chris": false,
+           "eyebrow": "From the Grounded Team",
+           "title": "Easy and Steady",
            "lines": [
-            "I love the way I feel after I run for about an hour.",
-            "You don't need to run fast.",
-            "I watch my heart rate instead of my pace."
+            "An easy run can leave you relaxed for days.",
+            "Easy and slow is plenty.",
+            "Watch your heart rate instead of your pace."
            ],
            "lesson": "Easy and steady is enough.",
-           "say": "Chris walks every day, and running is one of his strongest tools. He says he loves the way he feels after a run of about an hour, and a long run leaves him relaxed for days. His advice is simple. Run easy, and watch your heart rate instead of your pace."
+           "say": "The Grounded team loves walking every day, and running is one of the strongest tools we know. Many people love the way they feel after an easy run of about an hour, and a long run can leave you relaxed for days. The advice is simple. Run easy, and watch your heart rate instead of your pace."
           },
           {
            "k": "flow",
@@ -14557,7 +14559,7 @@ window.GG_LEARN = {
            "eyebrow": "Growing a Healthy Tree, Lesson 6",
            "h": "Cold Water and the Sauna",
            "sub": "Heat to unwind, cool water to reset.",
-           "say": "This lesson is about two old ways people change how they feel: warm heat and cool water. Chris, one of Grounded's founders, uses the sauna often. Here is how to try them gently and safely."
+           "say": "This lesson is about two old ways people change how they feel: warm heat and cool water. Many people find the sauna a favorite way to unwind. Here is how to try them gently and safely."
           },
           {
            "k": "big",
@@ -14567,14 +14569,15 @@ window.GG_LEARN = {
           },
           {
            "k": "story",
-           "eyebrow": "From Chris's Notebook",
-           "title": "Living Sober",
+           "chris": false,
+           "eyebrow": "From the Grounded Team",
+           "title": "A Relaxing Getaway",
            "lines": [
-            "Regular sauna sessions have become a strong resource for me.",
+            "Regular sauna time can become a strong resource.",
             "After a very long day, a long hot sauna is a relaxing getaway."
            ],
            "lesson": "A healthy way to unwind.",
-           "say": "Chris calls the sauna one of his strongest resources. After a very long day, when he wants to escape, a long, hot sauna gives him a relaxing getaway."
+           "say": "Regular sauna time can become one of your strongest resources. After a very long day, a long, hot sauna can be a relaxing getaway."
           },
           {
            "k": "flow",
@@ -14700,14 +14703,15 @@ window.GG_LEARN = {
           },
           {
            "k": "story",
-           "eyebrow": "From Chris's Notebook",
-           "title": "My Fitness Journey",
+           "chris": false,
+           "eyebrow": "From the Grounded Team",
+           "title": "Peace Outdoors",
            "lines": [
-            "I found so much peace and refreshment in the forests, beaches, and rivers.",
-            "I never stopped exploring."
+            "Forests, beaches, and rivers bring so much peace and refreshment.",
+            "Keep exploring."
            ],
            "lesson": "Peace grows outdoors.",
-           "say": "When Chris began hiking every weekend, he found something he had been missing. He found so much peace and refreshment in the forests, beaches, and rivers that he never stopped exploring."
+           "say": "Many people who begin hiking every weekend find something they had been missing. They find so much peace and refreshment in the forests, beaches, and rivers that they keep on exploring."
           },
           {
            "k": "flow",
@@ -14837,15 +14841,16 @@ window.GG_LEARN = {
           },
           {
            "k": "story",
-           "eyebrow": "From Chris's Notebook",
-           "title": "Living Sober Is Hard",
+           "chris": false,
+           "eyebrow": "From the Grounded Team",
+           "title": "On the Page",
            "lines": [
-            "Writing is how I process stuck emotions.",
-            "I am able to literally write it out.",
-            "As I write, I find out how I truly feel."
+            "Writing helps stuck emotions move.",
+            "You can literally write it out.",
+            "As you write, you find out how you truly feel."
            ],
            "lesson": "Write it out.",
-           "say": "For Chris, writing is how he processes stuck emotions. He says he can literally write it out. As he puts words to what he feels, he discovers how he truly feels."
+           "say": "For many people, writing is how stuck emotions start to move. You can literally write it out. As you put words to what you feel, you discover how you truly feel."
           },
           {
            "k": "flow",
@@ -15606,8 +15611,8 @@ window.GG_LEARN = {
       {
        "id": "oak-shelf-try",
        "kind": "support",
-       "title": "Practices From Chris's Shelf",
-       "who": "Short practices drawn from the books on Chris's shelf.",
+       "title": "Practices From the Grounded Shelf",
+       "who": "Short practices drawn from the books on the Grounded shelf.",
        "lessons": [
         {
          "id": "ok-st-grief-minutes",
@@ -15622,7 +15627,7 @@ window.GG_LEARN = {
           {
            "k": "title",
            "hero": "oak",
-           "eyebrow": "Practices From Chris’s Shelf",
+           "eyebrow": "Practices From the Grounded Shelf",
            "h": "Five Minutes with Your Grief",
            "sub": "A notebook, a timer, and five minutes.",
            "say": "This is a short practice for grief. Five minutes, a notebook, and a place for what you carry to land."
@@ -15722,7 +15727,7 @@ window.GG_LEARN = {
           {
            "k": "title",
            "hero": "oak",
-           "eyebrow": "Practices From Chris’s Shelf",
+           "eyebrow": "Practices From the Grounded Shelf",
            "h": "Noticing the Blessing",
            "sub": "Two small questions at the end of the day.",
            "say": "This is a practice for the end of the day. Two small questions that help you notice the good that passes between people."
@@ -15808,7 +15813,7 @@ window.GG_LEARN = {
           {
            "k": "title",
            "hero": "oak",
-           "eyebrow": "Practices From Chris’s Shelf",
+           "eyebrow": "Practices From the Grounded Shelf",
            "h": "A Daily Recovery Rhythm",
            "sub": "Morning and evening, honest and steady.",
            "say": "This practice is for anyone growing a Sober life, from the first day to many years in. It is a short rhythm for the morning and the evening, built on honesty, gratitude, and reaching out."
@@ -15915,7 +15920,7 @@ window.GG_LEARN = {
           {
            "k": "title",
            "hero": "oak",
-           "eyebrow": "Practices From Chris’s Shelf",
+           "eyebrow": "Practices From the Grounded Shelf",
            "h": "RAIN for Hard Feelings",
            "sub": "Four steps to meet a hard feeling with kindness.",
            "say": "This is a practice for a hard feeling, one that is here right now or one that keeps coming back. It has four steps, and their first letters spell RAIN."
@@ -16026,7 +16031,7 @@ window.GG_LEARN = {
           {
            "k": "title",
            "hero": "oak",
-           "eyebrow": "Practices From Chris’s Shelf",
+           "eyebrow": "Practices From the Grounded Shelf",
            "h": "Taking in the Good",
            "sub": "A few breaths to let good moments sink in.",
            "say": "This is a short practice for letting good moments sink in. It takes only a few breaths, and you can do it many times a day."
@@ -16119,7 +16124,7 @@ window.GG_LEARN = {
           {
            "k": "title",
            "hero": "oak",
-           "eyebrow": "Practices From Chris’s Shelf",
+           "eyebrow": "Practices From the Grounded Shelf",
            "h": "Forest Bathing Walk",
            "sub": "A slow walk among trees, with every sense.",
            "say": "This practice is a slow walk among trees, taking in the forest with every sense. Try a minute of it now, then take the walk when you can."
@@ -16231,7 +16236,7 @@ window.GG_LEARN = {
           {
            "k": "title",
            "hero": "oak",
-           "eyebrow": "Practices From Chris’s Shelf",
+           "eyebrow": "Practices From the Grounded Shelf",
            "h": "Walk It Through",
            "sub": "Walk, think it through, and end with hope.",
            "say": "This is a practice for a worry or a memory that keeps circling. You walk at an easy pace, think it through, and finish with a hopeful picture of what comes next."
@@ -16654,7 +16659,7 @@ window.GG_LEARN = {
            "k": "big",
            "h": "A chaplain's questions, kept gently.",
            "sub": "What grounds you? What matters most? Who do you want close?",
-           "say": "Willow was made by Chris Joy, a hospice chaplain, from the questions he asks every day. What grounds you? What matters most? Who do you want close? Willow keeps them gently in one place, on this device."
+           "say": "Willow was made by the Grounded team, from the questions a hospice chaplain asks every day. What grounds you? What matters most? Who do you want close? Willow keeps them gently in one place, on this device."
           },
           {
            "k": "points",
@@ -26216,8 +26221,8 @@ window.GG_LEARN = {
   },
   {
    "id": "sequoia-shelf",
-   "title": "From Chris's Shelf",
-   "who": "Lessons drawn from the books on Chris's shelf, in our own words.",
+   "title": "From the Grounded Shelf",
+   "who": "Lessons drawn from the books on the Grounded shelf, in our own words.",
    "pages": [
     "sq-pg-trees"
    ],
@@ -26236,7 +26241,7 @@ window.GG_LEARN = {
       {
        "k": "title",
        "hero": "sequoia",
-       "eyebrow": "From Chris’s Shelf, Lesson 1",
+       "eyebrow": "From the Grounded Shelf, Lesson 1",
        "h": "Purpose at Every Age",
        "sub": "A reason to rise, in every season.",
        "say": "This lesson is about purpose at every age. People who study the longest lived communities in the world keep finding the same simple things. A reason to rise each morning, good friends, daily movement, and simple whole food. Let us look at each one."
@@ -26381,7 +26386,7 @@ window.GG_LEARN = {
       {
        "k": "title",
        "hero": "sequoia",
-       "eyebrow": "From Chris’s Shelf, Lesson 2",
+       "eyebrow": "From the Grounded Shelf, Lesson 2",
        "h": "Moving Keeps the Mind Strong",
        "sub": "At every age, at every level.",
        "say": "This lesson is about how moving your body helps your mind. Movement feeds memory, lifts mood, and steadies sleep, at every age and every movement level."
@@ -26531,7 +26536,7 @@ window.GG_LEARN = {
       {
        "k": "title",
        "hero": "sequoia",
-       "eyebrow": "From Chris’s Shelf, Lesson 3",
+       "eyebrow": "From the Grounded Shelf, Lesson 3",
        "h": "Growing Older, Growing Wiser",
        "sub": "A season of inner growth.",
        "say": "This lesson is about growing older and growing wiser. Later life can be a season of inner growth, a time to become an elder, someone whose wisdom helps the people who come after."
@@ -26657,7 +26662,7 @@ window.GG_LEARN = {
      "n": 1,
      "title": "The Healthy Tree",
      "mins": 6,
-     "blurb": "Your tree, tend four and grow two, and Chris's three kinds of tools: mind, body, and spirit.",
+     "blurb": "Your tree, tend four and grow two, and three kinds of tools: mind, body, and spirit.",
      "sources": [
       "samhsarec"
      ],
@@ -26745,7 +26750,7 @@ window.GG_LEARN = {
        "cue": {
         "at": [1, 3, 5]
        },
-       "say": "Chris keeps three kinds of tools close, and each one tends a part of the tree. For his mind, he meditates on his breath through the day, and gives his full attention to whatever he is doing. That is Bark. For his body, he walks every day and goes for a long run once a week. That is Leaves. And for spirit, which for him means his feelings, he writes. He says he can literally write it out. For many people, spirit also reaches down into Roots, to whatever they hold above everything."
+       "say": "Grounded keeps three kinds of tools close, and each one tends a part of the tree. For the mind, meditate on your breath through the day, and give your full attention to whatever you are doing. That is Bark. For the body, walk every day, and try a long, easy run once a week. That is Leaves. And for spirit, which here means your feelings, write. You can literally write it out. For many people, spirit also reaches down into Roots, to whatever they hold above everything."
       },
       {
        "k": "big",
@@ -26786,7 +26791,7 @@ window.GG_LEARN = {
        "k": "big",
        "h": "Small steps still count.",
        "sub": "Tend one part a little each day.",
-       "say": "You get to heal one small piece at a time. Chris puts it simply. As long as he keeps moving in the right direction, he is making progress. Each video in this series offers one tool for one part of your tree."
+       "say": "You get to heal one small piece at a time. Put simply, as long as you keep moving in the right direction, you are making progress. Each video in this series offers one tool for one part of your tree."
       },
       {
        "k": "big",
@@ -26872,13 +26877,14 @@ window.GG_LEARN = {
       },
       {
        "k": "story",
-       "eyebrow": "From Chris's Notebook",
-       "title": "Living Sober",
+       "chris": false,
+       "eyebrow": "From the Grounded Team",
+       "title": "A Morning Meditation",
        "lines": [
         "Even a short morning meditation can change the whole day."
        ],
        "lesson": "A few minutes can set the tone.",
-       "say": "Meditation is one of the healthy ways Chris, one of Grounded's founders, turns to when he wants to feel better. He says even a short morning meditation can change the whole day."
+       "say": "Meditation is one of the healthiest ways we know to feel better. Even a short morning meditation can change the whole day."
       },
       {
        "k": "big",
@@ -27262,15 +27268,16 @@ window.GG_LEARN = {
       },
       {
        "k": "story",
-       "eyebrow": "From Chris's Notebook",
-       "title": "Living Sober",
+       "chris": false,
+       "eyebrow": "From the Grounded Team",
+       "title": "Easy and Steady",
        "lines": [
-        "I love the way I feel after I run for about an hour.",
-        "You don't need to run fast.",
-        "I watch my heart rate instead of my pace."
+        "An easy run can leave you relaxed for days.",
+        "Easy and slow is plenty.",
+        "Watch your heart rate instead of your pace."
        ],
        "lesson": "Easy and steady is enough.",
-       "say": "Chris walks every day, and running is one of his strongest tools. He says he loves the way he feels after a run of about an hour, and a long run leaves him relaxed for days. His advice is simple. Run easy, and watch your heart rate instead of your pace."
+       "say": "The Grounded team loves walking every day, and running is one of the strongest tools we know. Many people love the way they feel after an easy run of about an hour, and a long run can leave you relaxed for days. The advice is simple. Run easy, and watch your heart rate instead of your pace."
       },
       {
        "k": "flow",
@@ -27389,7 +27396,7 @@ window.GG_LEARN = {
        "eyebrow": "Growing a Healthy Tree, Lesson 6",
        "h": "Cold Water and the Sauna",
        "sub": "Heat to unwind, cool water to reset.",
-       "say": "This lesson is about two old ways people change how they feel: warm heat and cool water. Chris, one of Grounded's founders, uses the sauna often. Here is how to try them gently and safely."
+       "say": "This lesson is about two old ways people change how they feel: warm heat and cool water. Many people find the sauna a favorite way to unwind. Here is how to try them gently and safely."
       },
       {
        "k": "big",
@@ -27399,14 +27406,15 @@ window.GG_LEARN = {
       },
       {
        "k": "story",
-       "eyebrow": "From Chris's Notebook",
-       "title": "Living Sober",
+       "chris": false,
+       "eyebrow": "From the Grounded Team",
+       "title": "A Relaxing Getaway",
        "lines": [
-        "Regular sauna sessions have become a strong resource for me.",
+        "Regular sauna time can become a strong resource.",
         "After a very long day, a long hot sauna is a relaxing getaway."
        ],
        "lesson": "A healthy way to unwind.",
-       "say": "Chris calls the sauna one of his strongest resources. After a very long day, when he wants to escape, a long, hot sauna gives him a relaxing getaway."
+       "say": "Regular sauna time can become one of your strongest resources. After a very long day, a long, hot sauna can be a relaxing getaway."
       },
       {
        "k": "flow",
@@ -27532,14 +27540,15 @@ window.GG_LEARN = {
       },
       {
        "k": "story",
-       "eyebrow": "From Chris's Notebook",
-       "title": "My Fitness Journey",
+       "chris": false,
+       "eyebrow": "From the Grounded Team",
+       "title": "Peace Outdoors",
        "lines": [
-        "I found so much peace and refreshment in the forests, beaches, and rivers.",
-        "I never stopped exploring."
+        "Forests, beaches, and rivers bring so much peace and refreshment.",
+        "Keep exploring."
        ],
        "lesson": "Peace grows outdoors.",
-       "say": "When Chris began hiking every weekend, he found something he had been missing. He found so much peace and refreshment in the forests, beaches, and rivers that he never stopped exploring."
+       "say": "Many people who begin hiking every weekend find something they had been missing. They find so much peace and refreshment in the forests, beaches, and rivers that they keep on exploring."
       },
       {
        "k": "flow",
@@ -27669,15 +27678,16 @@ window.GG_LEARN = {
       },
       {
        "k": "story",
-       "eyebrow": "From Chris's Notebook",
-       "title": "Living Sober Is Hard",
+       "chris": false,
+       "eyebrow": "From the Grounded Team",
+       "title": "On the Page",
        "lines": [
-        "Writing is how I process stuck emotions.",
-        "I am able to literally write it out.",
-        "As I write, I find out how I truly feel."
+        "Writing helps stuck emotions move.",
+        "You can literally write it out.",
+        "As you write, you find out how you truly feel."
        ],
        "lesson": "Write it out.",
-       "say": "For Chris, writing is how he processes stuck emotions. He says he can literally write it out. As he puts words to what he feels, he discovers how he truly feels."
+       "say": "For many people, writing is how stuck emotions start to move. You can literally write it out. As you put words to what you feel, you discover how you truly feel."
       },
       {
        "k": "flow",
@@ -29344,8 +29354,8 @@ window.GG_LEARN = {
   {
    "id": "sequoia-shelf-try",
    "kind": "support",
-   "title": "Practices From Chris's Shelf",
-   "who": "Short practices drawn from the books on Chris's shelf.",
+   "title": "Practices From the Grounded Shelf",
+   "who": "Short practices drawn from the books on the Grounded shelf.",
    "lessons": [
     {
      "id": "sq-st-asking",
@@ -29361,7 +29371,7 @@ window.GG_LEARN = {
       {
        "k": "title",
        "hero": "sequoia",
-       "eyebrow": "Practices From Chris’s Shelf",
+       "eyebrow": "Practices From the Grounded Shelf",
        "h": "What Life Is Asking of Me Now",
        "sub": "A question for this season.",
        "say": "This practice turns a big question around. Instead of asking what we want from life, we ask what life is asking of us, right now, in this season. It takes a few minutes."
@@ -29455,7 +29465,7 @@ window.GG_LEARN = {
       {
        "k": "title",
        "hero": "sequoia",
-       "eyebrow": "Practices From Chris’s Shelf",
+       "eyebrow": "Practices From the Grounded Shelf",
        "h": "Meeting the Elder Within",
        "sub": "The wise elder you are becoming.",
        "say": "This is a quiet reflection on the wise elder you are becoming, and one gift you can pass on. It takes a few minutes. Find a comfortable seat."
@@ -32966,8 +32976,8 @@ window.GG_LEARN = {
   },
   {
    "id": "pine-shelf",
-   "title": "From Chris's Shelf",
-   "who": "Lessons drawn from the books on Chris's shelf, in our own words.",
+   "title": "From the Grounded Shelf",
+   "who": "Lessons drawn from the books on the Grounded shelf, in our own words.",
    "lessons": [
     {
      "id": "pn-sh-brain",
@@ -32983,7 +32993,7 @@ window.GG_LEARN = {
       {
        "k": "title",
        "hero": "pine",
-       "eyebrow": "From Chris’s Shelf, Lesson 1",
+       "eyebrow": "From the Grounded Shelf, Lesson 1",
        "h": "Your Brain Grows Toward What You Practice",
        "sub": "Small good habits, a steadier mind.",
        "say": "Here is something worth knowing about your brain. It keeps changing your whole life, and it grows toward whatever you practice. That means you get a real say in the mind you are building."
@@ -33110,7 +33120,7 @@ window.GG_LEARN = {
       {
        "k": "title",
        "hero": "pine",
-       "eyebrow": "From Chris’s Shelf, Lesson 2",
+       "eyebrow": "From the Grounded Shelf, Lesson 2",
        "h": "Move for Your Mood",
        "sub": "Short bursts count.",
        "say": "When you feel stressed, stuck, or low, one of the best tools you have is your own body. This lesson is about how moving lifts your mood and sharpens your focus, and how even short bursts count."
@@ -33690,14 +33700,15 @@ window.GG_LEARN = {
       },
       {
        "k": "story",
-       "eyebrow": "From Chris's Notebook",
-       "title": "Living Sober",
+       "chris": false,
+       "eyebrow": "From the Grounded Team",
+       "title": "Easy and Steady",
        "lines": [
-        "I love the way I feel after I run.",
-        "You don't need to run fast."
+        "A run can leave you feeling great.",
+        "Easy and slow is plenty."
        ],
        "lesson": "Easy and steady is enough.",
-       "say": "Chris, one of Grounded's founders, says he loves the way he feels after a run. And an easy pace is enough. Easy and steady works."
+       "say": "Lots of people love the way they feel after a run. And an easy pace is enough. Easy and steady works."
       },
       {
        "k": "big",
@@ -34842,8 +34853,8 @@ window.GG_LEARN = {
   {
    "id": "pine-shelf-try",
    "kind": "support",
-   "title": "Practices From Chris's Shelf",
-   "who": "Short practices drawn from the books on Chris's shelf.",
+   "title": "Practices From the Grounded Shelf",
+   "who": "Short practices drawn from the books on the Grounded shelf.",
    "lessons": [
     {
      "id": "pn-st-why",
@@ -34859,7 +34870,7 @@ window.GG_LEARN = {
       {
        "k": "title",
        "hero": "pine",
-       "eyebrow": "Practices From Chris’s Shelf",
+       "eyebrow": "Practices From the Grounded Shelf",
        "h": "Find Your Why for Today",
        "sub": "One small reason, one small step.",
        "say": "Some mornings it is hard to get going. This practice helps you find one small reason that makes today worth showing up for, and then act on it. It takes about three minutes."
@@ -34964,7 +34975,7 @@ window.GG_LEARN = {
       {
        "k": "title",
        "hero": "pine",
-       "eyebrow": "Practices From Chris’s Shelf",
+       "eyebrow": "Practices From the Grounded Shelf",
        "h": "RAIN for Teens",
        "sub": "Four steps for a hard feeling.",
        "say": "Stress, friend drama, a bad grade, or a feeling that keeps hanging on. This practice gives you four steps for meeting a hard feeling with kindness. It is called RAIN, and it takes about three minutes."
@@ -38355,7 +38366,7 @@ window.GG_LEARN = {
      "n": 1,
      "title": "The Healthy Tree",
      "mins": 6,
-     "blurb": "Your tree, tend four and grow two, and Chris's three kinds of tools: mind, body, and spirit.",
+     "blurb": "Your tree, tend four and grow two, and three kinds of tools: mind, body, and spirit.",
      "sources": [
       "samhsarec"
      ],
@@ -38443,7 +38454,7 @@ window.GG_LEARN = {
        "cue": {
         "at": [1, 3, 5]
        },
-       "say": "Chris keeps three kinds of tools close, and each one tends a part of the tree. For his mind, he meditates on his breath through the day, and gives his full attention to whatever he is doing. That is Bark. For his body, he walks every day and goes for a long run once a week. That is Leaves. And for spirit, which for him means his feelings, he writes. He says he can literally write it out. For many people, spirit also reaches down into Roots, to whatever they hold above everything."
+       "say": "Grounded keeps three kinds of tools close, and each one tends a part of the tree. For the mind, meditate on your breath through the day, and give your full attention to whatever you are doing. That is Bark. For the body, walk every day, and try a long, easy run once a week. That is Leaves. And for spirit, which here means your feelings, write. You can literally write it out. For many people, spirit also reaches down into Roots, to whatever they hold above everything."
       },
       {
        "k": "big",
@@ -38484,7 +38495,7 @@ window.GG_LEARN = {
        "k": "big",
        "h": "Small steps still count.",
        "sub": "Tend one part a little each day.",
-       "say": "You get to heal one small piece at a time. Chris puts it simply. As long as he keeps moving in the right direction, he is making progress. Each video in this series offers one tool for one part of your tree."
+       "say": "You get to heal one small piece at a time. Put simply, as long as you keep moving in the right direction, you are making progress. Each video in this series offers one tool for one part of your tree."
       },
       {
        "k": "big",
@@ -38570,13 +38581,14 @@ window.GG_LEARN = {
       },
       {
        "k": "story",
-       "eyebrow": "From Chris's Notebook",
-       "title": "Living Sober",
+       "chris": false,
+       "eyebrow": "From the Grounded Team",
+       "title": "A Morning Meditation",
        "lines": [
         "Even a short morning meditation can change the whole day."
        ],
        "lesson": "A few minutes can set the tone.",
-       "say": "Meditation is one of the healthy ways Chris, one of Grounded's founders, turns to when he wants to feel better. He says even a short morning meditation can change the whole day."
+       "say": "Meditation is one of the healthiest ways we know to feel better. Even a short morning meditation can change the whole day."
       },
       {
        "k": "big",
@@ -38960,15 +38972,16 @@ window.GG_LEARN = {
       },
       {
        "k": "story",
-       "eyebrow": "From Chris's Notebook",
-       "title": "Living Sober",
+       "chris": false,
+       "eyebrow": "From the Grounded Team",
+       "title": "Easy and Steady",
        "lines": [
-        "I love the way I feel after I run for about an hour.",
-        "You don't need to run fast.",
-        "I watch my heart rate instead of my pace."
+        "An easy run can leave you relaxed for days.",
+        "Easy and slow is plenty.",
+        "Watch your heart rate instead of your pace."
        ],
        "lesson": "Easy and steady is enough.",
-       "say": "Chris walks every day, and running is one of his strongest tools. He says he loves the way he feels after a run of about an hour, and a long run leaves him relaxed for days. His advice is simple. Run easy, and watch your heart rate instead of your pace."
+       "say": "The Grounded team loves walking every day, and running is one of the strongest tools we know. Many people love the way they feel after an easy run of about an hour, and a long run can leave you relaxed for days. The advice is simple. Run easy, and watch your heart rate instead of your pace."
       },
       {
        "k": "flow",
@@ -39087,7 +39100,7 @@ window.GG_LEARN = {
        "eyebrow": "Growing a Healthy Tree, Lesson 6",
        "h": "Cold Water and the Sauna",
        "sub": "Heat to unwind, cool water to reset.",
-       "say": "This lesson is about two old ways people change how they feel: warm heat and cool water. Chris, one of Grounded's founders, uses the sauna often. Here is how to try them gently and safely."
+       "say": "This lesson is about two old ways people change how they feel: warm heat and cool water. Many people find the sauna a favorite way to unwind. Here is how to try them gently and safely."
       },
       {
        "k": "big",
@@ -39097,14 +39110,15 @@ window.GG_LEARN = {
       },
       {
        "k": "story",
-       "eyebrow": "From Chris's Notebook",
-       "title": "Living Sober",
+       "chris": false,
+       "eyebrow": "From the Grounded Team",
+       "title": "A Relaxing Getaway",
        "lines": [
-        "Regular sauna sessions have become a strong resource for me.",
+        "Regular sauna time can become a strong resource.",
         "After a very long day, a long hot sauna is a relaxing getaway."
        ],
        "lesson": "A healthy way to unwind.",
-       "say": "Chris calls the sauna one of his strongest resources. After a very long day, when he wants to escape, a long, hot sauna gives him a relaxing getaway."
+       "say": "Regular sauna time can become one of your strongest resources. After a very long day, a long, hot sauna can be a relaxing getaway."
       },
       {
        "k": "flow",
@@ -39230,14 +39244,15 @@ window.GG_LEARN = {
       },
       {
        "k": "story",
-       "eyebrow": "From Chris's Notebook",
-       "title": "My Fitness Journey",
+       "chris": false,
+       "eyebrow": "From the Grounded Team",
+       "title": "Peace Outdoors",
        "lines": [
-        "I found so much peace and refreshment in the forests, beaches, and rivers.",
-        "I never stopped exploring."
+        "Forests, beaches, and rivers bring so much peace and refreshment.",
+        "Keep exploring."
        ],
        "lesson": "Peace grows outdoors.",
-       "say": "When Chris began hiking every weekend, he found something he had been missing. He found so much peace and refreshment in the forests, beaches, and rivers that he never stopped exploring."
+       "say": "Many people who begin hiking every weekend find something they had been missing. They find so much peace and refreshment in the forests, beaches, and rivers that they keep on exploring."
       },
       {
        "k": "flow",
@@ -39367,15 +39382,16 @@ window.GG_LEARN = {
       },
       {
        "k": "story",
-       "eyebrow": "From Chris's Notebook",
-       "title": "Living Sober Is Hard",
+       "chris": false,
+       "eyebrow": "From the Grounded Team",
+       "title": "On the Page",
        "lines": [
-        "Writing is how I process stuck emotions.",
-        "I am able to literally write it out.",
-        "As I write, I find out how I truly feel."
+        "Writing helps stuck emotions move.",
+        "You can literally write it out.",
+        "As you write, you find out how you truly feel."
        ],
        "lesson": "Write it out.",
-       "say": "For Chris, writing is how he processes stuck emotions. He says he can literally write it out. As he puts words to what he feels, he discovers how he truly feels."
+       "say": "For many people, writing is how stuck emotions start to move. You can literally write it out. As you put words to what you feel, you discover how you truly feel."
       },
       {
        "k": "flow",
@@ -40955,8 +40971,8 @@ window.GG_LEARN = {
   {
    "id": "birch-shelf-try",
    "kind": "support",
-   "title": "Practices From Chris's Shelf",
-   "who": "Short practices drawn from the books on Chris's shelf.",
+   "title": "Practices From the Grounded Shelf",
+   "who": "Short practices drawn from the books on the Grounded shelf.",
    "lessons": [
     {
      "id": "br-st-rhythm",
@@ -40972,7 +40988,7 @@ window.GG_LEARN = {
       {
        "k": "title",
        "hero": "birch",
-       "eyebrow": "Practices From Chris’s Shelf",
+       "eyebrow": "Practices From the Grounded Shelf",
        "h": "Steady Rhythm Reset",
        "sub": "Let rhythm settle your body.",
        "say": "When stress or old memories leave your body buzzing, rhythm can help it settle. This practice uses a steady beat, tapping, rocking, or walking, to bring your body back to calm. It takes about three minutes."
@@ -41063,7 +41079,7 @@ window.GG_LEARN = {
       {
        "k": "title",
        "hero": "birch",
-       "eyebrow": "Practices From Chris’s Shelf",
+       "eyebrow": "Practices From the Grounded Shelf",
        "h": "The Creator Question",
        "sub": "What do you want here?",
        "say": "When something goes sideways, it is easy to get stuck on the problem. This practice gives you one question that moves you toward what you want. It takes a few minutes."
@@ -41157,7 +41173,7 @@ window.GG_LEARN = {
       {
        "k": "title",
        "hero": "birch",
-       "eyebrow": "Practices From Chris’s Shelf",
+       "eyebrow": "Practices From the Grounded Shelf",
        "h": "Your Reason to Rise",
        "sub": "What gets you up in the morning.",
        "say": "This practice helps you name your reason to rise, the thing that gets you out of bed with a little spark. It takes about three minutes, and you might want something to write on."
@@ -41231,7 +41247,7 @@ window.GG_LEARN = {
       {
        "k": "title",
        "hero": "birch",
-       "eyebrow": "Practices From Chris’s Shelf",
+       "eyebrow": "Practices From the Grounded Shelf",
        "h": "Walk It Out After a Hard Day",
        "sub": "Twenty minutes to a clearer mind.",
        "say": "After a hard day, a walk can turn the weight into something you can carry. This practice is a twenty minute walk with a simple plan. Watch now, then head out the door."
@@ -41324,7 +41340,7 @@ window.GG_LEARN = {
       {
        "k": "title",
        "hero": "birch",
-       "eyebrow": "Practices From Chris’s Shelf",
+       "eyebrow": "Practices From the Grounded Shelf",
        "h": "A Ten Minute Mood Walk",
        "sub": "Ten brisk minutes outside.",
        "say": "When your mood is low or your focus is foggy, ten brisk minutes outside can help. This practice shows you how. Watch now, then go."
@@ -46207,8 +46223,8 @@ window.GG_LEARN = {
   },
   {
    "id": "grove-shelf",
-   "title": "From Chris's Shelf",
-   "who": "Lessons drawn from the books on Chris's shelf, in our own words.",
+   "title": "From the Grounded Shelf",
+   "who": "Lessons drawn from the books on the Grounded shelf, in our own words.",
    "pages": [
     "gr-pg-secret-garden"
    ],
@@ -46226,7 +46242,7 @@ window.GG_LEARN = {
       {
        "k": "title",
        "hero": "grove",
-       "eyebrow": "From Chris’s Shelf, Lesson 1",
+       "eyebrow": "From the Grounded Shelf, Lesson 1",
        "h": "Our Family Is a Forest",
        "sub": "Sharing, shelter, and growing side by side.",
        "say": "A family is a lot like a forest. This lesson shares what people who study forests have learned about how trees live together, and what it can teach a family about sharing, shelter, and growing side by side."
@@ -51359,7 +51375,7 @@ window.GG_LEARN = {
       "k": "paint",
       "img": "pb/as-6-branches-5",
       "side": "b",
-      "eyebrow": "Practices From Chris’s Shelf",
+      "eyebrow": "Practices From the Grounded Shelf",
       "h": "Three Kind Acts a Week",
       "sub": "Four weeks. Twelve kind acts. Notice what grows.",
       "say": "Three Kind Acts a Week. For four weeks, you'll plan and do three kind acts each week, and notice what grows.",
@@ -51671,7 +51687,7 @@ window.GG_LEARN = {
       "k": "paint",
       "img": "pb/as-g-blowup-you-4",
       "side": "b",
-      "eyebrow": "Practices From Chris’s Shelf",
+      "eyebrow": "Practices From the Grounded Shelf",
       "h": "Getting to Know the Angry Part",
       "sub": "A guided meditation, about five minutes.",
       "say": "Getting to Know the Angry Part. This is a guided meditation, about five minutes. Find a spot where you can sit still.",
@@ -51821,7 +51837,7 @@ window.GG_LEARN = {
       "k": "paint",
       "img": "p/prac/pine-phone-check-sq",
       "side": "b",
-      "eyebrow": "Practices From Chris’s Shelf",
+      "eyebrow": "Practices From the Grounded Shelf",
       "h": "Train Your Attention",
       "sub": "Two weeks, a few minutes a day.",
       "say": "Train Your Attention. Attention is like a muscle. A few minutes a day can make it stronger.",
@@ -52537,7 +52553,7 @@ window.GG_LEARN = {
       "k": "paint",
       "img": "p/prac/oak-meditation-sq",
       "side": "b",
-      "eyebrow": "Practices From Chris’s Shelf",
+      "eyebrow": "Practices From the Grounded Shelf",
       "h": "Getting to Know the Angry Part",
       "sub": "A guided meditation, about five minutes.",
       "say": "Getting to Know the Angry Part. This is a guided meditation, about five minutes. Find a seat where you can be still.",
@@ -52690,7 +52706,7 @@ window.GG_LEARN = {
       "k": "paint",
       "img": "p/prac/birch-sleep-sq",
       "side": "b",
-      "eyebrow": "Practices From Chris’s Shelf",
+      "eyebrow": "Practices From the Grounded Shelf",
       "h": "Two Weeks to Steadier Sleep",
       "sub": "Five steps, fourteen days.",
       "say": "Two Weeks to Steadier Sleep. Five simple steps, kept for fourteen days, to help your sleep find a steady rhythm.",
@@ -52829,7 +52845,7 @@ window.GG_LEARN = {
       "k": "paint",
       "img": "p/prac/birch-phone-check-sq",
       "side": "b",
-      "eyebrow": "Practices From Chris’s Shelf",
+      "eyebrow": "Practices From the Grounded Shelf",
       "h": "Train Your Attention",
       "sub": "Two weeks, a few minutes a day.",
       "say": "Train Your Attention. Attention is like a muscle. A few minutes a day can make it stronger.",
@@ -52958,7 +52974,7 @@ window.GG_LEARN = {
       "k": "paint",
       "img": "p/prac/oak-meditation-sq",
       "side": "b",
-      "eyebrow": "Practices From Chris’s Shelf",
+      "eyebrow": "Practices From the Grounded Shelf",
       "h": "Getting to Know the Angry Part",
       "sub": "A guided meditation, about five minutes.",
       "say": "Getting to Know the Angry Part. This is a guided meditation, about five minutes. Find a seat where you can be still.",
@@ -53110,7 +53126,7 @@ window.GG_LEARN = {
       "k": "paint",
       "img": "p/prac/oak-sleep-sq",
       "side": "b",
-      "eyebrow": "Practices From Chris’s Shelf",
+      "eyebrow": "Practices From the Grounded Shelf",
       "h": "Two Weeks to Steadier Sleep",
       "sub": "Five steps, fourteen days.",
       "say": "Two Weeks to Steadier Sleep. Five simple steps, kept for fourteen days, to help your sleep find a steady rhythm.",
@@ -53254,7 +53270,7 @@ window.GG_LEARN = {
       "k": "paint",
       "img": "p/prac/sequoia-sleep-sq",
       "side": "b",
-      "eyebrow": "Practices From Chris’s Shelf",
+      "eyebrow": "Practices From the Grounded Shelf",
       "h": "Two Weeks to Steadier Sleep",
       "sub": "Five steps, fourteen days.",
       "say": "Two Weeks to Steadier Sleep. Five simple steps, kept for fourteen days, to help your sleep find a steady rhythm.",
@@ -53379,7 +53395,7 @@ window.GG_LEARN = {
   ]
  }
 };
-  var NEWT = {'aspen-shelf-try': {id: 'aspen-shelf-try', kind: 'support', title: "Practices From Chris's Shelf", who: "Short practices drawn from the books on Chris's shelf.", lessons: [], after: 'aspen-support'}};
+  var NEWT = {'aspen-shelf-try': {id: 'aspen-shelf-try', kind: 'support', title: "Practices From the Grounded Shelf", who: "Short practices drawn from the books on the Grounded shelf.", lessons: [], after: 'aspen-support'}};
   function src(l) {
     try { Object.defineProperty(l, 'srcHtml', { configurable: true, enumerable: false, get: function () { return window.GGSources ? GGSources.line(l.sources || [], { tag: 'small', practice: true }) : undefined; } }); } catch (e) {}
   }

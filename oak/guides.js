@@ -2951,7 +2951,7 @@ window.OAK_GUIDES = { rings: LC_RINGS, links: L, topics: LC_TOPICS, maple: SAP }
    ],
    "you": "Watching a new habit grow can bring back old fears. Take them seriously, and keep your own support close. Your calm, kind noticing helps more than worry does."
   },
-  "faith": "If faith is part of your life, it can be a deep resource for healing, and, as Chris found, it can also become a place to hide, when it turns into performance or pride. Grace, honesty, and humility keep it life-giving. If faith isn't part of your life, any community or cause can become a stage for image; the same honesty keeps it real.",
+  "faith": "If faith is part of your life, it can be a deep resource for healing, and, as many people find, it can also become a place to hide, when it turns into performance or pride. Grace, honesty, and humility keep it life-giving. If faith isn't part of your life, any community or cause can become a stage for image; the same honesty keeps it real.",
   "practices": [
    "leaves|Walk or Jog",
    "bark|Meditation",
