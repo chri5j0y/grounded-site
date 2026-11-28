@@ -77,7 +77,9 @@
     if (window.GG_FAMGROVE_OFF) return Promise.resolve(false);
     if (liveP) return liveP;
     if (now() - liveNo < 600000 || now() - (+window.GG_FAMGROVE_NONE || 0) < 600000) return Promise.resolve(false);   // asked a moment ago (here or by the sync): not live yet
-    try { if (sessionStorage.getItem('gg-famgrove-on') === V) { S.on = true; return (liveP = Promise.resolve(true)); } } catch (e) {}
+    // remembered from earlier in this tab, but still wait for the sign in to finish restoring, so the load that follows
+    // knows who is here (BLD 1080: coming back to The Grove from The Grounded Way showed only this device)
+    try { if (sessionStorage.getItem('gg-famgrove-on') === V) { S.on = true; return (liveP = ready().then(function () { return true; })); } } catch (e) {}
     liveP = ready().then(function () {
       if (!X()) return false;
       return api('GET', '/famgrove', null, { quiet401: true, tries: 1 }).then(function () { return true; }, function (e) { return !!(e && e.why === 'signin' && e.status === 401); });
@@ -351,9 +353,9 @@
     if (!S.g || !S.g.people) return [];
     return S.g.people.map(function (p) {
       var m = meOf(p.account), lp = localProfile(p.account);
-      var name = clip(m.name || (lp && lp.name) || p.name || signinName(p.account) || (p.account === myId() ? 'You' : p.role === 'guest' ? 'A Guest' : 'Family Member'), 40);
+      var name = clip(m.name || (lp && lp.name) || p.name || signinName(p.account) || (p.account === myId() ? 'You' : p.role === 'guest' ? 'A Guest' : 'Waiting to Open The Grove'), 40);
       var tree = m.tree && typeof m.tree === 'object' ? m.tree : (lp && lp.shared && lp.shared.tree) || { show: false };
-      return { id: p.account, name: name, avatar: m.avatar || (lp && lp.avatar) || '', age: m.age || (lp && lp.age) || AGE[p.role] || 'adult', role: p.role, guest: p.role === 'guest', me: p.account === myId(), shared: { tree: tree } };
+      return { id: p.account, name: name, avatar: goodAv(m.avatar) || goodAv(lp && lp.avatar) || '', age: m.age || (lp && lp.age) || AGE[p.role] || 'adult', role: p.role, guest: p.role === 'guest', me: p.account === myId(), shared: { tree: tree } };
     });
   }
   function me(kid) { var ps = people(), id = kid || myId(); return ps.find(function (p) { return p.id === id; }) || null; }
@@ -478,9 +480,12 @@
   }
   function myKind(k, kid) { var by = who(kid), m = myMe(by); m.d.kind = clip(k, 20); m.d.u = now(); touch('grove', m.n); return commit(); }
   // my line in the grove: name, picture, age, and the tree line (days tended, season, rings, recent parts) when the switch is on
+  // a picture the grove may show: an illustrated avatar ("av:fox") or a small uploaded photo (160 px, about 15 KB), which
+  // travels only inside the family's locked space (BLD 1080: Chris's photo showed as an initial, cut short before)
+  function goodAv(v) { return typeof v === 'string' && (/^av:[a-z0-9-]{1,40}$/i.test(v) || (/^data:image\/(jpeg|png|webp);base64,/.test(v) && v.length <= 60000)) ? v : ''; }
   function meLine(p, show) {
     var t = obj(obj(p && p.shared).tree), on = show !== false && t.show !== false && !!t.tool;
-    return { name: clip(p && p.name, 40), avatar: p && typeof p.avatar === 'string' ? p.avatar.slice(0, 80) : '', age: p && p.age || 'adult',
+    return { name: clip(p && p.name, 40), avatar: goodAv(p && p.avatar), age: p && p.age || 'adult',
       tree: on ? { tool: t.tool, show: true, days: +t.days || 0, rings: +t.rings || 0, season: +t.season || 1, updated: t.updated || '', recent: arr(t.recent).slice(0, 14).map(function (r) { return { d: String(r.d || '').slice(0, 10), parts: arr(r.parts).map(String).slice(0, 6) }; }), willow: t.tool === 'willow' } : { show: false } };
   }
   function myProfile() {
