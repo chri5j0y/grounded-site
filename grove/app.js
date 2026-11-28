@@ -656,6 +656,7 @@ window.render = render;
 function groveBar() {
   const K = KW(), locked = G.lockOn && !vaultOpen();
   let h = `<div class="gv-bar"><div class="gv-bar-id"><span class="gv-fam-ic" aria-hidden="true">${icon('grove')}</span><div><b>${esc(G.name || K.name)}</b><small>${esc(K.long)}${G.lockOn ? (locked ? ' · Locked' : ' · Unlocked') : ''}</small></div></div><div class="gv-bar-acts">`;
+  h += `<a class="btn btn-line btn-sm" href="/home/#today">The Grounded Way</a>`;   // BLD 1081: back to Today in one tap
   if (ROOT.groves.length > 1) h += `<button class="btn btn-line btn-sm" data-act="pick" aria-expanded="${S.pick}">Switch Grove</button>`;
   if (ROOT.groves.length < MAX_GROVES) h += `<button class="btn btn-line btn-sm" data-act="newgrove">New Grove</button>`;
   if (G.lockOn && !locked) h += `<button class="btn btn-line btn-sm" data-act="glock">${icon('lock')} Lock</button>`;

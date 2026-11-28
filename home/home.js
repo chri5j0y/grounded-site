@@ -1914,7 +1914,7 @@
     famT = setTimeout(function () {
       var go = function () { var F = window.GGFamilyGrove; if (!F) return; F.live().then(function (on) { if (on) return F.load().then(function () { return F.publishTree(); }); }).catch(function () {}); };
       if (window.GGFamilyGrove) return go();
-      var s = document.createElement('script'); s.src = '/shared/gg-famgrove.js?v=c239'; s.onload = go; document.head.appendChild(s);
+      var s = document.createElement('script'); s.src = '/shared/gg-famgrove.js?v=c240'; s.onload = go; document.head.appendChild(s);
     }, 4000);
   }
 
@@ -2524,7 +2524,7 @@
     var fab = T.ready && !plate ? '<button type="button" class="hm-fab lab" data-hm-tab="today=log">' + I('plus') + '<span>Log a Note</span></button>' : '';
     var ls = soberOn() ? soberHtml(soberDate()) : !isKid(S.p) && h.parts.indexOf('sober') >= 0 && !soberDate() ? soberInviteHtml() : ''; if (ls && soberOn()) lsPre();
     return todayHero(done, n) + '<div class="hm-tgrid"><div class="hm-col hm-tmain">' + kidTreeHtml() + wmCardHtml() + ls + nowHtml(items) + (wide ? plate : '') + head + syncNoteHtml() + lead + (T.ready ? holTodayHtml() : '') + '<div class="hm-list" id="hm-today">' + list.map(itemHtml).join('') + '</div>' + movedHtml(T.moved) + moneyTodayHtml() + (wide ? '' : plate + wkb) + (T.ready ? ownLinkHtml() : '') + '</div>' +
-      '<div class="hm-col hm-tside">' + visitTodayHtml() + fourHtml(T) + (wide ? wkb : '') + sideHtml(items, ed) + dailyMedHtml(T) + '</div></div>' + fab;
+      '<div class="hm-col hm-tside">' + visitTodayHtml() + fourHtml(T) + (wide ? wkb : '') + sideHtml(items, ed) + dailyMedHtml(T) + famGroveCardHtml() + '</div></div>' + fab;
   }
   function visitTodayHtml() { try { return window.GGVisit && GGVisit.todayHtml ? GGVisit.todayHtml(S.id, S.tree) || '' : ''; } catch (e) { return ''; } }
   function findItem(key) { var T = todayItems(), all = []; T.items.forEach(function (x) { all.push(x); arr(x.then).forEach(function (y) { all.push(y); }); if (x.alt) all.push(x.alt); if (x.alt2) all.push(x.alt2); }); return all.filter(function (x) { return x.key === key; })[0] || null; }
@@ -6178,6 +6178,34 @@
     return all.filter(function (x) { return x && x.src === 'tend' && x.kind === 'meditation'; })[0] || null;
   }
   function medName(x) { return (x.fill && x.fill.title) || x.ftitle || x.title; }
+  /* BLD 1081 (Chris, November 28, 2026: "easier to get to the Grove, and then easier to get back"; "GL BLD 1081"): Today
+     carries a Your Family Grove card for anyone in a Household once the Family grove is switched on, with the family's
+     names and one tap into The Grove (or, before it is planted, the way to plant it). The Grounded Way never needs The
+     Grove: the card simply stays away until the grove answers. */
+  var FGC = { busy: false, done: false };
+  function famGroveCardHtml() {
+    if (!acctIn() || !window.GGSync || !GGSync.household || !GGSync.household()) return '';
+    var F = window.GGFamilyGrove;
+    if (!F || !F.ready()) {
+      if (!FGC.busy && !FGC.done) {
+        FGC.busy = true;
+        var go = function () { var F2 = window.GGFamilyGrove; if (!F2) { FGC.busy = false; return; } F2.live().then(function (on) { return on ? F2.load() : null; }).catch(function () {}).then(function () { FGC.busy = false; FGC.done = true; var r = route(); if (app() && r.tab === 'today' && !r.sub) refreshPane(); }); };
+        if (window.GGFamilyGrove) go(); else { var s = document.createElement('script'); s.src = '/shared/gg-famgrove.js?v=c240'; s.onload = go; s.onerror = function () { FGC.busy = false; FGC.done = true; }; document.head.appendChild(s); }
+      }
+      return '';
+    }
+    var st = F.st(), open = '<a class="hm-btn sm hm-pill" href="/grove/">' + I('sprout') + 'Open The Grove</a>';
+    var head = function (t) { return '<article class="hm-card hm-p-branches hm-fgc"><div class="hm-hd">' + pb('/shared/heroes/p/site-menu-tile-the-grove-tile.webp') + '<div style="min-width:0"><div class="hm-k">The Grove</div><h3 class="hm-h3">' + esc(t) + '</h3></div></div>'; };
+    if (!st.g) {
+      if (st.house && st.house.canPlant) return head('Plant Your Family Grove') + '<p class="hm-sub">Your Household can grow together in The Grove, each on their own phone.</p><div class="hm-acts tight">' + open + '</div></article>';
+      return '';
+    }
+    var ps = (F.people() || []).filter(function (x) { return !x.guest; });
+    var names = ps.map(function (x) { return x.me ? 'You' : x.name; }).filter(function (n) { return n && n !== 'Waiting to Open The Grove'; });
+    var wait = ps.length - names.length;
+    var line = names.length ? names.join(', ') + (wait ? ', and ' + wait + ' more on the way' : '') : '';
+    return head('Your Family Grove') + (line ? '<p class="hm-sub">' + esc(line) + '</p>' : '') + '<div class="hm-acts tight">' + open + '</div></article>';
+  }
   function dailyMedHtml(T) {
     var tm = tendMedOf(T);
     // On Today, the day's own meditation card already holds it, so the side card keeps the Spirit practice only.
