@@ -1665,6 +1665,7 @@
     else if (sub) body = subbarHtml(tab, sub) + (sub === 'quiet' ? medTopHtml() : '') + '<div id="hm-tend" class="hm-sec" data-sec="' + sub + '"><div class="hm-loading">Opening ' + esc(SUBS[tab][sub]) + '…</div></div>';
     else body = tabHtml(tab);
     root.innerHTML = shellHtml(tab, body);
+    var gbk = groveBackHtml(tab), hap = gbk && root.querySelector('.hm-app'); if (hap) hap.insertAdjacentHTML('afterbegin', gbk);   // BLD 1082
     paintTabbar(tab);
     if (sub === 'money' && tab === 'library') paintMoney(document.getElementById('hm-money'), r.money);
     else if (sub === 'planner' && tab === 'library') paintPlanner(document.getElementById('hm-planner'), r.planner);
@@ -2582,6 +2583,34 @@
     return '<button type="button" class="hm-wbig ' + cls + '" data-hm-tab="' + tab + '"><span class="pic" aria-hidden="true"><img src="' + esc(art) + '" alt="" loading="lazy" decoding="async"><span class="ic">' + I(icon) + '</span></span>' +
       '<span class="tx"><span class="ey">' + esc(ey) + '</span><b>' + esc(title) + '</b><small>' + esc(line) + '</small></span><span class="go">' + esc(go) + I('arrow') + '</span></button>';
   }
+  /* BLD 1082: The Grove's Family Tools read a short glance from this person's own locked tree: tonight's dinner, this week's
+     dinner names, and the Shopping List counts, written here each time the Week draws (only when something changed). It is
+     a summary inside the same tree, never a second copy of the menu or the list, and The Grounded Way never needs The Grove. */
+  function groveGlance(w, cnt, left, hh) {
+    if (PREVIEW || !S.id || !window.GGP || !GGP.isOpen || !GGP.isOpen(S.id)) return;
+    var days = arr(w.days).map(function (d) { return { d: String(d.date || '').slice(0, 10), t: String(obj(d.dinner).title || '').slice(0, 80) }; }).filter(function (x) { return x.t && /^\d{4}-\d{2}-\d{2}$/.test(x.d); }).slice(0, 7);
+    var g = { wk: w.shopWeek ? 'Week ' + w.shopWeek : weekLabel(w.label), days: days, shop: w.shopKey === null ? null : { n: cnt || 0, left: left == null ? null : left, size: hh || 0 } };
+    var h = GGP.data(S.id, 'home'); if (!h || JSON.stringify(h.grove || null) === JSON.stringify(g)) return;
+    // No save of its own here (a save in the middle of a sync can undo a fresh change): it rides along with this tree's
+    // next save, and a tap on a way into The Grove saves it first (below).
+    h.grove = g; h.groveAt = Date.now(); groveGlance.dirty = S.id;
+  }
+  /* BLD 1082: a Family Tools button in The Grove marks the trip (sessionStorage gg-from-grove, this tab only); while it is
+     there, this screen shows Back to The Grove. Moving to another top tab of The Grounded Way clears it. */
+  function groveBackHtml(tab) {
+    var m = ''; try { m = sessionStorage.getItem('gg-from-grove') || ''; } catch (e) {}
+    if (!m) return '';
+    if (m !== tab) { try { sessionStorage.removeItem('gg-from-grove'); } catch (e) {} return ''; }
+    return '<div class="hm-grovebk"><a class="hm-grovebk-a" href="/grove/#tools" data-gvback="1">' + I('back') + '<span>Back to The Grove</span></a></div>';
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="/grove/"]'); if (!a) return;
+    if (a.hasAttribute('data-gvback')) { try { sessionStorage.removeItem('gg-from-grove'); } catch (x) {} }
+    var gid = groveGlance.dirty; if (!gid || gid !== S.id || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    // the glance goes along to The Grove: save this tree first, then go (a second at most)
+    e.preventDefault(); groveGlance.dirty = ''; var href = a.getAttribute('href'), went = false, go = function () { if (!went) { went = true; location.href = href; } };
+    setTimeout(go, 1500); saveHome().then(go, go);
+  });
   function weekData() { if (!tendReady() || !tendIsReady() || !hasFn('week')) return null; var w = hCall('week', S.wkOff || 0); return w && Array.isArray(w.days) ? w : null; }   // BLD 946: S.wkOff moves the Week tab by whole weeks
   /* BLD 885: the weekly practices lead the Week tab, beside the shopping list on a wide screen. */
   /* BLD 896: Week or Month (Chris: "we could have a monthly calendar avail"); the Month is Tending's own, drawn into the Week tab. */
@@ -2606,6 +2635,7 @@
        Sunday Together Prep, side by side on a wide screen and stacked on a phone. Each opens the same section as before. */
     var cnt = num(w.shopCount), left = num(w.shopLeft);
     var shopLine = (w.shopWeek ? 'Week ' + w.shopWeek : weekLabel(w.label)) + (cnt ? ' · ' + cnt + (cnt === 1 ? ' item' : ' items') + (left != null && left < cnt ? (left ? ', ' + left + ' to go' : ', all in the cart') : '') : '') + (hh ? ' · sized for ' + hh : '');
+    if (!(S.wkOff || 0)) groveGlance(w, cnt, left, hh);
     var shop = w.shopKey === null ? '' : bigCard('hm-wshop hm-tn-g', 'week=shop', w.shopImage || PIMG + 'week-shop.webp', 'cart', w.shopLabel || 'Shop for ' + weekLabel(w.label), 'Shopping List', shopLine, 'Open the List');
     var prepC = w.prepKey ? bigCard('hm-wprep hm-tn-k', 'week=prep', w.prepImage || PIMG + 'week-prep-sq.webp', 'people', 'Sunday', w.prepLabel || 'Sunday Together Prep', w.prepSub || 'Cook and Helper, side by side: the week\'s head start in one afternoon.', 'Open Prep') : '';
     var find = shop || prepC ? '<div class="hm-wfind' + (shop && prepC ? '' : ' one') + '">' + shop + prepC + '</div>' : '';
@@ -4823,8 +4853,8 @@
   FR.day = ymd(now());
   // Media made with new Audio() never reaches the page, so each play is noted here (a playing clip waits the reload).
   try {
-    var mPlay = HTMLMediaElement.prototype.play;
-    HTMLMediaElement.prototype.play = function () { if (FR.media.indexOf(this) < 0) { FR.media.push(this); if (FR.media.length > 40) FR.media.shift(); } return mPlay.apply(this, arguments); };
+    var frNativePlay = HTMLMediaElement.prototype.play;   // BLD 1084: its own name, so function mPlay (Library sessions) keeps working
+    HTMLMediaElement.prototype.play = function () { if (FR.media.indexOf(this) < 0) { FR.media.push(this); if (FR.media.length > 40) FR.media.shift(); } return frNativePlay.apply(this, arguments); };
   } catch (e) {}
   ['pointerdown', 'keydown', 'wheel', 'touchstart', 'input'].forEach(function (t) { window.addEventListener(t, function () { FR.seen = Date.now(); }, { capture: true, passive: true }); });
   function frTyping() {
