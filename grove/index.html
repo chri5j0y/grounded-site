@@ -688,6 +688,203 @@ select.gv-input{min-height:44px;}
 @media (max-width:520px){.gv-lv-parts{grid-template-columns:repeat(3,minmax(0,1fr));}}
 </style>
 <style>/* Grow With Grounded name in the header (session 20) */.brand-name{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:22px;line-height:1;color:var(--house,#8B5E1A);white-space:nowrap;}.foot-name{display:block;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:28px;line-height:1.1;margin-top:8px;}@media (max-width:640px){.brand .brand-name{display:none;}}</style>
+<style>
+/* =====================================================================
+   BLD 1082: The Grove facelift (Chris, November 28, 2026: "the better, stronger design, more color, more energy, better
+   flow, better layout, kind of like what we had to do with the Grounded Way"). Once a grove is open (body.gv-in): The
+   Grounded Way's warm tokens and cards, the grove's own banner, five tabs (a bottom bar on a phone), and two columns.
+   ===================================================================== */
+body.gv-in{--bg:#F7F1E6;--bg-deep:#EFE5D3;--card:#FFFCF6;--line:#E6DAC4;--ink-soft:#6B5A4D;
+  --gx-grove:#2F5A3F;--gx-grove-s:#DDEBDD;--gx-gold:#8B5E1A;--gx-gold-s:#F3E6CC;--gx-wall:#3F6F94;--gx-wall-s:#DDE8F0;
+  --gx-fruit:#B5452F;--gx-fruit-s:#F6DED6;--gx-kit:#C2601A;--gx-kit-s:#FBE3CF;--gx-leaf:#4E7D4A;--gx-leaf-s:#E0ECD8;--gx-on:#FFFFFF;
+  --gx-band:#1E3325;--gx-band-ink:#F7F1E6;--shadow:0 1px 2px rgba(60,40,20,.06),0 8px 24px rgba(60,40,20,.08);}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) body.gv-in{--bg:#1C1712;--bg-deep:#15110D;--card:#28211A;--ink:#F3EDE3;--ink-soft:#C2B6A4;--line:#3D342A;
+  --gx-grove:#9CCB8A;--gx-grove-s:#26381F;--gx-gold:#E3B25A;--gx-gold-s:#43341B;--gx-wall:#94BAD8;--gx-wall-s:#223446;--gx-fruit:#F0957C;--gx-fruit-s:#47241C;
+  --gx-kit:#FFB278;--gx-kit-s:#4A2C16;--gx-leaf:#9CCB8A;--gx-leaf-s:#26381F;--gx-on:#1C1712;--gx-band:#17271C;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);}}
+:root[data-theme="dark"] body.gv-in{--bg:#1C1712;--bg-deep:#15110D;--card:#28211A;--ink:#F3EDE3;--ink-soft:#C2B6A4;--line:#3D342A;
+  --gx-grove:#9CCB8A;--gx-grove-s:#26381F;--gx-gold:#E3B25A;--gx-gold-s:#43341B;--gx-wall:#94BAD8;--gx-wall-s:#223446;--gx-fruit:#F0957C;--gx-fruit-s:#47241C;
+  --gx-kit:#FFB278;--gx-kit-s:#4A2C16;--gx-leaf:#9CCB8A;--gx-leaf-s:#26381F;--gx-on:#1C1712;--gx-band:#17271C;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);}
+body.gv-in .gg-hero,body.gv-in .gg-parts{display:none !important;}
+body.gv-in #app.wrap{max-width:1240px;padding:22px 24px 40px;z-index:5;}   /* above the footer, so the phone's bottom bar takes every tap */
+body.gv-in .card{border-radius:22px;}
+body.gv-in .card + .card{margin-top:22px;}
+body.gv-in .btn{font-family:'Barlow',sans-serif;text-transform:none;letter-spacing:0;font-weight:700;}
+body.gv-in .section-head{margin:4px 0 18px;}
+
+/* the grove banner: the painting shown whole beside the words (below them on a phone), so no face sits under a title */
+.gv-banner{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);align-items:center;background:var(--gx-band);color:var(--gx-band-ink);border-radius:28px;overflow:hidden;box-shadow:var(--shadow);}
+.gv-bn-pic{order:2;line-height:0;align-self:stretch;display:flex;align-items:center;padding:16px 16px 16px 0;background:var(--gx-band);}
+.gv-bn-pic img{border-radius:18px;}
+.gv-bn-pic img{display:block;width:100%;height:auto;}
+.gv-bn-in{order:1;position:relative;padding:30px 30px 28px 34px;min-width:0;}
+.gv-bn-eye{display:flex;align-items:center;gap:8px;margin:0;font:700 13px/1.2 'Barlow Condensed',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#F1D79A;}
+.gv-bn-eye img{width:28px;height:28px;border-radius:8px;background:#F7F1E6;padding:2px;flex:none;}
+.gv-bn-name{font-size:calc(clamp(34px,4vw,52px) * var(--scale));line-height:1.04;margin:12px 0 8px;color:#FFFFFF;overflow-wrap:anywhere;}
+.gv-bn-name b{font-weight:700;}
+.gv-bn-line{margin:0;font-size:calc(17px * var(--scale));line-height:1.45;opacity:.95;}
+.gv-bn-people{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px;padding:0;}
+.gv-bn-who{display:inline-flex;align-items:center;gap:8px;max-width:100%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:3px 12px 3px 3px;font-size:calc(14px * var(--scale));font-weight:600;line-height:1.2;}
+.gv-bn-who span{overflow-wrap:anywhere;}
+.gv-bn-ok{width:18px;height:18px;border-radius:50%;background:#9CCB8A;color:#1C1712;display:grid;place-items:center;flex:none;font-style:normal;}
+.gv-bn-ok svg{width:13px;height:13px;stroke-width:2.6;}
+.gv-bn-acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;}
+.gv-bn-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;border-radius:999px;padding:9px 18px;font:700 calc(15px * var(--scale)) 'Barlow',sans-serif;text-decoration:none;cursor:pointer;border:1.5px solid transparent;}
+.gv-bn-btn svg{width:18px;height:18px;}
+.gv-bn-btn.main{background:#F1D79A;color:#2C1810;box-shadow:0 6px 18px rgba(241,215,154,.28);}
+.gv-bn-btn.line{background:rgba(255,255,255,.1);color:#FFFFFF;border-color:rgba(255,255,255,.6);}
+.gv-bn-btn:focus-visible{outline:3px solid #F1D79A;outline-offset:3px;}
+.gv-bn-set{position:absolute;top:18px;right:18px;min-height:40px;padding:7px 14px;font-size:calc(14px * var(--scale));}
+.gv-bn-set + .gv-bn-eye{padding-right:120px;}
+#gv-top .gv-pick{margin-top:18px;}
+
+/* five tabs: one rounded bar under the banner on a wide screen, a bottom bar on a phone */
+.gv-nav{margin:20px 0 22px;display:flex;flex-direction:column;gap:12px;align-items:flex-start;}
+.gv-tbar{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px;box-shadow:var(--shadow);max-width:100%;}
+.gv-tb{display:flex;align-items:center;gap:8px;border:0;background:none;border-radius:999px;padding:10px 20px;min-height:44px;font:600 calc(16px * var(--scale)) 'Barlow',sans-serif;color:var(--ink-soft);cursor:pointer;white-space:nowrap;}
+.gv-tb svg{width:20px;height:20px;flex:none;}
+.gv-tb .gv-tbs{display:none;}
+.gv-tb:hover{color:var(--ink);}
+.gv-tb[aria-selected="true"]{background:var(--gx-grove);color:var(--gx-on);}
+.gv-sub{display:flex;gap:8px;flex-wrap:wrap;}
+.gv-sub[hidden]{display:none;}
+.gv-sb{border:1px solid var(--line);background:var(--card);color:var(--ink-soft);border-radius:999px;padding:8px 16px;min-height:40px;font:600 calc(15px * var(--scale)) 'Barlow',sans-serif;cursor:pointer;}
+.gv-sb[aria-pressed="true"]{background:var(--gx-grove-s);color:var(--gx-grove);border-color:transparent;}
+
+/* cards */
+.gv-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;align-items:start;margin-bottom:22px;}
+.gv-grid-even{grid-template-columns:repeat(2,minmax(0,1fr));}
+.gv-col{display:grid;gap:22px;min-width:0;}
+body.gv-in .gv-col > .card + .card,body.gv-in .gv-grid > .card + .card{margin-top:0;}
+.gv-c{padding:0;overflow:hidden;}
+.gv-pad{padding:22px 24px;}
+.gv-pad-top0{padding-top:0;}
+.gv-acc{border-top:5px solid var(--c,var(--gx-grove));}
+.gv-k{font:700 13px/1.2 'Barlow Condensed',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--c,var(--gx-grove));margin:0 0 8px;}
+.gv-h{font-size:calc(28px * var(--scale));margin:0;}
+h2.gv-h{font-size:calc(32px * var(--scale));}
+.gv-sub{color:var(--ink-soft);font-size:calc(16px * var(--scale));line-height:1.5;margin:6px 0 0;}
+.gv-wkn{margin:0;}
+/* a slimmer banner on every tab but Today */
+.gv-banner.slim{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
+.gv-banner.slim .gv-bn-name{font-size:calc(clamp(30px,3.2vw,42px) * var(--scale));}
+.gv-banner.slim .gv-bn-line,.gv-banner.slim .gv-bn-people{display:none;}
+.gv-banner.slim .gv-bn-in{padding-top:24px;padding-bottom:22px;}
+.gv-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px;}
+.gv-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:999px;padding:10px 20px;font:700 calc(15px * var(--scale)) 'Barlow',sans-serif;background:var(--c,var(--gx-grove));color:var(--gx-on);border:1.5px solid var(--c,var(--gx-grove));box-shadow:0 6px 16px rgba(47,90,63,.18);text-decoration:none;cursor:pointer;}
+.gv-btn svg{width:18px;height:18px;}
+.gv-btn.line{background:transparent;color:var(--c,var(--gx-grove));box-shadow:none;}
+.gv-btn[aria-pressed="true"]{background:var(--gx-grove-s);color:var(--gx-grove);border-color:transparent;box-shadow:none;}
+.gv-wait{margin:30px 4px;}
+
+/* Today: the scene with each person's tree, This Week Together, From the Wall */
+.gv-scenec .gl-scene{border-radius:0;}
+.gv-pm{list-style:none;display:flex;justify-content:space-around;flex-wrap:wrap;gap:6px 10px;margin:0;padding:14px 18px 0;}
+.gv-pm li{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:64px;max-width:110px;font-size:calc(13px * var(--scale));color:var(--ink-soft);line-height:1.25;}
+.gv-pm img{width:44px;height:44px;border-radius:12px;margin-bottom:4px;opacity:.8;}
+.gv-pm li.on img{opacity:1;box-shadow:0 0 0 3px var(--gx-grove-s);}
+.gv-pm b{color:var(--ink);font-size:calc(14px * var(--scale));overflow-wrap:anywhere;}
+.gv-prow{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:start;}
+.gv-part-art{display:block;aspect-ratio:1;border-radius:16px;background:var(--bg-deep) center/cover no-repeat;}
+.gv-wps{list-style:none;margin:0;padding:0;}
+.gv-wp{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line);}
+.gv-wp:first-child{border-top:0;padding-top:4px;}
+.gv-wp p{margin:0;}
+.gv-wp-by small{color:var(--ink-soft);font-size:calc(13px * var(--scale));}
+.gv-wp-t{margin-top:2px;overflow-wrap:anywhere;}
+.gv-rxs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px !important;}
+.gv-rx{font-size:calc(13px * var(--scale));padding:3px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--ink-soft);}
+.gv-cheers .gv-chips{margin-top:12px;}
+.gv-cheer.chip{background:var(--gx-grove-s);color:var(--gx-grove);border-color:transparent;}
+
+/* Family Tools: the strip on Today, the tab of painted cards */
+.gv-tls{list-style:none;margin:0;padding:0;}
+.gv-tl{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 18px;border-top:1px solid var(--line);}
+.gv-tl b{display:block;font-size:calc(17px * var(--scale));}
+.gv-tl small{display:block;color:var(--ink-soft);font-size:calc(14px * var(--scale));line-height:1.35;overflow-wrap:anywhere;}
+.gv-tl-art{display:block;width:76px;height:76px;border-radius:16px;background:var(--bg-deep) center/cover no-repeat;flex:none;}
+.gv-go{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:0;cursor:pointer;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c);text-decoration:none;}
+.gv-go svg{width:18px;height:18px;stroke-width:2.2;}
+.gv-thead{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:20px;}
+.gv-thead h2{font-size:calc(44px * var(--scale));margin:0;}
+.gv-thead .gv-sub{max-width:520px;}
+.gv-tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;}
+body.gv-in .gv-tgrid > .card + .card{margin-top:0;}
+.gv-tc{display:flex;flex-direction:column;}
+.gv-tc .gv-pad{flex:1;display:flex;flex-direction:column;}
+.gv-tc .gv-row{margin-top:auto;padding-top:16px;}
+.gv-tc-art{position:relative;aspect-ratio:2/1;background:var(--bg-deep) center/cover no-repeat;}
+.gv-tag{position:absolute;left:14px;top:14px;background:rgba(28,23,18,.72);color:#FFFFFF;font:700 12px 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:6px 10px;border-radius:999px;}
+.gv-tmoney{grid-column:1/-1;display:grid;grid-template-columns:minmax(140px,240px) minmax(0,1fr);}
+.gv-tmoney .gv-tc-art.sq{aspect-ratio:auto;min-height:100%;}
+.gv-peek{margin-top:12px;display:grid;gap:6px;}
+.gv-pk{display:flex;gap:10px;align-items:baseline;font-size:calc(15px * var(--scale));overflow-wrap:anywhere;}
+.gv-pk span{font:700 12px 'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--c);min-width:52px;flex:none;}
+.gv-where{display:inline-flex;align-items:center;gap:6px;font-size:calc(13px * var(--scale));color:var(--ink-soft);}
+.gv-where svg{width:14px;height:14px;}
+.gv-minis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px;}
+.gv-mini{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;padding:12px 16px;text-decoration:none;color:var(--ink);}
+body.gv-in .gv-minis > .card + .card{margin-top:0;}
+.gv-mini .gv-tl-art{width:64px;height:64px;border-radius:14px;}
+.gv-mini b{display:block;}
+.gv-mini small{display:block;color:var(--ink-soft);font-size:calc(14px * var(--scale));line-height:1.35;}
+.gv-ages{margin-top:22px;padding:18px 22px;border-radius:22px;background:var(--gx-grove-s);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;font-size:calc(15px * var(--scale));line-height:1.45;}
+.gv-ages b{display:block;font-family:'Cormorant Garamond',serif;font-size:calc(22px * var(--scale));color:var(--gx-grove);}
+.gv-subhead{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:0 0 18px;}
+.gv-subhead h2{margin:0;}
+.gv-kplan:empty{display:none;}
+
+/* More: painted rows */
+.gv-mrs{list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+.gv-mr{width:100%;display:grid;grid-template-columns:64px minmax(0,1fr) 22px;gap:14px;align-items:center;padding:12px 16px;text-align:left;font:inherit;color:var(--ink);cursor:pointer;}
+.gv-mr .gv-tl-art{width:64px;height:64px;border-radius:14px;}
+.gv-mr b{display:block;font-size:calc(18px * var(--scale));}
+.gv-mr small{display:block;color:var(--ink-soft);font-size:calc(14px * var(--scale));line-height:1.35;}
+.gv-mr > svg{width:20px;height:20px;color:var(--gx-grove);}
+.gv-rb{margin-bottom:22px;}
+
+/* the who's here line */
+body.gv-in .gv-here{border-radius:18px;padding:8px 10px 8px 12px;box-shadow:var(--shadow);}
+
+/* phone: the banner's painting on top, one column, the five tabs as a bottom bar like The Grounded Way's */
+@media (max-width:900px){
+  .gv-banner{grid-template-columns:1fr;border-radius:24px;}
+  .gv-bn-pic{order:1;padding:0;}
+  .gv-bn-pic img{border-radius:0;}
+  .gv-banner.slim{grid-template-columns:1fr;}
+  .gv-banner.slim .gv-bn-pic{display:none;}
+  .gv-bn-in{order:2;padding:18px 18px 20px;}
+  .gv-bn-set{top:14px;right:14px;}
+  .gv-grid,.gv-grid-even{grid-template-columns:1fr;gap:16px;}
+  .gv-col{gap:16px;}
+}
+@media (max-width:700px){
+  body.gv-in #app.wrap{padding:14px 16px 24px;}
+  body.gv-in{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px));}
+  .gv-bn-name{font-size:calc(36px * var(--scale));margin:10px 0 6px;}
+  .gv-bn-line{font-size:calc(16px * var(--scale));}
+  .gv-bn-btn{padding:8px 14px;font-size:calc(14px * var(--scale));}
+  .gv-nav{margin:16px 0 16px;}
+  .gv-nav .gv-tbar{position:fixed;left:0;right:0;bottom:0;z-index:40;border-radius:0;border:0;border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.08);padding:6px 2px calc(8px + env(safe-area-inset-bottom,0px));justify-content:space-around;gap:0;}
+  .gv-tb{flex:1 1 0;min-width:0;flex-direction:column;gap:3px;padding:8px 2px 4px;border-radius:12px;font-size:12px;position:relative;}
+  .gv-tb .gv-tbl{display:none;}
+  .gv-tb .gv-tbs{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}
+  .gv-tb svg{width:22px;height:22px;}
+  .gv-tb[aria-selected="true"]{background:none;color:var(--gx-grove);}
+  .gv-tb[aria-selected="true"]::before{content:"";position:absolute;top:-6px;left:50%;width:34px;height:4px;margin-left:-17px;border-radius:4px;background:var(--gx-grove);}
+  .gv-pad{padding:18px;}
+  .gv-h{font-size:calc(25px * var(--scale));}
+  h2.gv-h{font-size:calc(28px * var(--scale));}
+  .gv-prow{grid-template-columns:84px minmax(0,1fr);gap:14px;}
+  .gv-tl{grid-template-columns:64px minmax(0,1fr) auto;padding:12px 14px;gap:12px;}
+  .gv-tl .gv-tl-art{width:64px;height:64px;}
+  .gv-thead{flex-direction:column;align-items:flex-start;gap:6px;}
+  .gv-thead h2{font-size:calc(36px * var(--scale));}
+  .gv-tgrid,.gv-minis,.gv-ages,.gv-mrs{grid-template-columns:1fr;gap:16px;}
+  .gv-tmoney{grid-template-columns:1fr;}
+  .gv-tmoney .gv-tc-art.sq{aspect-ratio:2/1;min-height:0;background-position:center 20%;}
+}
+@media print{#gv-top,.gv-nav{display:none !important;}}
+</style>
 <link rel="stylesheet" href="/shared/gg-footer.css?v=b756">
 <script src="/shared/gg-ease.js?v=ez1"></script>
 </head>
@@ -719,6 +916,7 @@ select.gv-input{min-height:44px;}
 <section class="gg-parts" style="--dot:#2F5A3F;--dot-dark:#9CC3A6" aria-label="Tend Four, Grow Two"><ul class="gg-parts-in"><li class="gg-part" data-part="roots"><div><b>Roots: What grounds us</b><span>Calm, values, wonder, and gratitude</span></div></li><li class="gg-part" data-part="bark"><div><b>Bark: Mind</b><span>Your thoughts, feelings, and focus</span></div></li><li class="gg-part" data-part="leaves"><div><b>Leaves: Body</b><span>Food, movement, rest, and a healthy body</span></div></li><li class="gg-part" data-part="branches"><div><b>Branches: Relationships</b><span>The people you love, face to face</span></div></li><li class="gg-part" data-part="trunk"><div><b>Trunk: Meaning</b><span>Grows from your tending</span></div></li><li class="gg-part" data-part="fruit"><div><b>Fruit: Hope</b><span>Grows from your tending</span></div></li></ul></section>
 
 <main class="wrap" id="app">
+  <div id="gv-top"></div>
   <nav class="tabs" id="tabs" role="tablist" aria-label="Grove sections"></nav>
   <div id="view" aria-live="polite"></div>
 </main>
@@ -760,7 +958,7 @@ select.gv-input{min-height:44px;}
 <script src="/shared/gg-live.js?v=c184"></script>
 <script src="/shared/gg-gifts.js?v=c232"></script>
 <script src="/shared/gg-famgrove.js?v=c240"></script>
-<script src="/grove/app.js?v=c240"></script>
+<script src="/grove/app.js?v=c241"></script>
 <script>
 /* Read aloud, built in like Maple */
 (function () {
@@ -770,12 +968,20 @@ select.gv-input{min-height:44px;}
     if (!view) return;
     R.setProfile({ pref: 'female', rate: 0.92, key: 'gg_voice_grove' });
     function readView() { R.read(view); }
+    // BLD 1082: once a grove is open, Read Aloud lives in More (its slot #gv-rbslot); before that, at the top as before
     function ensureBar() {
+      if (document.body.classList.contains('gv-in')) {
+        var slot = document.getElementById('gv-rbslot');
+        if (!slot || slot.querySelector('.gg-rbar')) return false;
+        slot.appendChild(R.toggle({ key: KEY, onRead: readView }));
+        return true;
+      }
       if (view.querySelector(':scope > .gg-rbar')) return false;
       view.insertBefore(R.toggle({ key: KEY, onRead: readView }), view.firstChild);
       return true;
     }
     ensureBar();
+    window.GV_RB = ensureBar;   // BLD 1082: The Grove calls it after each draw, so the switch finds its place in More
     var rd = window.render; if (rd) window.render = function () {
       R.stop(); var r = rd.apply(this, arguments); ensureBar();
       if (R.isOn(KEY)) { clearTimeout(t); t = setTimeout(readView, 450); }

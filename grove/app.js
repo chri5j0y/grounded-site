@@ -58,6 +58,17 @@ Object.assign(ICON, {
  plan:`<path d="M6 3.5h9l3 3V20.5H6z"/><path d="M9 10h6M9 13.5h6M9 17h4"/>`,
  circle:`<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="6.6" r="1.5"/><circle cx="17" cy="14.6" r="1.5"/><circle cx="7" cy="14.6" r="1.5"/>`
 });
+// BLD 1082: the five tabs and the banner
+Object.assign(ICON, {
+ home:`<path d="M3.5 10.5 12 4l8.5 6.5V20a1 1 0 0 1-1 1h-4.6v-6h-5.8v6H4.5a1 1 0 0 1-1-1z"/>`,
+ dots:`<circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/>`,
+ wall:`<path d="M20.5 15a2 2 0 0 1-2 2H7.5l-4 3.5V5.5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2z"/>`,
+ sun:`<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/>`,
+ leaf:`<path d="M11 20.5A7 7 0 0 1 4 13.5c0-6 7-9 16-9 0 9-3 16-9 16z"/><path d="M4 20.5c4-4 7-6 11-8"/>`,
+ screen:`<rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="M8 20.5h8M12 16.5v4"/>`,
+ go:`<path d="M5 12h14M13 6l6 6-6 6"/>`,
+ checkc:`<circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.8 2.8L16.2 9.6"/>`
+});
 // =====================================================================
 // THE GROVE . WHERE OUR TREES GROW TOGETHER
 // Rebrand Session 5, rebuilt for families and groups in Grove 1: The App (GWG BLD 770).
@@ -598,22 +609,55 @@ if (FGX()) { FGX().on(() => fgSync()); FGX().live().then(on => { FG_ON = !!on; i
 function fgCard() { return FG_ON && FGX() && !fgOn() ? FGX().cardHtml({ bring: fgHasOld(), name: (fgOld() || {}).name }) : ''; }
 const fgKid = () => { const a = me(); return !!(fgOn() && a && a.role === 'kid'); };
 const fgSay = e => FGX() ? FGX().say(e) : 'That did not go through.';
-function fgCheersHtml() {
-  const F = FGX(), a = me(), others = people().filter(p => !a || p.id !== a.id);
-  return `<div class="card gv-cheers"><h3>Send a Cheer</h3><label class="lbl" for="gv-cto">To</label><select id="gv-cto" class="gv-input"><option value="">The whole grove</option>${others.map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('')}</select><div class="gv-chips">${F.CHEERS.map((c, i) => `<button type="button" class="chip" data-act="fgcheer" data-id="${i}">${esc(c)}</button>`).join('')}</div></div>`;
-}
+// Before a grove is open (a visitor, or someone starting): the tab row as it was, under the hero.
 function tabs() {
-  if (!G || S.setup) return [['grove', G ? 'New Grove' : 'Start Our Grove', 'grove']].concat(giftsAny() ? giftsTab() : [], [['life', 'When Life Changes', 'guide'], ['how', 'How it works', 'how'], ['learn', 'Learn', 'play']]);
-  const K = KW(), t = [['grove', 'Our Grove', 'grove'], ['checkin', K.checkin, 'week'], ['plan', 'Growth Plan', 'plan'], ['together', 'Together', 'heart']].concat(isFamily() || S.tab === 'gifts' ? giftsTab() : [], [['life', 'When Life Changes', 'guide']]);
-  if (fgOn() && !FGX().grown()) for (let i = t.length - 1; i >= 0; i--) if (t[i][0] === 'checkin' || t[i][0] === 'plan') t.splice(i, 1);
-  if (isFamily() || G.wallOn) t.push(['wall', G.kind === 'classroom' ? 'Teacher Notes' : 'The Wall', 'people']);
-  if (isFamily() && hasEarlier()) t.push(['earlier', 'Earlier', 'journal']);
-  t.push(['how', 'How it works', 'how'], ['settings', 'Settings', 'gear'], ['learn', 'Learn', 'play']);
-  return t;
+  return [['grove', G ? 'New Grove' : 'Start Our Grove', 'grove']].concat(giftsAny() ? giftsTab() : [], [['life', 'When Life Changes', 'guide'], ['how', 'How it works', 'how'], ['learn', 'Learn', 'play']]);
+}
+/* ---------- BLD 1082: five tabs once a grove is open ----------
+   Chris (November 28, 2026, "GL BLD 1082"): Today, The Wall, Together, Family Tools, More, a bottom bar on the phone like
+   The Grounded Way. Each tab keeps its own places under it (Together: the check-in and the plan; Family Tools: the Planner
+   and Gift Lists; More: When Life Changes, Earlier, How It Works, Settings, Learn), so every data-tab name and every old
+   address (#checkin, #plan, #gifts, #life, #wall, #earlier, #how, #settings) still lands. A Classroom grove reads Today,
+   Together, Class Check-in, Teacher Notes (or Our Class Plan), More; a faith community, small group, or team grove reads
+   Today, Together, its check-in, The Wall (or its plan), More. */
+const grownHere = () => !fgOn() || FGX().grown();
+function mainTabs() {
+  const K = KW(), cls = G.kind === 'classroom';
+  if (isFamily()) return [['grove', 'Today', 'sun', 'Today'], ['wall', 'The Wall', 'wall', 'Wall'], ['together', 'Together', 'heart', 'Together']]
+    .concat(toolsFor() ? [['tools', 'Family Tools', 'home', 'Family Tools']] : [], [['more', 'More', 'dots', 'More']]);
+  return [['grove', 'Today', 'sun', 'Today'], ['together', 'Together', 'heart', 'Together'], ['checkin', K.checkin, 'check', 'Check-in'],
+    G.wallOn ? ['wall', cls ? 'Teacher Notes' : 'The Wall', 'wall', cls ? 'Notes' : 'Wall'] : ['plan', K.plan, 'plan', 'Plan'], ['more', 'More', 'dots', 'More']];
+}
+function subTabs(grp) {
+  const K = KW(), T0 = toolsFor();
+  if (grp === 'together') return [['together', 'This Week']].concat(isFamily() ? (grownHere() ? [['checkin', K.checkin], ['plan', K.plan]] : []) : G.wallOn ? [['plan', K.plan]] : []);
+  if (grp === 'tools') return T0 ? [['tools', 'All Family Tools']].concat(T0.planner === 'full' ? [['planner', 'Family Planner']] : [], T0.gifts && GIFTS_ON ? [['gifts', 'Gift Lists']] : []) : [];
+  if (grp === 'more') return [['more', 'All of More'], ['life', 'When Life Changes']].concat(!T0 && isFamily() && GIFTS_ON ? [['gifts', 'Gift Lists']] : [], isFamily() && hasEarlier() ? [['earlier', 'Earlier']] : [], [['how', 'How It Works'], ['settings', 'Settings'], ['learn', 'Learn']]);
+  return [];
+}
+// Which of the five a place sits under (library, from the site search, sits under More)
+function groupOf(id) {
+  const m = mainTabs();
+  if (m.some(x => x[0] === id)) return id;
+  for (const g of ['together', 'tools', 'more']) if (subTabs(g).some(x => x[0] === id)) return g;
+  return id === 'library' ? 'more' : '';
 }
 function renderTabs() {
-  const t = tabs(); if (S.tab !== 'library' && S.tab !== 'gifts' && !t.some(x => x[0] === S.tab)) S.tab = 'grove';
-  $('#tabs').innerHTML = t.map(([id, label, ic]) => `<button class="tab" role="tab" aria-selected="${S.tab === id}" data-tab="${id}">${icon(ic)}${esc(label)}</button>`).join('');
+  const nav = $('#tabs');
+  if (!G || S.setup) {
+    nav.className = 'tabs'; nav.setAttribute('role', 'tablist');
+    const t = tabs(); if (S.tab !== 'library' && S.tab !== 'gifts' && !t.some(x => x[0] === S.tab)) S.tab = 'grove';
+    nav.innerHTML = t.map(([id, label, ic]) => `<button class="tab" role="tab" aria-selected="${S.tab === id}" data-tab="${id}">${icon(ic)}${esc(label)}</button>`).join('');
+    return;
+  }
+  // an account Family grove still opening keeps the place it was asked for (Back to The Grove lands on #tools)
+  const waiting = !!G.acct && !fgOn();
+  if (!groupOf(S.tab) && S.tab !== 'gifts' && !(waiting && ['tools', 'planner', 'checkin', 'plan'].includes(S.tab))) S.tab = 'grove';
+  const cur = groupOf(S.tab) || ({ tools: 'tools', planner: 'tools', gifts: toolsFor() ? 'tools' : 'more', checkin: 'together', plan: 'together' })[S.tab] || 'more';
+  nav.className = 'gv-nav'; nav.removeAttribute('role');
+  let h = `<div class="gv-tbar" role="tablist" aria-label="Grove sections">${mainTabs().map(([id, label, ic, short]) => `<button type="button" class="gv-tb" role="tab" aria-selected="${cur === id}" data-tab="${id}">${icon(ic)}<span class="gv-tbl">${esc(label)}</span><span class="gv-tbs" aria-hidden="true">${esc(short)}</span></button>`).join('')}</div>`;
+  ['together', 'tools', 'more'].forEach(g => { const s = subTabs(g); if (s.length > 1) h += `<div class="gv-sub" data-grp="${g}"${g === cur ? '' : ' hidden'}>${s.map(([id, label]) => `<button type="button" class="gv-sb" aria-pressed="${S.tab === id}" data-tab="${id}">${esc(label)}</button>`).join('')}</div>`; });
+  nav.innerHTML = h;
 }
 let LAST_SCENE = '';
 // The hero strip follows this grove's wording: Plain shows Roots: What grounds us (GWG BLD 907).
@@ -639,29 +683,61 @@ function render() {
   renderTabs();
   const v = $('#view');
   window.GROVE_PLAIN = plainMode();
-  const body = !G || S.setup ? ({ how: viewHow, library: viewLibrary, life: viewLife, gifts: GIFTS_ON ? viewGifts : null }[S.tab] || viewSetup)()
-    : ({ grove: viewGrove, checkin: viewCheckin, plan: viewPlan, together: viewTogether, life: viewLife, wall: viewWall, earlier: viewEarlier, how: viewHow, settings: viewSettings, library: viewLibrary, gifts: GIFTS_ON ? viewGifts : null }[S.tab] || viewGrove)();
-  v.innerHTML = (G && !S.setup ? groveBar() : '') + (isFamily() && !S.setup ? hereBar() : '') + body;
+  const inGrove = !!(G && !S.setup);
+  document.body.classList.toggle('gv-in', inGrove);   // BLD 1082: the selling hero and the parts strip step aside once a grove is open
+  const body = !inGrove ? ({ how: viewHow, library: viewLibrary, life: viewLife, gifts: GIFTS_ON ? viewGifts : null }[S.tab] || viewSetup)()
+    : ({ grove: viewToday, checkin: viewCheckin, plan: viewPlan, together: viewTogether, tools: viewTools, planner: viewPlanner, more: viewMore, life: viewLife, wall: viewWall, earlier: viewEarlier, how: viewHow, settings: viewSettings, library: viewLibrary, gifts: GIFTS_ON ? viewGifts : null }[S.tab] || viewToday)();
+  const top = $('#gv-top'); if (top) top.innerHTML = inGrove ? bannerHtml() : '';
+  // the Family Planner keeps its own place on the page while The Grove redraws around it
+  const keep = PLN.box && PLN.box.isConnected ? PLN.box : null; if (keep) keep.remove();
+  v.innerHTML = (isFamily() && inGrove && groupOf(S.tab) !== 'more' ? hereBar() : '') + body;
+  plannerMount(keep);
   // The Today scene plays a short moment (birds and a soft wind) when it opens, then rests still.
-  const key = G && S.tab === 'grove' && !S.setup ? G.id : '';
+  const key = inGrove && S.tab === 'grove' ? G.id : '';
   if (window.GGLiving && document.getElementById('gl-scene')) GGLiving.mount({ done: GV_DONE, moment: !!key && key !== LAST_SCENE });
   LAST_SCENE = key;
   if (S.tab === 'library' && S.lib.q) libFind();
   if (S.tab === 'gifts') giftsMount();
+  if (inGrove) toolsFill();
+  if (inGrove && window.GV_RB) window.GV_RB();
   lcReadBar();
 }
 window.render = render;
 
-/* ---------- which grove: the grove bar, switching, and making a new grove ---------- */
-function groveBar() {
-  const K = KW(), locked = G.lockOn && !vaultOpen();
-  let h = `<div class="gv-bar"><div class="gv-bar-id"><span class="gv-fam-ic" aria-hidden="true">${icon('grove')}</span><div><b>${esc(G.name || K.name)}</b><small>${esc(K.long)}${G.lockOn ? (locked ? ' · Locked' : ' · Unlocked') : ''}</small></div></div><div class="gv-bar-acts">`;
-  h += `<a class="btn btn-line btn-sm" href="/home/#today">The Grounded Way</a>`;   // BLD 1081: back to Today in one tap
-  if (ROOT.groves.length > 1) h += `<button class="btn btn-line btn-sm" data-act="pick" aria-expanded="${S.pick}">Switch Grove</button>`;
-  if (ROOT.groves.length < MAX_GROVES) h += `<button class="btn btn-line btn-sm" data-act="newgrove">New Grove</button>`;
-  if (G.lockOn && !locked) h += `<button class="btn btn-line btn-sm" data-act="glock">${icon('lock')} Lock</button>`;
-  h += `</div></div>`;
-  if (S.pick) h += `<div class="card gv-pick"><h3>Our Groves</h3><p class="muted">Up to ${MAX_GROVES} groves on this device, each with its own kind and lock.</p><ul class="gv-fam-list">${ROOT.groves.map(g => `<li><span class="gv-fam-ic" aria-hidden="true">${icon('grove')}</span><div><b>${esc(g.name || KW(g.kind).name)}</b><span>${esc(KW(g.kind).long)}</span></div>${g.id === G.id ? '<span class="muted">Open now</span>' : `<button type="button" class="btn btn-gold btn-sm" data-act="go" data-id="${esc(g.id)}">Open</button>`}</li>`).join('')}</ul></div>`;
+/* ---------- which grove: the banner, switching, and making a new grove ----------
+   BLD 1082: once a grove is open, its own painted banner leads the page (the selling hero is for visitors): the kind's
+   painting shown whole (BLD 976: no face under the words, no head cut), the grove's name, one live line, each person with a
+   check when they tended today, The Grounded Way (BLD 1081), Switch Grove or New Grove, and Settings. A Classroom grove
+   leads with Class Screen. The banner keeps the class gv-bar, so Bring Our Grove Along and the tests find the name. */
+const NUMW = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
+const numW = n => NUMW[n] || String(n);
+const tendedToday = p => { const t = treeOf(p), d = today(); return t.show && t.recent.some(r => r.d === d); };
+function featPractice() {
+  const w = weekNo(), v = vaultOpen() ? V() : null, plan = v ? v.plan : (fgOn() && FGX().planPids().length ? { items: FGX().planPids().map(pid => ({ pid })) } : null);
+  const its = plan ? (plan.items || []).map(x => TP[x.pid]).filter(Boolean) : [];
+  if (its.length) return { pr: its[w % its.length], from: 'plan' };
+  const f = TP[T.featured[w]], kp = kindPractices();
+  return { pr: f && (f.kinds || []).includes(G.kind) ? f : kp[(w * 5) % Math.max(1, kp.length)] || null, from: 'theme' };
+}
+function bannerHtml() {
+  const K = KW(), locked = G.lockOn && !vaultOpen(), cls = G.kind === 'classroom', fam = isFamily(), ps = fam ? people() : [];
+  const tdn = ps.filter(tendedToday).length, n = ps.length;
+  const line = fam && n ? (n === 1 ? 'One tree in the grove so far.' : `${numW(n)} trees growing together.`) + (tdn ? ` ${numW(tdn)} tended today.` : ' The grove is ready for today.')
+    : `${K.We} grows together, one small practice at a time.`;
+  const chips = ps.slice(0, 10).map(p => `<li class="gv-bn-who">${window.GGAv ? GGAv.html(p.avatar, p.name, 28) : ''}<span>${esc(p.name)}</span>${tendedToday(p) ? `<i class="gv-bn-ok" title="Tended today">${icon('check')}<b class="sr-only">, tended today</b></i>` : ''}</li>`).join('');
+  const feat = cls ? featPractice().pr : null;
+  let acts = cls && feat ? `<button type="button" class="gv-bn-btn main" data-gc-screen="${esc(feat.id)}">${icon('screen')}Class Screen</button><a class="gv-bn-btn line" href="/home/#today">${icon('leaf')}The Grounded Way</a>`
+    : `<a class="gv-bn-btn main" href="/home/#today">${icon('leaf')}The Grounded Way</a>`;   // BLD 1081: back to Today in one tap
+  if (ROOT.groves.length > 1) acts += `<button type="button" class="gv-bn-btn line" data-act="pick" aria-expanded="${S.pick}">Switch Grove</button>`;
+  else if (ROOT.groves.length < MAX_GROVES) acts += `<button type="button" class="gv-bn-btn line" data-act="newgrove">New Grove</button>`;
+  if (G.lockOn && !locked) acts += `<button type="button" class="gv-bn-btn line" data-act="glock">${icon('lock')}Lock</button>`;
+  const pic = `/shared/heroes/grove/kinds/${KIND_HERO[G.kind] ? G.kind : 'family'}-wide.webp?v=c041`;
+  let h = `<section class="gv-banner gv-bar${S.tab === 'grove' ? '' : ' slim'}" aria-label="${esc(G.name || K.name)}"><div class="gv-bn-pic"><img src="${pic}" alt="" width="2000" height="800" decoding="async"></div>
+    <div class="gv-bn-in"><button type="button" class="gv-bn-btn line gv-bn-set" data-tab="settings">${icon('gear')}Settings</button>
+      <p class="gv-bn-eye"><img src="/shared/marks/grove.svg?v=c238" alt="" width="28" height="28">The Grove · ${esc(K.name)} Grove${G.lockOn ? (locked ? ' · Locked' : '') : ''}</p>
+      <h1 class="gv-bn-name"><b>${esc(G.name || K.name)}</b></h1><p class="gv-bn-line">${esc(line)}</p>
+      ${chips ? `<ul class="gv-bn-people" aria-label="Who is in the grove">${chips}</ul>` : ''}<div class="gv-bn-acts">${acts}</div></div></section>`;
+  if (S.pick) h += `<div class="card gv-pick"><h3>Our Groves</h3><p class="muted">Up to ${MAX_GROVES} groves on this device, each with its own kind and lock.</p><ul class="gv-fam-list">${ROOT.groves.map(g => `<li><span class="gv-fam-ic" aria-hidden="true">${icon('grove')}</span><div><b>${esc(g.name || KW(g.kind).name)}</b><span>${esc(KW(g.kind).long)}</span></div>${g.id === G.id ? '<span class="muted">Open now</span>' : `<button type="button" class="btn btn-gold btn-sm" data-act="go" data-id="${esc(g.id)}">Open</button>`}</li>`).join('')}</ul>${ROOT.groves.length < MAX_GROVES ? '<button type="button" class="btn btn-line btn-sm" data-act="newgrove">New Grove</button>' : ''}</div>`;
   return h;
 }
 function switchTo(id) { const g = ROOT.groves.find(x => x.id === id); if (!g) return; fixGrove(g); G = g; ROOT.active = id; S.pick = false; S.ci = null; S.pd = null; S.view = ''; S.sel = null; persist(); render(); toast('Now in ' + (g.name || KW(g.kind).name) + '.'); }
@@ -756,14 +832,8 @@ function groveToday() {
     : 'The grove has been resting in the mist. Everything is kept. One practice brings the sun.';
   return { light, line, done, parts: [...parts], K };
 }
-function groveTodayHtml() {
-  if (!window.GGLiving) return '';
-  const sc = groveToday(); GV_DONE = sc.done;
-  return `<div class="card gv-today">${GGLiving.html({ app: 'grove', light: sc.light, label: sc.line })}
-    <div class="gv-today-strip"><ul class="gv-marks" aria-label="Parts tended today">${TEND6.map(p => `<li class="${sc.parts.includes(p.key) ? 'on' : ''}" style="--pc:${p.color}"><span aria-hidden="true"></span>${p.name}<b class="sr-only">${sc.parts.includes(p.key) ? ', tended today' : ''}</b></li>`).join('')}</ul>
-    <p class="gv-today-line">${esc(sc.line)}</p></div></div>`;
-}
-function viewGrove() {
+// BLD 1082: the grove of trees, each person, and Your tree in the grove now sit in More (Our Grove), so Today is today.
+function ourGroveHtml() {
   const K = KW(), ps = people(), days = groveDays(), vis = VISITORS.filter(c => days >= c.days).map(c => c.id), next = VISITORS.find(c => days < c.days);
   // A visitor that arrives today opens its wings once (shown once per visit to the page).
   if (S.fresh === null) S.fresh = VISITORS.filter(c => c.days === days && days > 0).map(c => c.id); const fresh = S.fresh; S.fresh = [];
@@ -778,15 +848,6 @@ function viewGrove() {
   famShown.forEach(f => { const made = famDate(f.u), on = !!f.d && made === d0, pp = famParts(f);
     trees.push({ stage: FAM_STAGE[f.t] || 'adult', g: Math.min(1, .12 + f.g / 60), today: on ? pp : [], week: pp, tended: on, misty: !on && between(made, d0) >= 2, kind: 'grove', label: f.n }); });
   let h = '';
-  if (!G.intro) h += `<div class="banner gv-intro"><h2 class="gv-h3">${esc(Wk(W('kinds.' + G.kind + '.introTitle'), G.kind) || 'Where our trees grow together')}</h2><p>${isFamily()
-    ? '<b>Your tree is yours. The grove is ours.</b> Everyone tends their own tree in The Grounded Way: Oak for grown-ups, Birch for young adults, Sequoia for older adults, Pine for high schoolers, Aspen for middle schoolers, Maple for kids. The Grove is where your trees stand side by side. Check in together, make a plan together, and watch the grove grow.'
-    : `<b>This grove belongs to ${esc(K.we)}.</b> Check in together with one shared answer for each question, make a Growth Plan together, and do a few practices side by side. Nothing about any one person is ever asked or kept.`}</p><div class="tools-row" style="justify-content:flex-start"><button class="btn btn-light btn-sm" data-act="intro">Got it</button></div></div>`;
-  if (isFamily()) h += fgCard();
-  h += groveTodayHtml();
-  if (G.kind === 'classroom' && window.GGClass) h += GGClass.dayHtml() + `<div class="section-head"><h2>Class Resets</h2><p>Short guided videos for the whole class, one to three minutes, with a calm voice leading. Tap one and it plays full screen.</p></div>` + GGClass.resetsHtml() + `<p class="no-print"><button type="button" class="btn btn-line btn-sm" data-gc-video="teachers">${icon('play')} Watch: For Teachers</button></p>`;
-  if (window.GGGroveShare && !fgOn()) h += GGGroveShare.cardHtml(G);
-  h += nextStepHtml();
-  h += lcHomeHtml();
   if (hasTrees()) {
     const lead = fgOn() ? (ps.length === 1 ? 'Your tree stands here. Everyone in your Household grows here too, each on their own phone.' : 'Every tree in your Household, side by side, each tended on its own phone.') : isFamily() ? (ps.length ? (ps.length === 1 ? 'One tree so far. Add the people you live with, and their trees grow here too.' : 'Every tree in your household, side by side.') : 'Start with your own tree.')
       : (fam.length ? 'Trees shared by members from The Grounded Way, side by side.' : 'Members can share their own tree here from The Grounded Way, if they choose. It is never required.');
@@ -795,7 +856,7 @@ function viewGrove() {
   }
   h += `<p class="gv-grew">${days ? `${days} ${days === 1 ? 'day' : 'days'} of growing together.` : (isFamily() ? 'The grove grows when anyone tends their tree or the family does a practice together.' : 'The grove grows with every practice done together.')}${next && hasTrees() ? ` Next visitor: ${esc(next.name)}, at ${next.days} ${next.days === 1 ? 'day' : 'days'}.` : ''}</p>`;
   if (fam.length > famShown.length) h += `<p class="muted">${fam.length - famShown.length} more ${fam.length - famShown.length === 1 ? 'tree is' : 'trees are'} in the Family Trees list.</p>`;
-  if (isFamily() && !ps.length) return h + famHtml() + `<div class="card"><h3>Start with your own tree</h3><p>Make a private Grounded profile, then tend your tree in The Grounded Way. It grows here too.</p><div class="tools-row" style="justify-content:flex-start"><button class="btn btn-gold btn-sm" data-act="create">Make my profile</button>${ownTreeChips()}</div></div>` + togetherHtml(days) + moveOnHtml() + helpCardHtml();
+  if (isFamily() && !ps.length) return h + famHtml();
   if (isFamily()) {
     h += `<div class="gv-people" role="list">${ps.map(p => { const t = treeOf(p); return `<button type="button" role="listitem" class="gv-person${S.sel === p.id ? ' on' : ''}" aria-pressed="${S.sel === p.id}" data-act="sel" data-id="${esc(p.id)}">${window.GGAv ? GGAv.html(p.avatar, p.name, 44) : ''}<b>${esc(p.name)}</b><span>${t.show ? `${t.days} ${t.days === 1 ? 'day' : 'days'} tended` : 'Growing quietly'}</span></button>`; }).join('')}</div>`;
     const sp = S.sel && who(S.sel);
@@ -810,7 +871,6 @@ function viewGrove() {
     }
   }
   if (hasTrees()) h += famHtml();
-  h += togetherHtml(days);
   const a = me();
   if (isFamily() && a) {
     const mine = who(a.id), md = myDays(mine), gd = days;
@@ -820,17 +880,250 @@ function viewGrove() {
       <label class="lbl">Kind of tree</label>${row(KINDS, G.kinds[a.id] || 'grove', 'kind', md)}
       ${fgS ? '' : `<label class="lbl">Scenery</label>${row(SCENES, scen, 'scenery', gd)}`}</div>`;
   }
-  return h + moveOnHtml() + helpCardHtml();
+  return h;
 }
-// The next good step for this grove, in one card: a first check-in, a plan, or this week's plan.
-function nextStepHtml() {
+/* ---------- BLD 1082: Today ----------
+   A two column page of cards on a wide screen, one column on a phone. A Family grove: the grove scene with each person's
+   tree, This Week Together, and the newest from the Wall on the left; Family Tools at a glance, Send a Cheer, and (for the
+   grown-ups) the Family Check-in on the right. A Classroom grove leads with Teacher's Day and the Class Resets; a faith
+   community, small group, or team grove leads with its scene. The setup and teaching cards (Our Grove Across Phones in a
+   Family grove, Family Trees, Growing Together, Milestones, Where to Grow Next) moved to Together and More. */
+function introHtml() {
   const K = KW();
-  if (G.lockOn && !vaultOpen()) return `<div class="card gv-next"><h3>${icon('lock')} ${esc(K.checkin)} and ${esc(K.plan)}</h3><p class="muted">Locked with the grove passcode.</p><button class="btn btn-gold btn-sm" data-act="unlock">Unlock</button></div>`;
-  const v = V() || blankVault(), last = v.checkins[v.checkins.length - 1];
-  if (!last) return `<div class="card gv-next"><h3>Start with a ${esc(K.checkin)}</h3><p>${esc(K.time)}, together. One shared answer for each question, talked over as ${esc(K.we)}. Words only, never scores.</p><button class="btn btn-gold btn-sm" data-tab="checkin">Begin</button></div>`;
-  if (!v.plan) return `<div class="card gv-next"><h3>Make ${esc(K.plan)}</h3><p>About five minutes, from your last check-in on ${esc(nice(last.date))}.</p><button class="btn btn-gold btn-sm" data-act="startplan">Make Our Plan</button></div>`;
-  const wk = planWeek(v.plan), its = (v.plan.items || []).map(x => TP[x.pid]).filter(Boolean);
-  return `<div class="card gv-next"><h3>${esc(K.plan)}</h3><p class="muted">Week ${Math.min(12, wk)} of 12${wk > 12 ? ', twelve weeks together' : ''}.</p>${its.length ? `<p>${its.map(p => `<span class="gv-part" style="--pc:${(PARTS6.find(x => x.key === p.part) || {}).color}">${esc(pv(p).name)}</span>`).join(' ')}</p>` : ''}<button class="btn btn-line btn-sm" data-tab="plan">Open Our Plan</button></div>`;
+  if (G.intro) return '';
+  return `<div class="banner gv-intro"><h2 class="gv-h3">${esc(Wk(W('kinds.' + G.kind + '.introTitle'), G.kind) || 'Where our trees grow together')}</h2><p>${isFamily()
+    ? '<b>Your tree is yours. The grove is ours.</b> Everyone tends their own tree in The Grounded Way: Oak for grown-ups, Birch for young adults, Sequoia for older adults, Pine for high schoolers, Aspen for middle schoolers, Maple for kids. The Grove is where your trees stand side by side. Check in together, make a plan together, and watch the grove grow.'
+    : `<b>This grove belongs to ${esc(K.we)}.</b> Check in together with one shared answer for each question, make a Growth Plan together, and do a few practices side by side. Nothing about any one person is ever asked or kept.`}</p><div class="tools-row" style="justify-content:flex-start"><button class="btn btn-light btn-sm" data-act="intro">Got it</button></div></div>`;
+}
+const TREE_NAME = { oak: 'Oak', birch: 'Birch', sequoia: 'Sequoia', pine: 'Pine', aspen: 'Aspen', maple: 'Maple' };
+function markOf(p) { const t = adultTree(p) || (p.age === 'adult' || !TREE_NAME[p.age] ? 'oak' : p.age); return t; }
+function sceneCardHtml() {
+  if (!window.GGLiving) return '';
+  const sc = groveToday(), ps = isFamily() ? people() : []; GV_DONE = sc.done;
+  const td = ps.filter(tendedToday).map(p => p.name);
+  const head = sc.done >= 3 ? 'A bright day in the grove' : sc.done ? 'The light is coming in' : 'A new day in the grove';
+  const line = td.length ? `${list3(td)} tended today.` : sc.line;
+  return `<article class="card gv-c gv-scenec">${GGLiving.html({ app: 'grove', light: sc.light, label: sc.line })}
+    ${ps.length ? `<ul class="gv-pm" aria-label="Our trees">${ps.slice(0, 8).map(p => { const t = markOf(p); return `<li${tendedToday(p) ? ' class="on"' : ''}><img src="/shared/marks/${t}.svg" alt="" width="44" height="44" loading="lazy"><b>${esc(p.name)}</b><small>${p.guest ? 'Guest' : TREE_NAME[t]}</small></li>`; }).join('')}</ul>` : ''}
+    <div class="gv-pad"><p class="gv-k">Our Grove Today</p><h2 class="gv-h">${esc(head)}</h2><p class="gv-sub">${esc(line)}</p></div></article>`;
+}
+function weekCardHtml() {
+  const f = featPractice(), K = KW(); if (!f.pr) return '';
+  const pr = pv(f.pr), done = doneToday(pr.id), w0 = weekStart(today());
+  const days = Object.keys(G.done || {}).filter(d => d >= w0 && d <= today() && (G.done[d] || {})[pr.id]).length;
+  const art = (window.GGClass && GGClass.art(pr.id)) || `/shared/heroes/grove/kinds/${KIND_HERO[G.kind] ? G.kind : 'family'}.webp`;
+  return `<article class="card gv-c gv-acc" style="--c:var(--gx-fruit)"><div class="gv-pad"><p class="gv-k">This Week Together</p><div class="gv-prow"><span class="gv-part-art" role="img" aria-label="${esc(pr.name)}" style="background-image:url('${art}')"></span><div><h3 class="gv-h">${esc(pr.name)}</h3><p class="gv-sub">${esc(pr.text)}</p>
+    <div class="gv-row"><button type="button" class="gv-btn" aria-pressed="${done}" data-act="did" data-id="${esc(pr.id)}">${done ? 'Done Today' : 'We Did It Today'}</button><span class="gv-sub gv-wkn">${f.from === 'plan' ? 'From ' + esc(K.plan) + '. ' : ''}${days ? `${numW(days)} ${days === 1 ? 'day' : 'days'} this week.` : 'Any day this week.'}</span></div></div></div>
+    <div class="gv-row"><button type="button" class="gv-btn line" data-tab="together">See Everything Together</button></div></div></article>`;
+}
+function wallCardHtml() {
+  const a = me(), w0 = weekStart(today()), items = wallItems(w0).concat(wallItems(addDays(w0, -7))).filter(x => x.kind === 'post' || x.kind === 'cheer').slice(0, 2);
+  const row = x => { const p = x.by && x.by !== 'leader' ? who(x.by) : null, r = G.reacts[x.id] || {};
+    const whoBy = REACTS.map(([k, e, l]) => { const n = Object.keys(r).filter(pid => r[pid] === k).map(nameOf); return n.length ? `<span class="gv-rx">${e} ${esc(list3(n))}</span>` : ''; }).join('');
+    const text = x.kind === 'cheer' ? `<b>${esc((FGX() && FGX().CHEERS[x.c]) || '')}</b> ${x.to && who(x.to) ? 'To ' + esc(who(x.to).name) + '.' : 'To the whole grove.'}` : esc(x.text);
+    return `<li class="gv-wp">${p && window.GGAv ? GGAv.html(p.avatar, p.name, 40) : `<span class="gv-dot">${icon('grove')}</span>`}<div><p class="gv-wp-by"><b>${esc(x.before ? x.before + ', from before' : nameOf(x.by))}</b> <small>${esc(nice(x.day))}</small></p><p class="gv-wp-t">${text}</p>${whoBy ? `<p class="gv-rxs">${whoBy}</p>` : ''}</div></li>`; };
+  return `<article class="card gv-c"><div class="gv-pad"><p class="gv-k" style="--c:var(--gx-wall)">From the Wall</p>${items.length ? `<ul class="gv-wps">${items.map(row).join('')}</ul>` : `<p class="gv-sub">The Wall is ready for this week's first post.</p>`}
+    <div class="gv-row" style="--c:var(--gx-wall)"><button type="button" class="gv-btn line" data-tab="wall">Open the Wall</button>${a ? '<button type="button" class="gv-btn" data-tab="wall">Write a Post</button>' : ''}</div></div></article>`;
+}
+function checkinCardHtml() {
+  const K = KW();
+  if (G.lockOn && !vaultOpen()) return `<article class="card gv-c gv-acc" style="--c:var(--gx-gold)"><div class="gv-pad"><p class="gv-k">${esc(K.checkin)}</p><h3 class="gv-h">${icon('lock', 'gv-ic-inline')} ${esc(K.checkin)} and ${esc(K.plan)}</h3><p class="gv-sub">Locked with the grove passcode, on this device.</p><div class="gv-row"><button type="button" class="gv-btn" data-act="unlock">Unlock</button></div></div></article>`;
+  const v = V() || blankVault(), last = latestCheckin();
+  const when = last ? `Last ${K.checkin}: ${nice(last.date)}. ` : '';
+  return `<article class="card gv-c gv-acc" style="--c:var(--gx-gold)"><div class="gv-pad"><p class="gv-k">${isFamily() ? 'For the Grown-ups' : esc(K.checkin)}</p><h3 class="gv-h">${esc(K.checkin)}</h3><p class="gv-sub">${esc(when)}${esc(K.time)}, together. One shared answer for each question, in words.</p>
+    <div class="gv-row"><button type="button" class="gv-btn" data-tab="checkin">${last ? 'Start a Check-in' : 'Start the First Check-in'}</button>${isFamily() || G.wallOn ? `<button type="button" class="gv-btn line" data-tab="plan">${v.plan ? 'Our Growth Plan' : 'Make Our Plan'}</button>` : ''}</div></div></article>`;
+}
+function planCardHtml() {
+  const K = KW();
+  if (G.lockOn && !vaultOpen()) return '';
+  const v = V() || blankVault(), p = v.plan;
+  if (!p) return `<article class="card gv-c gv-acc" style="--c:var(--gx-leaf)"><div class="gv-pad"><p class="gv-k">${esc(K.plan)}</p><h3 class="gv-h">Make ${esc(K.plan)}</h3><p class="gv-sub">About five minutes, from your check-in: one or two Growing Edges and two or three practices.</p><div class="gv-row"><button type="button" class="gv-btn" data-tab="plan">Make Our Plan</button></div></div></article>`;
+  const its = (p.items || []).map(x => TP[x.pid]).filter(Boolean).map(x => pv(x).name), wk = planWeek(p);
+  return `<article class="card gv-c gv-acc" style="--c:var(--gx-leaf)"><div class="gv-pad"><p class="gv-k">${esc(K.plan)}</p><h3 class="gv-h">Growing Edge: ${esc((p.edges || []).map(k => PNAME[k]).join(' and ') || 'Our Own')}</h3><p class="gv-sub">Week ${Math.min(12, wk)} of 12.${its.length ? ' Practices: ' + esc(list3(its)) + '.' : ''}</p><div class="gv-row"><button type="button" class="gv-btn line" data-tab="plan">Open Our Plan</button></div></div></article>`;
+}
+function startTreeHtml() {
+  return `<div class="card gv-c"><div class="gv-pad"><h3 class="gv-h">Start with your own tree</h3><p class="gv-sub">Make a private Grounded profile, then tend your tree in The Grounded Way. It grows here too.</p><div class="tools-row" style="justify-content:flex-start"><button class="btn btn-gold btn-sm" data-act="create">Make my profile</button>${ownTreeChips()}</div></div></div>`;
+}
+function viewToday() {
+  const K = KW(), fam = isFamily(), cls = G.kind === 'classroom';
+  let h = introHtml() + (fam ? fgCard() : '');
+  let L = '', R = '';
+  if (fam) {
+    L = sceneCardHtml() + weekCardHtml() + wallCardHtml();
+    if (!people().length && !fgOn()) L += startTreeHtml();
+    R = toolsGlanceHtml() + (fgOn() && me() ? cheersHtml() : '') + (grownHere() ? checkinCardHtml() : '');
+  } else {
+    if (cls && window.GGClass) L = GGClass.dayHtml() + `<div class="card gv-c"><div class="gv-pad"><p class="gv-k" style="--c:var(--gx-wall)">Class Resets</p><h2 class="gv-h">Short guided videos for the whole class</h2><p class="gv-sub">One to three minutes, with a calm voice leading. Tap one and it plays full screen.</p>${GGClass.resetsHtml()}<button type="button" class="gv-btn line" data-gc-video="teachers">${icon('play')}Watch: For Teachers</button></div></div>`;
+    else L = sceneCardHtml();
+    R = weekCardHtml() + checkinCardHtml() + planCardHtml() + (window.GGGroveShare ? GGGroveShare.cardHtml(G) : '') + moveOnHtml();
+  }
+  return h + `<div class="gv-grid"><div class="gv-col">${L}</div><div class="gv-col">${R}</div></div>` + helpCardHtml();
+}
+function cheersHtml() {
+  const F = FGX(), a = me(), others = people().filter(p => !a || p.id !== a.id);
+  return `<article class="card gv-c gv-cheers"><div class="gv-pad"><p class="gv-k">Send a Cheer</p><h3 class="gv-h">Cheer someone on</h3><label class="lbl" for="gv-cto">To</label><select id="gv-cto" class="gv-input"><option value="">The whole grove</option>${others.map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('')}</select><div class="gv-chips">${F.CHEERS.map((c, i) => `<button type="button" class="chip gv-cheer" data-act="fgcheer" data-id="${i}">${esc(c)}</button>`).join('')}</div></div></article>`;
+}
+
+/* ---------- BLD 1082: Family Tools ----------
+   Chris (November 28, 2026): "the Grove would be a good spot to also have at least ... access to the family menu and the
+   family shopping list and some of the other tools that we've built", then "1": the Family Planner and Gift Lists open right
+   here (the same shared modules and the same locked data); the Family Menu, the Shopping List, and Grounded Money open on
+   their own screen in The Grounded Way, which shows Back to The Grove (sessionStorage gg-from-grove, this tab only).
+   Nothing is copied. Each person sees what The Grounded Way gives them: grown-ups every tool with Grounded Money; Pine and
+   Aspen the menu, the list, and Gift Lists, with the Planner once a grown-up added a Pine tree (Aspen sees the family
+   week); Maple the family's dinners, the family week, and Gift Lists. Guests, a grove on one device, and other kinds of
+   grove hold no Household, so no Family Tools tab. The glance lines read a short summary The Grounded Way leaves in the
+   person's own locked tree each time it draws the Week (home.js groveGlance): never a second copy of the menu or list. */
+const PLANNER_SRC = '/shared/gg-planner.js?v=c232', MEMBER_SRC = '/shared/gg-member.js?v=c180';
+const PLN = { ctl: null, box: null, who: '', load: null };
+// the Grounded profile on this device for the person here (an account's own tree, or a kid's tree opened with the guardian key)
+function localId() {
+  const g = window.GGP; if (!g || !g.list) return '';
+  const act = g.active ? g.active() : null;
+  if (!fgOn()) return act ? act.id : '';
+  const a = me(); if (!a) return '';
+  let trees = {}; try { (g.account && g.account.trees ? g.account.trees() : []).forEach(t => { trees[t.id] = t.account; }); } catch (e) {}
+  const hit = g.list().find(p => { const q = g.get ? g.get(p.id) : p; return ((q && q.kidAcct) || trees[p.id]) === a.id; });
+  return hit ? hit.id : (!KIDHERE && act ? act.id : '');
+}
+function isOpenHere(id) { const g = window.GGP; return !!(id && g && g.isOpen && g.isOpen(id)); }
+function plannerRecHere(id) { if (!isOpenHere(id)) return false; const d = GGP.data(id); return !!(d && d.planner && d.planner.fid); }
+function glance() { const id = localId(); if (!isOpenHere(id)) return null; const h = GGP.data(id, 'home'); return h && h.grove && typeof h.grove === 'object' ? h.grove : null; }
+function toolsFor() {
+  if (!fgOn()) return null;
+  const a = me(); if (!a || a.guest || a.role === 'guest') return null;
+  const age = ['maple', 'aspen', 'pine'].includes(a.age) ? a.age : a.role === 'kid' ? 'maple' : a.role === 'teen' ? 'pine' : 'adult';
+  const rec = plannerRecHere(localId());
+  if (age === 'adult') return { age, menu: 1, shop: 1, planner: 'full', gifts: 1, money: 1, prep: 1, hol: 1 };
+  if (age === 'pine') return { age, menu: 1, shop: 1, planner: rec ? 'full' : '', gifts: 1, money: 0, prep: 1, hol: 1 };
+  if (age === 'aspen') return { age, menu: 1, shop: 1, planner: rec ? 'kid' : '', gifts: 1, money: 0, prep: 1, hol: 1 };
+  return { age, menu: 1, shop: 0, planner: rec ? 'kid' : '', gifts: 1, money: 0, prep: 0, hol: 0 };
+}
+const DAY3 = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const clock = tm => { const m = /^(\d{1,2}):(\d{2})$/.exec(String(tm || '')); if (!m) return ''; const hr = +m[1]; return (hr % 12 || 12) + ':' + m[2] + (hr < 12 ? ' a.m.' : ' p.m.'); };
+// a link that opens The Grounded Way and marks the trip, so its top bar shows Back to The Grove
+const homeLink = (hash, label, cls) => `<a class="${cls || 'gv-btn'}" href="/home/#${hash}" data-gvhome="${hash.split('=')[0]}">${label}</a>`;
+function dinnersOf(g) { const out = {}; ((g && g.days) || []).forEach(x => { if (x && x.d && x.t) out[x.d] = x.t; }); return out; }
+function menuPeek(g) {
+  const d0 = today(), din = dinnersOf(g), ds = Object.keys(din).filter(d => d >= d0).sort().slice(0, 3);
+  return ds.map(d => `<div class="gv-pk"><span>${d === d0 ? 'Tonight' : DAY3[parse(d).getDay()]}</span>${esc(din[d])}</div>`).join('');
+}
+function shopLine(g) { const s = g && g.shop; if (!s) return ''; const n = +s.n || 0, left = s.left == null ? null : +s.left;
+  return (n ? `${n} ${n === 1 ? 'item' : 'items'}${left != null && left < n ? (left ? `, ${left} to go` : ', all in the cart') : ''}` : 'Ready for this week') + (s.size ? ` · sized for ${s.size}` : ''); }
+function toolsGlanceHtml() {
+  const T0 = toolsFor(); if (!T0) return '';
+  const g = glance(), d0 = today(), tonight = dinnersOf(g)[d0];
+  const row = (cls, art, title, line, open, c) => `<li class="gv-tl" style="--c:var(${c})"><span class="gv-tl-art" style="background-image:url('${art}')" aria-hidden="true"></span><div><b>${esc(title)}</b><small${cls ? ` class="${cls}"` : ''}>${line}</small></div>${open}</li>`;
+  const go = (lab, attr) => `<${attr.startsWith('href') ? 'a' : 'button type="button"'} class="gv-go" ${attr} aria-label="${esc(lab)}">${icon('go')}</${attr.startsWith('href') ? 'a' : 'button'}>`;
+  const hgo = (hash, lab) => go(lab, `href="/home/#${hash}" data-gvhome="${hash.split('=')[0]}"`);
+  let rows = '';
+  if (T0.menu) rows += row('', '/shared/heroes/p/kitchen-tonight.webp', "Tonight's Dinner", tonight ? `${esc(tonight)}. From the Family Menu.` : "This week's dinners from your Family Kitchen.", hgo('week', 'Open the Family Menu'), '--gx-kit');
+  if (T0.shop) rows += row('', '/shared/heroes/p/week-shop.webp', 'Shopping List', esc(g && g.shop ? (g.wk ? g.wk + ' · ' : '') + shopLine(g) : 'One list for the whole week, grouped the way you walk the store.'), hgo('week=shop', 'Open the Shopping List'), '--gx-leaf');
+  if (T0.planner) rows += row('gv-plpeek', '/shared/heroes/p/planner-band.webp', T0.planner === 'kid' ? 'Our Family Week' : 'This Week', 'Your family calendar: trips, games, and who is where.', go(T0.planner === 'kid' ? 'Open the family week' : 'Open the Family Planner', `data-tab="${T0.planner === 'kid' ? 'tools' : 'planner'}"`), '--gx-wall');
+  if (T0.gifts && GIFTS_ON) rows += row('', '/shared/heroes/people/gift-wide.webp', 'Gift Lists', 'Wishes and What Fits Me for everyone in your Gift Circle.', go('Open Gift Lists', 'data-tab="gifts"'), '--gx-fruit');
+  return `<article class="card gv-c gv-acc" style="--c:var(--gx-kit)"><div class="gv-pad"><p class="gv-k">Family Tools</p><h2 class="gv-h">Our week at home</h2><p class="gv-sub">Your Household's tools, one tap from the grove.</p></div><ul class="gv-tls">${rows}</ul><div class="gv-pad gv-pad-top0"><button type="button" class="gv-btn line" data-tab="tools">See All Family Tools</button></div></article>`;
+}
+function viewTools() {
+  const T0 = toolsFor();
+  if (!T0) return G.acct && !fgOn() ? '<p class="muted gv-wait">Opening your Family Tools…</p>' : viewToday();
+  const g = glance(), kid = T0.age === 'maple', grownup = T0.age === 'adult';
+  const card = (c, art, tag, k, title, sub, peek, acts, wide) => `<article class="card gv-c gv-tc${wide ? ' wide' : ''}" style="--c:var(${c})"><div class="gv-tc-art" style="background-image:url('${art}')">${tag ? `<span class="gv-tag">${esc(tag)}</span>` : ''}</div><div class="gv-pad"><p class="gv-k">${esc(k)}</p><h3 class="gv-h">${esc(title)}</h3><p class="gv-sub">${sub}</p>${peek ? `<div class="gv-peek">${peek}</div>` : ''}<div class="gv-row">${acts}</div></div></article>`;
+  const where = `<span class="gv-where">${icon('leaf')}Opens in The Grounded Way</span>`;
+  let h = `<div class="gv-thead"><div><p class="gv-k" style="--c:var(--gx-kit)">Your Household</p><h2>Family Tools</h2></div><p class="gv-sub">The same tools you use in The Grounded Way, one tap from the grove. One family menu, one list, one calendar, shared by your Household.</p></div><div class="gv-tgrid">`;
+  if (T0.menu) h += card('--gx-kit', '/shared/heroes/p/kitchen-tonight.webp', 'Family Kitchen', 'Tonight', 'Family Menu', kid ? "What's for dinner this week at home." : "This week's dinners from your Family Kitchen, sized for your table.", menuPeek(g), homeLink('week', 'Open the Family Menu') + where);
+  if (T0.shop) h += card('--gx-leaf', '/shared/heroes/p/week-shop.webp', 'Family Kitchen', (g && g.wk) || 'This Week', 'Shopping List', 'One list for the whole week, grouped the way you walk the store.', g && g.shop ? `<div class="gv-pk"><span>Items</span>${esc(shopLine(g))}</div>` : '', homeLink('week=shop', 'Open the List') + where);
+  if (T0.planner === 'full') h += card('--gx-wall', '/shared/heroes/p/planner-band.webp', 'Opens Right Here', 'This Week', 'Family Planner', 'One calendar for your family: trips, games, days off, the Family Wall, and who is where.', '<div class="gv-plpeek-list"></div>', '<button type="button" class="gv-btn" data-tab="planner">Open the Planner</button>');
+  if (T0.planner === 'kid') h += card('--gx-wall', '/shared/heroes/p/planner-band.webp', '', 'This Week', 'Our Family Week', 'Trips, games, and fun days ahead for your family.', '<div id="gv-kplan" class="gv-kplan"></div>', '');
+  if (T0.gifts && GIFTS_ON) h += card('--gx-fruit', '/shared/heroes/people/gift-wide.webp', 'Opens Right Here', 'Gift Circle', 'Gift Lists', 'Wishes and What Fits Me for everyone in your Gift Circle, so you can surprise each other.', '', '<button type="button" class="gv-btn" data-tab="gifts">Open Gift Lists</button>');
+  if (T0.money) h += `<article class="card gv-c gv-tc gv-tmoney" style="--c:var(--gx-gold)"><div class="gv-tc-art sq" style="background-image:url('/shared/heroes/people/money-sq.webp')"></div><div class="gv-pad"><p class="gv-k">For the Grown-ups</p><h3 class="gv-h">Grounded Money</h3><p class="gv-sub">Your whole money plan on one page: money in, money out, and every line at a glance.</p><div class="gv-row">${homeLink('library=money', 'Open Grounded Money')}${where}</div></div></article>`;
+  h += '</div>';
+  if (T0.prep || T0.hol) h += `<div class="gv-minis">${T0.prep ? `<a class="card gv-c gv-mini" href="/home/#week=prep" data-gvhome="week" style="--c:var(--gx-kit)"><span class="gv-tl-art" style="background-image:url('/shared/heroes/p/week-prep-sq.webp')" aria-hidden="true"></span><span><b>Sunday Together Prep</b><small>Cook and Helper, side by side: the week's head start.</small></span></a>` : ''}${T0.hol ? `<a class="card gv-c gv-mini" href="/home/#week=holidays" data-gvhome="week" style="--c:var(--gx-kit)"><span class="gv-tl-art" style="background-image:url('/shared/heroes/p/kitchen-party-sq.webp')" aria-hidden="true"></span><span><b>Holidays and Gatherings</b><small>Menus and plans for the days you gather.</small></span></a>` : ''}</div>`;
+  if (grownup) h += `<div class="gv-ages"><div><b>Grown-ups</b>Every Family Tool, with Grounded Money.</div><div><b>Teens</b>The Family Menu, the Shopping List, Gift Lists, and the Family Planner once you add them.</div><div><b>Kids</b>The family's dinners, the family week, and Gift Lists.</div></div>`;
+  return h;
+}
+function viewPlanner() {
+  const T0 = toolsFor();
+  if (!T0) return G.acct && !fgOn() ? '<p class="muted gv-wait">Opening the Family Planner…</p>' : viewToday();
+  if (T0.planner !== 'full') return viewTools();
+  const back = `<div class="gv-subhead"><button type="button" class="gv-btn line" data-tab="tools">${icon('back')}Back to Family Tools</button><h2>Family Planner</h2></div>`;
+  if (!isOpenHere(localId())) return back + `<div class="card gv-c"><div class="gv-pad"><h3 class="gv-h">The Family Planner opens with your tree</h3><p class="gv-sub">Open your tree in The Grounded Way once on this device, and the Family Planner opens right here too.</p><div class="gv-row">${homeLink('library=planner', 'Open the Family Planner')}</div></div></div>`;
+  return back + '<div id="gv-plslot"></div>';
+}
+// GGPlanner (shared/gg-planner.js) with a small Grove host: the same module and the same locked Household planner
+function plannerReady() {
+  if (!PLN.load) PLN.load = loadScript(PLANNER_SRC).then(() => {
+    if (!window.GGPlanner) return false;
+    const acctIn = () => !!(window.GGAccount && GGAccount.state && GGAccount.state() !== 'out');
+    GGPlanner.host({
+      id: () => localId() || null,
+      age: () => { const id = localId(), p = id && window.GGP && GGP.get ? GGP.get(id) : null; return (p && p.age) || ((me() || {}).age) || 'adult'; },
+      name: () => { const id = localId(), p = id && window.GGP && GGP.get ? GGP.get(id) : null; return (p && p.name) || ((me() || {}).name) || ''; },
+      member: () => !!(window.GGMember && GGMember.has && GGMember.has()),
+      dinners: off => off ? {} : dinnersOf(glance()),
+      toast: toast,
+      onView: () => {},
+      onMembership: () => { location.href = '/home/#me=membership'; },
+      go: () => { S.tab = 'planner'; render(); pushHash(); },
+      household: () => { if (!acctIn() || !window.GGSync || !GGSync.household || !GGSync.household()) return null; return { shared: GGSync.spaces().some(x => x.kind === 'planner') }; },
+      share: () => GGSync.shareSpace('planner'),
+      gift: (name, mine) => acctIn() && window.GGGifts ? GGGifts.linkFor(name, mine) : null
+    });
+    GGPlanner.on(() => toolsFill(true));
+    return true;
+  });
+  return PLN.load;
+}
+function plannerOff() { if (PLN.ctl) { try { PLN.ctl.destroy(); } catch (e) {} } PLN.ctl = null; PLN.box = null; PLN.who = ''; }
+function plannerMount(keep) {
+  const slot = document.getElementById('gv-plslot');
+  if (!slot) { if (keep || PLN.ctl) plannerOff(); return; }
+  if (keep && PLN.ctl && PLN.who === localId()) { slot.replaceWith(keep); return; }
+  plannerOff();
+  const box = document.createElement('div'); box.id = 'gv-plbox'; box.className = 'gv-plbox'; box.innerHTML = '<p class="muted">Opening the Family Planner…</p>';
+  slot.replaceWith(box); PLN.box = box; PLN.who = localId();
+  // Membership opens the Family Wall inside the Planner, read from the same file The Grounded Way reads
+  plannerReady().then(ok => (ok ? loadScript(MEMBER_SRC).then(() => window.GGMember && GGMember.ready ? GGMember.ready : null).then(() => ok) : ok)).then(ok => {
+    if (!box.isConnected || PLN.box !== box) return;
+    if (!ok) { box.innerHTML = `<p class="muted">The Family Planner is getting ready. Try again in a moment.</p>`; return; }
+    box.innerHTML = ''; PLN.ctl = GGPlanner.render(box, { bare: true, view: 'cal' });
+  });
+}
+// the live lines: the Planner's next days (from the Planner itself) and a kid's family week
+function toolsFill(again) {
+  const T0 = toolsFor(); if (!T0 || !T0.planner) return;
+  const line = document.querySelector('.gv-plpeek'), list = document.querySelector('.gv-plpeek-list'), kid = document.getElementById('gv-kplan');
+  if (!line && !list && !kid) return;
+  plannerReady().then(ok => {
+    if (!ok) return;
+    if (kid && kid.isConnected) GGPlanner.kidCard(kid);
+    if (!(line && line.isConnected) && !(list && list.isConnected)) return;
+    GGPlanner.load().then(plan => {
+      if (!plan || !GGPlanner.model || !GGPlanner.model.byDay) return;
+      const d0 = today(), d6 = addDays(d0, 6); let m = {}; try { m = GGPlanner.model.byDay(plan, d0, d6) || {}; } catch (e) { return; }
+      const evs = []; Object.keys(m).sort().forEach(d => (m[d] || []).forEach(x => { if (x.first !== false && evs.length < 3) evs.push({ d, e: x.ev || {} }); }));
+      if (!evs.length) return;
+      const say = x => `${x.d === d0 ? 'Today' : DAY3[parse(x.d).getDay()]}: ${x.e.t || ''}${x.e.tm ? ', ' + clock(x.e.tm) : ''}`;
+      if (line && line.isConnected) line.textContent = evs.slice(0, 2).map(say).join('. ') + '.';
+      if (list && list.isConnected) list.innerHTML = evs.map(x => `<div class="gv-pk"><span>${x.d === d0 ? 'Today' : DAY3[parse(x.d).getDay()]}</span>${esc(x.e.t || '')}${x.e.tm ? ', ' + esc(clock(x.e.tm)) : ''}</div>`).join('');
+    }, () => {});
+  });
+}
+
+/* ---------- BLD 1082: More ----------
+   When Life Changes, Gift Lists (for a guest, through their own Gift Circle), Earlier, How It Works, Learn, Settings, and
+   Read Aloud, as painted rows; then Picked for Us, Our Grove (the trees side by side and Your tree in the grove), Family
+   Trees, Our Grove Across Phones, and Where to Grow Next. */
+function viewMore() {
+  const fam = isFamily(), kind = KIND_HERO[G.kind] ? G.kind : 'family';
+  const rows = [['life', 'When Life Changes', 'Guides for the changes we go through together.', '/shared/heroes/p/topic-life-changes.webp']]
+    .concat(!toolsFor() && fam && GIFTS_ON ? [['gifts', 'Gift Lists', 'Wishes and What Fits Me for your Gift Circle.', '/shared/heroes/people/gift-porch.webp']] : [],
+      fam && hasEarlier() ? [['earlier', 'Earlier', 'Tending from before, ready to move to your own tree.', `/shared/heroes/grove/kinds/${kind}.webp`]] : [],
+      [['how', 'How It Works', 'Your tree is yours. The grove is ours.', '/shared/heroes/grove-wide.webp'], ['learn', 'Learn', 'Short videos for every grove, with certificates.', '/shared/heroes/p/learn-banner-wide.webp'], ['settings', 'Settings', 'Words, children, the grove lock, printouts, and backups.', '/shared/heroes/p/privacy-settings-sq.webp']]);
+  let h = `<div class="section-head"><h2>More</h2></div><ul class="gv-mrs">${rows.map(([id, t, sub, art]) => `<li><button type="button" class="card gv-c gv-mr" data-tab="${id}"><span class="gv-tl-art" style="background-image:url('${art}')" aria-hidden="true"></span><span><b>${esc(t)}</b><small>${esc(sub)}</small></span>${icon('go')}</button></li>`).join('')}</ul>`;
+  h += `<div class="card gv-c gv-rb"><div class="gv-pad"><p class="gv-k">Read Aloud</p><p class="gv-sub">A calm voice reads each page of The Grove to you.</p><div id="gv-rbslot"></div></div></div>`;
+  h += lcHomeHtml() + ourGroveHtml();
+  if (window.GGGroveShare && fam && !fgOn()) h += GGGroveShare.cardHtml(G);
+  return h + moveOnHtml() + helpCardHtml();
 }
 
 /* ---------- growing together: group totals and milestones ---------- */
@@ -971,7 +1264,7 @@ function viewWall() {
   if (S.wk === 0) {
     if (!isFamily()) h += `<div class="card gv-compose"><label class="lbl" for="gv-post">${cls ? 'A note from the teacher' : 'A note from the leader'}</label><textarea id="gv-post" maxlength="280" rows="3" placeholder="${cls ? 'Our class did the Calm Corner Breath before the test. Proud of you all.' : 'Thank you for showing up for each other this week.'}"></textarea><div class="tools-row" style="justify-content:space-between"><span class="muted">Notes stay on this device. No names of students, please.</span><button class="btn btn-gold btn-sm" data-act="post">Post</button></div></div>`;
     else if (fgOn()) { const kid = fgKid(), F = FGX();
-      h += a ? `<div class="card gv-compose"><label class="lbl" for="gv-post">Post to the wall as ${esc(a.name)}</label>${kid ? `<p class="muted">Start with one of these, then finish it your way.</p><div class="gv-chips">${F.STARTERS.map((t2, i) => `<button type="button" class="chip" data-act="fgstart" data-id="${i}">${esc(t2)}...</button>`).join('')}</div>` : ''}<textarea id="gv-post" maxlength="${kid ? F.KID_MAX : F.POST_MAX}" rows="3" placeholder="${kid ? 'Thank you for the pancakes.' : 'Proud of you for the walk today.'}"></textarea><div class="tools-row" style="justify-content:space-between"><span class="muted">Posts stay locked for your family and welcomed guests. A grown-up can take down any post.</span><button class="btn btn-gold btn-sm" data-act="post">Post</button></div></div>` + fgCheersHtml() : ''; }
+      h += a ? `<div class="card gv-compose"><label class="lbl" for="gv-post">Post to the wall as ${esc(a.name)}</label>${kid ? `<p class="muted">Start with one of these, then finish it your way.</p><div class="gv-chips">${F.STARTERS.map((t2, i) => `<button type="button" class="chip" data-act="fgstart" data-id="${i}">${esc(t2)}...</button>`).join('')}</div>` : ''}<textarea id="gv-post" maxlength="${kid ? F.KID_MAX : F.POST_MAX}" rows="3" placeholder="${kid ? 'Thank you for the pancakes.' : 'Proud of you for the walk today.'}"></textarea><div class="tools-row" style="justify-content:space-between"><span class="muted">Posts stay locked for your family and welcomed guests. A grown-up can take down any post.</span><button class="btn btn-gold btn-sm" data-act="post">Post</button></div></div>` + cheersHtml() : ''; }
     else h += a ? `<div class="card gv-compose"><label class="lbl" for="gv-post">Post to the wall as ${esc(a.name)}</label><textarea id="gv-post" maxlength="280" rows="3" placeholder="Proud of you for the walk today."></textarea><div class="tools-row" style="justify-content:space-between"><span class="muted">Posts stay on this device, for your household. A grown-up can remove any post.</span><button class="btn btn-gold btn-sm" data-act="post">Post</button></div></div>`
       : (people().length ? `<div class="card gv-compose"><p>Choose your picture to write a post or react.</p><button class="btn btn-gold btn-sm" data-act="here">Who's here?</button></div>` : '');
   }
@@ -1014,6 +1307,8 @@ function viewTogether() {
   if (planItems.length) feat = planItems[w % planItems.length];
   else { const f = TP[T.featured[w]]; feat = f && (f.kinds || []).includes(G.kind) ? f : kindPractices()[(w * 5) % Math.max(1, kindPractices().length)]; }
   let h = `<div class="section-head"><h2>Together</h2><p>Things ${esc(K.we)} does side by side. Each one grows the grove. Suggestions only: do one, do several, or skip a week.</p></div>`;
+  // BLD 1082: in a Family grove, the grown-ups' Family Check-in and Growth Plan lead Together as two large cards
+  if (isFamily() && grownHere()) h += `<div class="gv-grid gv-grid-even gv-tg-top">${checkinCardHtml()}${planCardHtml() || ''}</div>`;
   if (planItems.length) h += `<p class="gv-kicker">From ${esc(K.plan)}</p>` + planItems.map(p => { const it = plan.items.find(x => x.pid === p.id) || {}; return practiceCard(p, true, it.anchor ? `<p class="muted">When: ${esc(it.anchor)}</p>` : ''); }).join('');
   else if (feat) h += `<p class="gv-kicker">This week's theme: ${esc(T.themes[w] || '')}</p>` + practiceCard(feat, true);
   if (G.kind === 'classroom' && window.GGClass) h += `<p class="gv-kicker">Class Resets</p>` + GGClass.resetsHtml() + `<p class="muted">Every practice below opens on the Class Screen: big words, one step at a time, a timer, and a calm voice. Use Full Screen on a smartboard or projector.</p>`;
@@ -1026,7 +1321,7 @@ function viewTogether() {
     const grid = G.kind === 'classroom' && window.GGClass; // BLD 982: painted cards in a grid for a class
     h += `<section class="gv-partsec" style="--pc:${p.color}"><h3>${icon(p.key)}${esc(gvLabel(p))}</h3>${grid ? '<div class="gc-grid">' : ''}${list.map(x => practiceCard(x, false)).join('')}${grid ? '</div>' : ''}</section>`;
   });
-  return h;
+  return h + togetherHtml(groveDays());
 }
 
 /* ---------- When Life Changes Together (GWG BLD 774) ----------
@@ -1884,10 +2179,20 @@ function readAloud() {
   const t = $('#gv-qtext'); if (!t || !window.speechSynthesis) { toast('Read Aloud is not available in this browser.'); return; }
   speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t.textContent); u.rate = .92; speechSynthesis.speak(u);
 }
+// BLD 1082: a new tab opens at its top: Today at the banner, the others just under the banner (the tab row on a wide screen)
+function gvScrollTop(k) {
+  if (k === 'grove') { window.scrollTo({ top: 0 }); return; }
+  const nav = $('#tabs'); if (!nav) return;
+  const y = nav.getBoundingClientRect().top + window.scrollY - 76;
+  if (window.scrollY > y) window.scrollTo({ top: Math.max(0, y) });
+}
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-tab]');
-  if (t && (t.closest('#tabs') || t.closest('#view') || t.closest('.gg-hero'))) { e.preventDefault(); if (t.dataset.tab === 'learn') { window.GROVE_PLAIN = plainMode(); if (window.GROVE_VIDS_WORDING) GROVE_VIDS_WORDING(plainMode()); if (window.GGLearn) GGLearn.open('grove'); return; } const k = t.dataset.tab === 'guide' ? 'how' : t.dataset.tab; S.tab = k; S.open = ''; S.view = ''; if (k === 'life') S.lc.open = null; render(); pushHash(); if (t.closest('.gg-hero') || t.closest('#view')) $('#app').scrollIntoView({ behavior: 'smooth' }); return; }
-  const b = e.target.closest('[data-act]'); if (!b || !b.closest('#view')) return;
+  if (t && (t.closest('#tabs') || t.closest('#view') || t.closest('.gg-hero') || t.closest('#gv-top'))) { e.preventDefault(); if (t.dataset.tab === 'learn') { window.GROVE_PLAIN = plainMode(); if (window.GROVE_VIDS_WORDING) GROVE_VIDS_WORDING(plainMode()); if (window.GGLearn) GGLearn.open('grove'); return; } const k = t.dataset.tab === 'guide' ? 'how' : t.dataset.tab; S.tab = k; S.open = ''; S.view = ''; if (k === 'life') S.lc.open = null; render(); pushHash();
+    if (document.body.classList.contains('gv-in')) gvScrollTop(k); else if (t.closest('.gg-hero') || t.closest('#view')) $('#app').scrollIntoView({ behavior: 'smooth' }); return; }
+  // BLD 1082: a Family Tools link into The Grounded Way marks the trip, so The Grounded Way shows Back to The Grove
+  const hl = e.target.closest('a[data-gvhome]'); if (hl) { try { sessionStorage.setItem('gg-from-grove', hl.dataset.gvhome); } catch (x) {} return; }
+  const b = e.target.closest('[data-act]'); if (!b || !(b.closest('#view') || b.closest('#gv-top'))) return;
   const id = b.dataset.id, act = b.dataset.act;
   if (act === 'fgkid') { KIDHERE = id; render(); return; }
   if (act === 'fgback') { KIDHERE = ''; render(); return; }
@@ -2219,7 +2524,7 @@ function fromHash() {
   if (/^#gifts(=|$)/.test(h)) { GIFT_WHO = h.startsWith('#gifts=') ? h.slice(7) : ''; S.tab = 'gifts'; if (window.GGGifts) GGGifts.live().then(on => { GIFTS_ON = !!on; render(); }); render(); const a1 = $('#app'); if (a1) a1.scrollIntoView(); return; }
   if (/^#library(=|$)/.test(h)) { const q = h.startsWith('#library=') ? h.slice(9) : '', hit = libExact(q); S.tab = 'library'; S.lib.q = hit ? '' : q; S.lib.hit = hit ? hit.key : ''; S.open = hit ? hit.key : ''; if (window.GGLibrary) GGLibrary.ready().then(render); render(); const a = $('#app'); if (a) a.scrollIntoView(); }
   else if (/^#(life|talk)(=|$)/.test(h)) { const id = /^#(life|talk)=/.test(h) ? h.slice(h.indexOf('=') + 1) : null; S.tab = 'life'; S.lc.open = id && LC.some(t => t.id === id) ? id : null; render(); const a = $('#app'); if (a) { a.scrollIntoView(); setTimeout(() => a.scrollIntoView(), 350); } }
-  else if (/^#(wall|together|how|earlier|grove|checkin|plan|settings)$/.test(h)) { S.tab = h.slice(1); S.open = ''; S.view = ''; render(); }
+  else if (/^#(wall|together|how|earlier|grove|checkin|plan|settings|tools|planner|more)$/.test(h)) { S.tab = h.slice(1); S.open = ''; S.view = ''; render(); }
 }
 /* Back and Forward (GWG nav fix): tapping a tab or opening a When Life Changes guide adds a history entry (#plan,
    #life=id), so Back steps through The Grove before it leaves. Reading the hash never adds one. One-time links
