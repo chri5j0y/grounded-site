@@ -1914,7 +1914,7 @@
     famT = setTimeout(function () {
       var go = function () { var F = window.GGFamilyGrove; if (!F) return; F.live().then(function (on) { if (on) return F.load().then(function () { return F.publishTree(); }); }).catch(function () {}); };
       if (window.GGFamilyGrove) return go();
-      var s = document.createElement('script'); s.src = '/shared/gg-famgrove.js?v=c235'; s.onload = go; document.head.appendChild(s);
+      var s = document.createElement('script'); s.src = '/shared/gg-famgrove.js?v=c239'; s.onload = go; document.head.appendChild(s);
     }, 4000);
   }
 

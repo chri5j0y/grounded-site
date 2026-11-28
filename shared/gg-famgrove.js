@@ -351,7 +351,7 @@
     if (!S.g || !S.g.people) return [];
     return S.g.people.map(function (p) {
       var m = meOf(p.account), lp = localProfile(p.account);
-      var name = clip(m.name || (lp && lp.name) || p.name || signinName(p.account) || (p.account === myId() ? 'You' : p.role === 'guest' ? 'A Guest' : 'Family Member'), 40);
+      var name = clip(m.name || (lp && lp.name) || p.name || signinName(p.account) || (p.account === myId() ? 'You' : p.role === 'guest' ? 'A Guest' : 'Waiting to Open The Grove'), 40);
       var tree = m.tree && typeof m.tree === 'object' ? m.tree : (lp && lp.shared && lp.shared.tree) || { show: false };
       return { id: p.account, name: name, avatar: m.avatar || (lp && lp.avatar) || '', age: m.age || (lp && lp.age) || AGE[p.role] || 'adult', role: p.role, guest: p.role === 'guest', me: p.account === myId(), shared: { tree: tree } };
     });

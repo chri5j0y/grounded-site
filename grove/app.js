@@ -664,10 +664,16 @@ function groveBar() {
   return h;
 }
 function switchTo(id) { const g = ROOT.groves.find(x => x.id === id); if (!g) return; fixGrove(g); G = g; ROOT.active = id; S.pick = false; S.ci = null; S.pd = null; S.view = ''; S.sel = null; persist(); render(); toast('Now in ' + (g.name || KW(g.kind).name) + '.'); }
+// BLD 1080 (Chris, November 28, 2026: "GL on that fix"): signed in with a Household, the family's grove is the shared Family
+// grove, so the setup offers it first and leaves the family kind out of the on-this-device groves (classes, groups, and
+// teams keep theirs). Before this, a family could plant a grove that lived only on one computer.
+function fgHouse() { const F = FGX(); if (!F || !FG_ON) return false; const st = F.st(); return !!(st && (st.house || st.g)); }
 function viewSetup() {
   const st = S.setup || (S.setup = { kind: '', name: '', school: 'public', faith: '', children: false, lock: true });
+  const famShared = fgHouse(); if (famShared && st.kind === 'family') st.kind = '';
   let h = `<div class="section-head"><h2>${G ? 'A New Grove' : 'Start Our Grove'}</h2><p>The Grove is where trees grow together: a family, a class, a faith community, a small group, or a team. Pick the kind that fits, and the words, questions, and practices follow.</p></div>`;
-  h += `<div class="card"><h3>What kind of grove is this?</h3><div class="gv-kinds" role="radiogroup" aria-label="Kind of grove">${KIND_IDS.map(k => { const K = KW(k); return `<button type="button" role="radio" class="gv-kind${st.kind === k ? ' on' : ''}" aria-checked="${st.kind === k}" data-act="setkind" data-id="${k}"><b>${esc(K.long)}</b><span>${esc(K.fits)}</span></button>`; }).join('')}</div></div>`;
+  if (famShared) h += fgCard();
+  h += `<div class="card"><h3>${famShared ? 'Another Kind of Grove' : 'What kind of grove is this?'}</h3>${famShared ? '<p class="muted">Your family grows together in Your Family Grove. Plant another grove here for a class, a faith community, a small group, or a team.</p>' : ''}<div class="gv-kinds" role="radiogroup" aria-label="Kind of grove">${KIND_IDS.filter(k => !(famShared && k === 'family')).map(k => { const K = KW(k); return `<button type="button" role="radio" class="gv-kind${st.kind === k ? ' on' : ''}" aria-checked="${st.kind === k}" data-act="setkind" data-id="${k}"><b>${esc(K.long)}</b><span>${esc(K.fits)}</span></button>`; }).join('')}</div></div>`;
   if (st.kind) {
     const K = KW(st.kind);
     h += `<div class="card">${K.setup ? `<p>${esc(K.setup)}</p>` : ''}<label class="lbl" for="gv-sname">${esc(K.namePrompt)}</label><input id="gv-sname" class="gv-input" maxlength="40" data-setup="name" value="${esc(st.name)}" placeholder="${esc(K.nameExample)}">`;
@@ -678,7 +684,7 @@ function viewSetup() {
     if (st.lock) h += `<label class="lbl" for="gv-sp1">Grove passcode</label><input id="gv-sp1" class="gv-input" type="password" autocomplete="new-password"><label class="lbl" for="gv-sp2">Passcode again</label><input id="gv-sp2" class="gv-input" type="password" autocomplete="new-password"><p class="muted">At least 6 characters. Grow With Grounded never sees it and cannot recover it. Next you get 12 Root Words that open the grove if the passcode is ever forgotten.</p>`;
     h += `<p class="gv-err" id="gv-serr" role="alert"></p><div class="tools-row" style="justify-content:flex-start"><button class="btn btn-gold btn-sm" data-act="create-grove">Plant This Grove</button>${G ? '<button class="btn btn-line btn-sm" data-act="cancel-setup">Cancel</button>' : ''}</div></div>`;
   }
-  if (!G) h += fgCard();
+  if (!G && !famShared) h += fgCard();
   if (!G) h += `<div class="card"><h3>From Your Guide's Visit</h3><p>Did a Grove Guide visit your family and send your check-in and plan? Open them here with the link or message and the 8-letter code.</p><button class="btn btn-line btn-sm" data-act="gvload">From Your Guide's Visit</button></div>`;
   if (!G) h += `<div class="card gv-next"><h3>The Grove for Classrooms</h3><p>Calm, connected classrooms in a few minutes a day: Class Resets, a Class Screen for the smartboard, Teacher's Day, and painted practice cards. Start with a 4-Week Pilot, or sponsor a classroom for a teacher you know.</p><div class="tools-row" style="justify-content:flex-start"><a class="btn btn-gold btn-sm" href="/classrooms/">See The Grove for Classrooms</a><a class="btn btn-line btn-sm" href="/classrooms/sponsor.html">Sponsor a Classroom</a><button type="button" class="btn btn-line btn-sm" data-gc-video="teachers">Watch: For Teachers</button></div></div>`; // BLD 982
   if (!G) h += `<div class="card"><h3>Your tree is yours. The grove is ours.</h3><p>Everyone tends their own tree in The Grounded Way, at Home. The Grove is shared ground: check in together, make a plan together, and do a few things side by side.</p></div>`;
