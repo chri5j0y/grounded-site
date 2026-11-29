@@ -61,7 +61,7 @@
   var WORDS_SRC = '/shared/sober-words.js?v=b916';
   var GGN_SRC = '/shared/ggn.js?v=c242';
   var MONEY_SRC = '/shared/gg-money.js?v=c121';
-  var PLANNER_SRC = '/shared/gg-planner.js?v=c232', GIFTS_SRC = '/shared/gg-gifts.js?v=c232';   // BLD 1072: Gift Lists, for the planner's Birthday link   // BLD 950: the Family Planner (it brings gg-planner.css itself)   // BLD 937: Grounded Money (it brings gg-money-tools.js and gg-money.css itself)
+  var PLANNER_SRC = '/shared/gg-planner.js?v=c232', GIFTS_SRC = '/shared/gg-gifts.js?v=c245';   // BLD 1072: Gift Lists, for the planner's Birthday link   // BLD 950: the Family Planner (it brings gg-planner.css itself)   // BLD 937: Grounded Money (it brings gg-money-tools.js and gg-money.css itself)
   var IMG = '/shared/heroes/way/';
   var PIMG = '/shared/heroes/p/';   // BLD 970: the new app paintings, each card its own
   // BLD 978: the painted set cards for Grounded Spirit, Relationships, and Seasons (home.js paintSets)
