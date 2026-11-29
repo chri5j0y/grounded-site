@@ -22,7 +22,7 @@ window.GG_BOOKS = {
   COOKBOOK_BOOKSHOP_URL: '',
   COOKBOOK_BN_URL: '',
   BOOK_PREORDER_URL: '',
-  BOOK_PRICE: '$39.99',
+  BOOK_PRICE: '$44.99',   // BLD 1087 (Chris, November 29, 2026: "1"): the signed hardcover follows the $44.99 hardcover
   BOOK_MEMBER_CODE: '',
   BOOKSHOP_URL: '',
   AMAZON_URL: '',
