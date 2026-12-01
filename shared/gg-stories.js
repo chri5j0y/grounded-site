@@ -79,6 +79,9 @@
    list entry carries book: 1 and preview holds only the opening (the same opening the page shows, cut from the public
    preview); the rest of the story is never written into data.js, plain or locked. Its Story Behind the Story stays locked
    as before. Nothing changes for a story without the mark. The page treats book: 1 like a story in IN_BOOK.
+   The book leads (BLD 1118): every In the End story on this page carries the book's title, subtitle, words, and painting.
+   Love and Prayer keep their short slugs under their book titles (SLUG_KEEP); a story renamed for the book answers at
+   its old address too (SLUG_AS: One Wish is David, Total Bliss is Jane, Please Help My Dad Die is Free to Go).
    ===================================================================== */
 (function (root) {
   'use strict';
@@ -107,11 +110,16 @@
   // Everyone but outside TASTE (In the Beginning) shows its preview to visitors and stays whole for anyone with a code,
   // from its plain words and its public clips. A story in TASTE seals whole even with the Book Sampler mark.
   var TASTE = ['grounded-in-coffee', 'the-atypical-atheist'];
+  // BLD 1118 (Chris, December 1, 2026: "The book leads the way now"): the book's titles. A long book title keeps the
+  // story's short slug, so its address and painting stay; an old slug opens the story under its book title.
+  var SLUG_KEEP = { 'love-a-connection-words-could-never-carry': 'love', 'prayer-a-language-dementia-cannot-touch': 'prayer' };
+  var SLUG_AS = { 'one-wish': 'david', 'total-bliss': 'jane', 'please-help-my-dad-die': 'free-to-go' };
+  function storySlug(t) { var x = slug(t); return SLUG_KEEP[x] || x; }
   var BOOK_URL = '/books.html', SAMPLE_WORDS = 250, SAMPLE_PARAS = 3;
   var BOOK_LINE = 'Read the rest in In the End.';
-  function inBook(s) { return !!s && (!!s.book || IN_BOOK.indexOf(s.slug || slug(s.title)) >= 0); }
-  function sampled(s) { return inBook(s) && TASTE.indexOf(s.slug || slug(s.title)) < 0 && !isV(s.id); }
-  function taste(s) { return !!s && TASTE.indexOf(s.slug || slug(s.title)) >= 0; }
+  function inBook(s) { return !!s && (!!s.book || IN_BOOK.indexOf(s.slug || storySlug(s.title)) >= 0); }
+  function sampled(s) { return inBook(s) && TASTE.indexOf(s.slug || storySlug(s.title)) < 0 && !isV(s.id); }
+  function taste(s) { return !!s && TASTE.indexOf(s.slug || storySlug(s.title)) >= 0; }
   // BLD 1116: the plain words of an open story; whole for everyone when it is a taste, for a code holder otherwise.
   function plain(s) { return !!(s && s.open && s.full && s.full.length); }
   function wholeFor(s) { return plain(s) && (taste(s) || unlocked()); }
@@ -183,8 +191,11 @@
     'if-she-is-still-here': ['grief', "I almost said tomorrow. She didn't have a tomorrow."],
     'prayer': ['faith', 'The prayer stayed whole long after everything else had come apart.'],
     'total-bliss': ['dying', "Peace wasn't a big enough word for what she had. She needed bliss."],
+    'jane': ['dying', "Peace wasn't a big enough word for what she had. She needed bliss."],
+    'david': ['faith', ''],
+    'free-to-go': ['dying kids', ''],
     'he-came-to-collect': ['kids dying', 'You cannot save the whole field if the fence is broken in one spot.'],
-    'he-was-praying-too': ['faith', 'When you were praying for me… I was praying too.'],
+    'he-was-praying-too': ['faith', 'I was praying too.'],
     'please-help-my-dad-die': ['dying kids', 'Sometimes the hardest part of dying is finding permission to leave.'],
     'the-impossible-dance-of-particles': ['faith', 'Finally naming the God you have known all along in your own sacred language.'],
     'grief-debt': ['grief', 'Turns out my heart was keeping better count than my head was.'],
@@ -303,7 +314,7 @@
       // BLD 1033: Book Sampler, only the opening is written (never open, nothing locked but the Story Behind the Story).
       var bk = s.bookSampler === true && TASTE.indexOf(slug(s.title)) < 0, sn = Math.min(5, Math.max(1, Math.round(+s.samplerParas) || SAMPLE_PARAS));
       if (bk) { open = false; pv = { paras: openingOf(pv.paras.length ? pv.paras : paras, sn), cut: pv.cut }; }
-      var sl = slug(s.title); if (slugs[sl]) sl += '-' + s.id; slugs[sl] = 1;
+      var sl = storySlug(s.title); if (slugs[sl]) sl += '-' + s.id; slugs[sl] = 1;
       var e = { id: String(s.id), slug: sl, title: String(s.title || ''), sub: String(s.sub || ''), col: colName(s.col), status: s.status, open: open,
         substack: '', credit: String(s.credit || ''), mins: mins(paras), preview: s.status === 'early' ? [] : pv.paras, posted: String(s.postedAt || '') };
       if (bk) { e.book = 1; e.preview = pv.paras; }
@@ -403,7 +414,7 @@
   function forget() { KEY = null; OPENED = null; lsSet(''); }
   function unlocked() { return !!(KEY && OPENED); }
   function isV(id) { return !!(OV && OV.vault && (OV.s.id === id || OV.s.slug === id)); }
-  function story(id) { if (isV(id)) return OV.s; var d = data(); if (!d) return null; for (var i = 0; i < d.list.length; i++) if (d.list[i].id === id || d.list[i].slug === id) return d.list[i]; return null; }
+  function story(id) { if (isV(id)) return OV.s; var d = data(); if (!d) return null; for (var i = 0; i < d.list.length; i++) if (d.list[i].id === id || d.list[i].slug === id) return d.list[i]; return SLUG_AS[id] ? story(SLUG_AS[id]) : null; }
   function full(id) { if (isV(id)) return true; var s = story(id); if (sampled(s)) return false; return !!s && (wholeFor(s) || !!(OPENED && OPENED[s.id])); }
   function paras(id) { if (isV(id)) return OV.s.paras || []; var s = story(id); if (!s) return []; if (sampled(s)) return sampler(s); if (wholeFor(s)) return s.full; if (OPENED && OPENED[s.id]) return OPENED[s.id]; return s.preview || []; }
   function keyObj() { if (OV && OV.vault) return OV.vaultKey || null; var d = data(); if (!KEY || !d) return null; var k = d.k || {}; return { v: k.v || 1, round: k.round || 's1', folder: k.folder || 't', key: KEY }; }
@@ -508,7 +519,7 @@
   var BOOK = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg>';
   var SHARE = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="M8 8l4-4 4 4"/><path d="M5 12v6.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V12"/></svg>';
   var ROOT = (function () { try { var s = root.document && document.currentScript && document.currentScript.src; if (s) return new URL('..', s).href.replace(/\/$/, ''); } catch (e) {} return root.location ? location.origin : ''; })();
-  var READ_JS = '/read.js?v=c030', LEARN_JS = '/shared/gg-learn.js?v=c256';
+  var READ_JS = '/read.js?v=c030', LEARN_JS = '/shared/gg-learn.js?v=c257';
   function need(src, test) { return new Promise(function (ok) { if (test()) return ok(); var s = document.createElement('script'); s.src = ROOT + src; s.onload = s.onerror = function () { ok(); }; document.head.appendChild(s); }); }
   function css() { if (document.getElementById('gs-css')) return; var s = document.createElement('style'); s.id = 'gs-css'; s.textContent = CSS; document.head.appendChild(s); }
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -536,7 +547,7 @@
   codeBox.n = 0;
 
   var FILTER = '';
-  function themesOf(s) { var tp = topicsOf(s.topics); return tp ? tp.join(' ') : (LOOK[s.slug] || LOOK[slug(s.title)] || [''])[0]; }
+  function themesOf(s) { var tp = topicsOf(s.topics); return tp ? tp.join(' ') : (LOOK[s.slug] || LOOK[storySlug(s.title)] || [''])[0]; }
   // Newest first: a story's posted time is set by the Story Vault when Chris posts it; older stories keep their order below.
   function isNew(s) { var t = Date.parse(s.posted || ''); return !!t && Date.now() - t < 30 * 864e5; }
   function newest(a) { return a.map(function (s, i) { return [s, i]; }).sort(function (x, y) { var tx = Date.parse(x[0].posted || '') || 0, ty = Date.parse(y[0].posted || '') || 0; return ty - tx || x[1] - y[1]; }).map(function (x) { return x[0]; }); }
@@ -563,7 +574,7 @@
   function imgSrc(id) { var k = IMG[id] || (picSrc(id) ? 'p' : 'webp'); return k === 'p' ? picSrc(id) : imgBase(id) + '.' + k; }
   function imgTag(s, cls) {
     if (!s || !s.id || s.kind || IMG[s.id] === 'none') return '';
-    var sl = s.slug || slug(s.title); if (sl) SLUGOF[s.id] = sl;
+    var sl = s.slug || storySlug(s.title); if (sl) SLUGOF[s.id] = sl;
     return '<div class="' + cls + (IMG[s.id] ? ' gs-in' : '') + '" data-gsimg="' + esc(s.id) + '"><img src="' + imgSrc(s.id) + '" alt="' + esc(s.title) + '" loading="lazy" decoding="async" onload="GGStories._imgOk(this)" onerror="GGStories._imgErr(this)"></div>';
   }
   function imgOk(el) { var w = el.parentNode; if (!w) return; var src = el.getAttribute('src') || ''; IMG[w.getAttribute('data-gsimg')] = /\/heroes\/p\/|\/shared\/books\//.test(src) ? 'p' : /\.jpg$/.test(src) ? 'jpg' : 'webp'; w.classList.add('gs-in'); }
@@ -575,7 +586,7 @@
     IMG[id] = 'none'; var ban = w.closest && w.closest('.gs-ban-img'); if (ban) ban.classList.remove('gs-ban-img'); w.remove();
   }
   function card(s) {
-    var L = LOOK[s.slug] || LOOK[slug(s.title)] || ['', ''], isFull = full(s.id), early = s.status === 'early';
+    var L = LOOK[s.slug] || LOOK[storySlug(s.title)] || ['', ''], isFull = full(s.id), early = s.status === 'early';
     var smp = sampled(s), tag = early ? 'Early Preview' : smp ? 'From the Book' : isFull ? 'Full Story' : 'Preview';
     if (isNew(s)) tag = 'New · ' + tag;
     return '<article class="card story gs-card" id="story-' + esc(s.slug) + '" data-themes="' + esc(themesOf(s)) + '">' + imgTag(s, 'gs-img')
@@ -682,7 +693,7 @@
       } else cEl.innerHTML = invite('A printable card each month for members', 'A line from a Grounded Story and a practice to carry it into your week. Become a Member to receive your member code.', Cs.map(function (c) { return monthLabel(c.month) + ': ' + c.title; }));
     }
   }
-  var PRINT_JS = '/shared/gg-print.js?v=c242', SOURCES_JS = '/shared/gg-sources.js?v=c220';
+  var PRINT_JS = '/shared/gg-print.js?v=c242', SOURCES_JS = '/shared/gg-sources.js?v=c257';
   function warmPrint() { return need(SOURCES_JS, function () { return !!root.GGSources; }).then(function () { return need(PRINT_JS, function () { return !!root.GGPrint; }); }); }
   function cardModel(id) { var c = cardOf(id), t = ((data() || {}).cards || []).filter(function (x) { return x.id === id; })[0]; if (!c || !t) return null; return { month: t.month, line: c.line, story: c.story, practice: c.practice }; }
   function cardAct(g, id, btn) {
@@ -812,7 +823,7 @@
     if (!v || !k) return Promise.resolve(false);
     var P = (v.paras || []).slice();
     VPEND = k;
-    return open({ id: String(v.id), slug: slug(v.title || v.id), title: String(v.title || ''), sub: String(v.sub || ''), col: colName(v.col), status: 'posted', open: false,
+    return open({ id: String(v.id), slug: storySlug(v.title || v.id), title: String(v.title || ''), sub: String(v.sub || ''), col: colName(v.col), status: 'posted', open: false,
       substack: '', credit: String(v.credit || ''), mins: mins(P), paras: P }, 'watch', null, true);
   }
   // A letter, from the page (a member) or from the Story Vault (with the stories key): GGStories.openLetter(id, view),
@@ -879,7 +890,7 @@
     var h = decodeURIComponent((location.hash || '').slice(1)), m = /^(read=)?(?:story-)?(.+)$/.exec(h);
     if (!h || !m || !data()) { if (OV && !h) close(true); return; }
     var s = story(m[2]); if (!s) return;
-    if (/^story-/.test(h)) { var c = document.getElementById(h); if (c) setTimeout(function () { c.scrollIntoView(); }, 0); return; }
+    if (/^story-/.test(h)) { var c = document.getElementById('story-' + s.slug); if (c) setTimeout(function () { c.scrollIntoView(); }, 0); return; }
     if (OV && OV.s.id === s.id) return;
     var c2 = document.getElementById('story-' + s.slug); if (c2) c2.scrollIntoView();
     open(s.id, m[1] ? 'read' : 'watch', null, true);
@@ -910,7 +921,7 @@
 
   root.GGStories = {
     version: 'c125', series: SERIES, pausesOf: pausesOf, lines: LINES, words: WORDS, look: LOOK, topics: TOPICS, themesOf: themesOf,
-    seal: seal, previewCut: previewCut, makeWrap: makeWrap, newSalt: newSalt, check: check, makeCode: makeCode, normCode: normCode, sentences: sentences, spoken: spoken, slug: slug, mins: mins, creditHtml: creditHtml,
+    seal: seal, previewCut: previewCut, makeWrap: makeWrap, newSalt: newSalt, check: check, makeCode: makeCode, normCode: normCode, sentences: sentences, spoken: spoken, slug: storySlug, mins: mins, creditHtml: creditHtml,
     mount: mount, unlock: unlock, forget: forget, unlocked: unlocked, restore: restore, paras: paras, full: full, keyObj: keyObj, story: story, lesson: lesson, open: open, listen: listen, remember: remember, close: function () { close(); },
     // BLD 787: the Supporter perks and story pictures
     perks: PERKS, monthLabel: monthLabel, note: noteOf, letter: letterParas, card: cardOf, cardModel: cardModel, noteLesson: noteLesson, letterLesson: letterLesson,
