@@ -4,7 +4,8 @@
    BOOK_MEMBER_CODE   the Stripe promotion code for the Member price on signed copies (BLD 1033), letters, numbers, or _
                       only. It shows only inside an open Membership (shared/gg-member.js, the Membership card on /home/),
                       never on the Books page. Anyone who reads this file can see it, like any checkout code.
-   BOOKSHOP_URL, AMAZON_URL, BN_URL  the store listings, once they are live
+   BOOKSHOP_URL, AMAZON_URL, BN_URL  the In the End store listings for the Everyday Editions (paperback and 6 x 9 hardcover), once they are live
+   KINDLE_URL         BLD 1119: the In the End Kindle Ebook listing ($9.99), once it is live; until then a quiet arriving line shows
    COOKBOOK_ON, COOKBOOK_BUY_URL      BLD 1050: the cookbook download page (cookbook.html) and its $19.99 Stripe link
    COOKBOOK_SIGNED_URL                BLD 1059: the Stripe Payment Link for a signed Grounded Cookbook hardcover ($44.99 plus $7 shipping)
    COOKBOOK_AMAZON_URL, COOKBOOK_BOOKSHOP_URL, COOKBOOK_BN_URL  BLD 1059: The Grounded Cookbook store listings, once they are live
@@ -26,7 +27,8 @@ window.GG_BOOKS = {
   BOOK_MEMBER_CODE: '',
   BOOKSHOP_URL: '',
   AMAZON_URL: '',
-  BN_URL: ''
+  BN_URL: '',
+  KINDLE_URL: ''   // BLD 1119: the Kindle Ebook listing on Amazon
 };
 
 (function () {
@@ -51,7 +53,14 @@ window.GG_BOOKS = {
       });
     });
     Array.prototype.forEach.call(document.querySelectorAll('[data-gg-book="stores-soon"]'), function (el) { show(el, !any); });
-    document.documentElement.setAttribute('data-gg-books', (pre ? 'pre' : 'wait') + (any ? ' stores' : ''));
+    // BLD 1119: the Kindle Ebook button shows once KINDLE_URL is set; the arriving line shows until then.
+    var kin = ok(C.KINDLE_URL);
+    Array.prototype.forEach.call(document.querySelectorAll('[data-gg-book="kindle"]'), function (a) {
+      if (kin) { a.href = C.KINDLE_URL.trim(); a.target = '_blank'; a.rel = 'noopener'; }
+      show(a, kin);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-gg-book="kindle-soon"]'), function (el) { show(el, !kin); });
+    document.documentElement.setAttribute('data-gg-books', (pre ? 'pre' : 'wait') + (any ? ' stores' : '') + (kin ? ' kindle' : ''));
     // BLD 1059: The Grounded Cookbook ([data-gg-cook] parts on books.html). The ebook button opens the Stripe link the same way
     // cookbook.html does (COOKBOOK_ON true and a link); until then a quiet line shows instead.
     function each(sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
