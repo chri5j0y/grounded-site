@@ -1,8 +1,8 @@
 /* =====================================================================
    GROUNDED STORIES (shared/gg-stories.js)   BLD 784, October 2026
    Chris's stories as narrated videos (the shared player, shared/gg-learn.js, Brian start to finish) with a Read
-   option. Four stories play and read in full for everyone (open); every other Posted story shows a preview, and a
-   member code opens it in full. Members also hear Early Previews. The Story Vault (Chris's Founder tool in the
+   option. Two stories play and read in full for everyone (TASTE, BLD 1116); every other Posted story shows a preview,
+   and a member code opens it in full. Members also hear Early Previews. The Story Vault (Chris's Founder tool in the
    Field Guide) holds every story and seals stories/data.js with seal() below. Every code in the Field Guide's
    Access list (Founder, Staff, Guide, and Supporter, BLD 785) opens Grounded Stories; Supporter codes open only here.
 
@@ -91,7 +91,7 @@
   // BLD 1032 (Chris, November 21, 2026, "1"): the stories in the book In the End are samplers here, for everyone,
   // Members and Supporters included: the painting, the opening (the first few paragraphs, about 250 words, whole
   // sentences, all from the story's own public preview, so every spoken line is already recorded), then "Read the rest
-  // in In the End" to the Books page. Four stay whole as a taste (TASTE). Matched to the manuscript by title (and by
+  // in In the End" to the Books page. Two stay whole as a taste (TASTE). Matched to the manuscript by title (and by
   // file name for Please Help My Dad Die, Free to Go in the book). Stories outside the book are unchanged. The Story
   // Vault's own Watch still plays every story whole. The sealed data.js is unchanged: the full text of book stories is
   // still inside it (open stories in plain text, the rest locked); this list decides what the page shows.
@@ -102,11 +102,20 @@
     'he-came-to-collect', 'off-duty', 'tell-them-i-love-them', 'welcome-home', 'jane', 'walter', 'earl-and-dorothy', 'marcus', 'sarah',
     'david', 'grief-debt', 'my-boundaries-have-gates', 'i-can-use-both', 'permission-to-grieve', 'time-to-reset', 'caught-off-guard',
     'a-little-roar', 'theresa'];
-  var TASTE = ['grounded-in-coffee', 'if-she-is-still-here', 'divine-sign', 'birth-plan'];
+  // BLD 1116 (Chris, December 1, 2026): exactly two stories play and read in full for everyone, Grounded in Coffee and
+  // The Atypical Atheist. Every other story keeps its preview; book stories keep their sampler. A story sealed Open to
+  // Everyone but outside TASTE (In the Beginning) shows its preview to visitors and stays whole for anyone with a code,
+  // from its plain words and its public clips. A story in TASTE seals whole even with the Book Sampler mark.
+  var TASTE = ['grounded-in-coffee', 'the-atypical-atheist'];
   var BOOK_URL = '/books.html', SAMPLE_WORDS = 250, SAMPLE_PARAS = 3;
   var BOOK_LINE = 'Read the rest in In the End.';
   function inBook(s) { return !!s && (!!s.book || IN_BOOK.indexOf(s.slug || slug(s.title)) >= 0); }
   function sampled(s) { return inBook(s) && TASTE.indexOf(s.slug || slug(s.title)) < 0 && !isV(s.id); }
+  function taste(s) { return !!s && TASTE.indexOf(s.slug || slug(s.title)) >= 0; }
+  // BLD 1116: the plain words of an open story; whole for everyone when it is a taste, for a code holder otherwise.
+  function plain(s) { return !!(s && s.open && s.full && s.full.length); }
+  function wholeFor(s) { return plain(s) && (taste(s) || unlocked()); }
+  function everyone(s) { return plain(s) && taste(s); }
   // The opening: whole paragraphs from the public preview, up to three and about 250 words; a long first paragraph ends at a sentence.
   // BLD 1033: a story sealed with the Book Sampler mark (book: 1) already carries only its opening.
   function sampler(s) {
@@ -292,7 +301,7 @@
       if (!paras.length) return;
       var open = !!s.open && s.status === 'posted', pv = previewCut(paras, s.preview);
       // BLD 1033: Book Sampler, only the opening is written (never open, nothing locked but the Story Behind the Story).
-      var bk = s.bookSampler === true, sn = Math.min(5, Math.max(1, Math.round(+s.samplerParas) || SAMPLE_PARAS));
+      var bk = s.bookSampler === true && TASTE.indexOf(slug(s.title)) < 0, sn = Math.min(5, Math.max(1, Math.round(+s.samplerParas) || SAMPLE_PARAS));
       if (bk) { open = false; pv = { paras: openingOf(pv.paras.length ? pv.paras : paras, sn), cut: pv.cut }; }
       var sl = slug(s.title); if (slugs[sl]) sl += '-' + s.id; slugs[sl] = 1;
       var e = { id: String(s.id), slug: sl, title: String(s.title || ''), sub: String(s.sub || ''), col: colName(s.col), status: s.status, open: open,
@@ -395,8 +404,8 @@
   function unlocked() { return !!(KEY && OPENED); }
   function isV(id) { return !!(OV && OV.vault && (OV.s.id === id || OV.s.slug === id)); }
   function story(id) { if (isV(id)) return OV.s; var d = data(); if (!d) return null; for (var i = 0; i < d.list.length; i++) if (d.list[i].id === id || d.list[i].slug === id) return d.list[i]; return null; }
-  function full(id) { if (isV(id)) return true; var s = story(id); if (sampled(s)) return false; return !!s && (s.open || !!(OPENED && OPENED[s.id])); }
-  function paras(id) { if (isV(id)) return OV.s.paras || []; var s = story(id); if (!s) return []; if (sampled(s)) return sampler(s); if (s.open && s.full) return s.full; if (OPENED && OPENED[s.id]) return OPENED[s.id]; return s.preview || []; }
+  function full(id) { if (isV(id)) return true; var s = story(id); if (sampled(s)) return false; return !!s && (wholeFor(s) || !!(OPENED && OPENED[s.id])); }
+  function paras(id) { if (isV(id)) return OV.s.paras || []; var s = story(id); if (!s) return []; if (sampled(s)) return sampler(s); if (wholeFor(s)) return s.full; if (OPENED && OPENED[s.id]) return OPENED[s.id]; return s.preview || []; }
   function keyObj() { if (OV && OV.vault) return OV.vaultKey || null; var d = data(); if (!KEY || !d) return null; var k = d.k || {}; return { v: k.v || 1, round: k.round || 's1', folder: k.folder || 't', key: KEY }; }
 
   // A lesson for the shared player: the title scene speaks the opening line, then the story a page at a time.
@@ -592,7 +601,7 @@
     var openEl = document.getElementById('gs-open'), postEl = document.getElementById('gs-posted'), earlyEl = document.getElementById('gs-early');
     if (!d) { if (openEl) openEl.innerHTML = '<p class="gs-wait">The stories are on their way. Please check back in a moment.</p>'; return; }
     var inSer = function (s) { return s.status === 'posted' && Object.prototype.hasOwnProperty.call(SERIES, s.col); };
-    var O = d.list.filter(function (s) { return s.open && !inSer(s) && !sampled(s); }), Pz = newest(d.list.filter(function (s) { return !s.open && s.status === 'posted' && !inSer(s) && !sampled(s); })), E = newest(d.list.filter(function (s) { return s.status === 'early'; }));
+    var O = d.list.filter(function (s) { return everyone(s) && !inSer(s) && !sampled(s); }), Pz = newest(d.list.filter(function (s) { return !everyone(s) && s.status === 'posted' && !inSer(s) && !sampled(s); })), E = newest(d.list.filter(function (s) { return s.status === 'early'; }));
     if (openEl) openEl.innerHTML = O.map(card).join('');
     series(d.list.filter(function (s) { return inSer(s) && !sampled(s); }), postEl);
     bookSec(d.list.filter(function (s) { return s.status === 'posted' && sampled(s); }), postEl);
@@ -753,7 +762,7 @@
     if (!OV) return;
     var s = OV.s, whole = s.kind ? true : full(s.id), nt = !s.kind && OV.mode === 'note' && whole && noteOf(s.id);
     if (!nt && !s.kind) OV.mode = 'story';
-    var L = s.kind === 'letter' ? letterLesson(s) : nt ? noteLesson(s) : lesson(s, whole ? 'full' : 'preview'), K = whole && (!s.open || s.kind || nt) ? keyObj() : null;
+    var L = s.kind === 'letter' ? letterLesson(s) : nt ? noteLesson(s) : lesson(s, whole ? 'full' : 'preview'), K = whole && (!plain(s) || s.kind || nt) ? keyObj() : null;
     if (OV.ctl) try { OV.ctl.stop(); } catch (e) {}
     var host = $('.gs-watch', OV.root);
     var cfg = { app: 'site', lesson: L, track: { id: 'grounded-stories', kind: 'support', title: 'Grounded Stories', lessons: [L] }, done: {}, at: at || 0, accent: '#8B5E1A',
