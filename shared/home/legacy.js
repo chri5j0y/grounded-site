@@ -21,7 +21,7 @@
   'use strict';
   window.GGScreen = window.GGScreen || {};
   if (window.GGScreen.legacy) return;
-  var FILES = ['/sequoia/legacy.js?v=b949', '/shared/gg-sources.js?v=c220', '/shared/gg-pdf.js?v=c242', '/shared/home/notebook.js?v=b912'];
+  var FILES = ['/sequoia/legacy.js?v=c257', '/shared/gg-sources.js?v=c257', '/shared/gg-pdf.js?v=c242', '/shared/home/notebook.js?v=b912'];
 
   function open(ctx) {
     var N = window.GGScrNotebook, esc = N.esc, LEG = window.SEQUOIA_LEGACY || { chapters: [], intro: [] };
