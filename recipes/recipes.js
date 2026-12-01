@@ -56,7 +56,7 @@
   // What the page loads for Grounded Recipes, in order (recipes/index.html), with the global each one sets.
   var FILES = [
     ['/shared/tending-public.js?v=c223', 'GGTendPublic'],
-    ['/shared/tend/stage.js?v=c202', 'GGStage'],
+    ['/shared/tend/stage.js?v=c246', 'GGStage'],
     ['/shared/tend/coach.js?v=c207', 'GGVoice'],
     ['/shared/gg-scale.js?v=c223', 'GGScale'],
     ['/shared/gg-holidays.js?v=c223', 'GGHolidays'],

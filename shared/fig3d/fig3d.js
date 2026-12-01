@@ -5539,22 +5539,26 @@ G.define('stand-neck', A(SLOW2, {name: 'Neck Release', glow: {neck: [.6, .6]}, c
     K(ST, {br: 'in', ht: -26, n: 176, e: .7}), K(ST, {br: 'out', e: .2}),
     K(ST, {br: 'in', ht: 26, n: 176, e: .7}), K(ST, {br: 'out', e: .2})
   ]}));
-// Small arm circles, arms long at shoulder height, palms down. The hands trace small even circles (angles that rise
-// and fall and swing forward and back, so the loop closes with no wrap).
-var CIRC = function(base){ var k = [], i, th; for (i = 0; i < 8; i++){ th = i * 45 * Math.PI / 180;
-  var a = R(90 + 16 * Math.sin(th)), o = R(76 + 12 * Math.cos(th));
+// Small arm circles, arms long at shoulder height, palms down. BLD 1115 (Kayti, December 1, 2026, on her iPhone: "the 3d
+// figure is not moving"): the hands now trace a true circle around the line of the arm (out 72, so each hand circles
+// 18 degrees off straight out to the side, about a 32 cm circle), the angle along the arm turning a full turn each rep
+// (wrap: the short way between keys), and the camera turned 40 degrees so the circle reads on a phone (each hand about
+// 33 px across and 57 px tall on a 390 px phone, from about 17 across and 14 tall before). Forward circles go over the
+// top, forward, under, and back.
+var CIRC_OUT = 72;
+var CIRC = function(base){ var k = [], i, a, o = CIRC_OUT; for (i = 0; i < 8; i++){ a = 180 - i * 45;
   k.push(K(base, {br: i < 4 ? 'in' : 'out', via: true, ra: [a, a, a], la: [a, a, a], raO: [o, o, o], laO: [o, o, o], hR: 'reach', hL: 'reach', pnR: 'down', pnL: 'down', e: .7})); }
   return k; };
-G.define('arm-circles', {name: 'Arm Circles', tempo: 2.4, rest: 0, glow: {delts: [.8, .8], rotator: [.5, .5]}, cam: {view: 'front', turn: -20, el: 8, zoom: 1},
+var CIRC_CAM = {view: 'front', turn: -40, el: 8, zoom: 1};
+G.define('arm-circles', {name: 'Arm Circles', wrap: true, tempo: 2.4, rest: 0, glow: {delts: [.8, .8], rotator: [.5, .5]}, cam: CIRC_CAM,
   form: [{when: 'always', level: ['wrist.L', 'wrist.R'], say: 'arms long, shoulders down', at: 'neck01', side: 1}],
   k: CIRC(ST)});
 // BLD 979 (Chris, November 11, 2026: "turn over the hand on the second half"): the second half of Arm Circles (after
-// Now the other way) circles backward with the palms turned up.
-var CIRCB = function(base){ var k = [], i, th; for (i = 0; i < 8; i++){ th = -i * 45 * Math.PI / 180;
-  var a = R(90 + 16 * Math.sin(th)), o = R(76 + 12 * Math.cos(th));
+// Now the other way) circles backward with the palms turned up: over the top, back, under, and forward.
+var CIRCB = function(base){ var k = [], i, a, o = CIRC_OUT; for (i = 0; i < 8; i++){ a = 180 + i * 45;
   k.push(K(base, {br: i < 4 ? 'in' : 'out', via: true, ra: [a, a, a], la: [a, a, a], raO: [o, o, o], laO: [o, o, o], hR: 'reach', hL: 'reach', pnR: 'up', pnL: 'up', e: .7})); }
   return k; };
-G.define('arm-circles-back', {name: 'Arm Circles Backward', tempo: 2.4, rest: 0, glow: {delts: [.8, .8], rotator: [.5, .5]}, cam: {view: 'front', turn: -20, el: 8, zoom: 1},
+G.define('arm-circles-back', {name: 'Arm Circles Backward', wrap: true, tempo: 2.4, rest: 0, glow: {delts: [.8, .8], rotator: [.5, .5]}, cam: CIRC_CAM,
   form: [{when: 'always', level: ['wrist.L', 'wrist.R'], say: 'palms up, circle back', at: 'neck01', side: 1}],
   k: CIRCB(ST)});
 // Dowel Pass-Through: a wide grip, straight arms; over the top and behind as far as feels smooth on the in breath,
@@ -5654,7 +5658,7 @@ G.define('seat-march', {name: 'Seated March', tempo: 2.6, alt: true, rest: 0, ba
     {br: 'in', via: true, tw: 4, ll: [112, 20, 96], ra: [-14, 56], la: [16, 82], e: 1, gl: [1, 0], on: 'p fR'}
   ]});
 // Seated Arm Circles: the same small circles, seated tall.
-G.define('seat-arm-circles', {name: 'Seated Arm Circles', props: ['chair'], tempo: 2.4, rest: 0, glow: {delts: [.8, .8], rotator: [.5, .5]}, cam: {view: 'front', turn: -20, el: 8, zoom: 1},
+G.define('seat-arm-circles', {name: 'Seated Arm Circles', wrap: true, props: ['chair'], tempo: 2.4, rest: 0, glow: {delts: [.8, .8], rotator: [.5, .5]}, cam: CIRC_CAM,
   form: [{when: 'always', level: ['wrist.L', 'wrist.R'], say: 'arms long, sit tall', at: 'neck01', side: 1}],
   k: CIRC(SEAT)});
 // Seated Overhead Press: from the shoulders, press up on the out breath, lower slowly on the in breath.

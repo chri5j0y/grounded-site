@@ -29,7 +29,7 @@
    Breath Shapes (BLD 989): data-shape box, tri, or sigh still names the breath's shape; since BLD 1019 each shape is drawn on the
    rim (box four equal arcs, the 4-7-8 triangle three arcs sized 4, 7, 8, the sigh in, a little more, and the long out). data-sw
    gives each part its own word under the window ('Breathe in|Hold softly|Breathe out|Rest').
-   Reduced motion: the water lies flat, the dot and the level move one count at a time, and the color and words lead.
+   Reduced motion: the water lies flat, the dot and the level move one count at a time (each step shows where it is going), and the color and words lead.
    For tests and other graphics: the host carries data-drawn (the shape, or ring), data-k (the part), data-i, data-x and data-y
    (the dot), data-word; the window circle carries data-ggbr-r with data-size (0 empty to 1 full) and data-k.
    GGBreathRing.chimeOn(), .setChime(on), .unlock() (call it inside a tap), .chime(kind), .phases(str), .stateAt(P, t), .kick().
@@ -231,10 +231,13 @@
   function draw(svg, now) {
     var S = svg.__ggbr; if (!S) { svg.__ggbr = S = build(svg); S.last = now; }
     var dt = Math.min(0.1, Math.max(0, (now - S.last) / 1000)); S.last = now; S.clock += dt;
-    var t = timeOf(svg, S, now), ph = stateAt(S.P, t == null ? 0 : t), red = S.red, C = S.C;
+    var t = timeOf(svg, S, now), ph = stateAt(S.P, t == null ? 0 : t), red = S.red, C = S.C, cn = ph;
     if (red && t != null) {
-      // one count at a time: the level and the dot rest on each whole second
-      var steps = Math.max(1, Math.round(ph.d)), q = Math.min(steps, Math.floor(ph.el / ph.d * steps + 1e-6)) / steps;
+      // one count at a time: the level and the dot step once a second, each step showing where that second is going.
+      // BLD 1115 (Kayti, December 1, 2026, on her iPhone with Reduce Motion: "the breath is glitching"): each step used to show
+      // where its second began, so a one second Breathe In showed an empty circle and Breathe Out a full one. A part of two
+      // seconds or less shows its end at once (full on Breathe In, empty on Breathe Out), so the water always matches the word.
+      var steps = ph.d <= 2 ? 1 : Math.max(1, Math.round(ph.d)), q = Math.min(steps, Math.floor(ph.el / ph.d * steps + 1e-6) + 1) / steps;
       ph = stateAt(S.P, t - ph.el + q * ph.d - (q >= 1 ? 1e-4 : 0));
     }
     var lv = ph.size, col = sun(lv), y = CY + R * 0.92 - R * 1.84 * lv, dr = red ? 0 : S.clock;
@@ -255,10 +258,10 @@
     S.labs.forEach(function (L, k) { var on = k === i && t != null; L.setAttribute('fill', rgb(on ? C.ink : C.soft, on ? 0.95 : 0.7)); });
     svg.setAttribute('data-x', f1(x)); svg.setAttribute('data-y', f1(yy)); svg.setAttribute('data-i', String(ph.i));
     // The count goes up in each part (1, 2, 3, with "of 4" under it), each number fading in softly. Workout moves show the word only.
-    if (S.c && t != null && ph.d >= 1.5) {
-      var tot = Math.ceil(ph.d - 1e-6), n = String(Math.min(tot, Math.floor(ph.el) + 1)), of = 'of ' + tot;
+    if (S.c && t != null && cn.d >= 1.5) {
+      var tot = Math.ceil(cn.d - 1e-6), n = String(Math.min(tot, Math.floor(cn.el) + 1)), of = 'of ' + tot;
       if (S.num.textContent !== n) S.num.textContent = n; if (S.of.textContent !== of) S.of.textContent = of;
-      S.num.setAttribute('opacity', (red ? 1 : 0.35 + 0.65 * Math.min(1, (ph.el % 1) * 4)).toFixed(3));
+      S.num.setAttribute('opacity', (red ? 1 : 0.35 + 0.65 * Math.min(1, (cn.el % 1) * 4)).toFixed(3));
     } else { if (S.num.textContent) S.num.textContent = ''; if (S.of.textContent) S.of.textContent = ''; }
     if (S.say) { var wd = (S.sw && S.sw[ph.i]) || WORD[ph.k] || ''; if (S.say.textContent !== wd) { S.say.textContent = wd; S.say.setAttribute('font-size', 36); try { var wl = S.say.getComputedTextLength(); if (wl > 230) S.say.setAttribute('font-size', (36 * 230 / wl).toFixed(1)); } catch (e) {} } svg.setAttribute('data-word', wd); }
     svg.setAttribute('data-k', ph.k);
@@ -284,5 +287,5 @@
   try { document.addEventListener('visibilitychange', function () { if (!document.hidden) kick(); }); } catch (e) {}
   kick();
   window.GGBreathRing = { chimeOn: chimeOn, setChime: setChime, unlock: unlock, chime: chime, phases: phases, stateAt: stateAt, kick: kick, sun: sun,
-    colors: { 'in': '#F69C88', out: '#4870B8' }, shapes: Object.keys(SHAPES), v: 'c148' };
+    colors: { 'in': '#F69C88', out: '#4870B8' }, shapes: Object.keys(SHAPES), v: 'c246' };
 })();
