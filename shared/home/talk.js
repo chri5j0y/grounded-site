@@ -120,7 +120,7 @@
     },
     files: function (tree) {
       return ['/shared/gg-parts.js?v=c212', '/shared/gg-life.js?v=c197', '/shared/gg-shelf.js?v=c242', '/shared/gg-sources.js?v=c220', '/shared/gg-pdf.js?v=c242',
-        '/read.js?v=c030', '/shared/gg-learn.js?v=c247', '/' + tree + '/life.js?v=b907', SRC[tree][0], '/shared/home/kidsdata.js?v=' + V, '/shared/home/kidkit.js?v=' + V];
+        '/read.js?v=c030', '/shared/gg-learn.js?v=c248', '/' + tree + '/life.js?v=b907', SRC[tree][0], '/shared/home/kidsdata.js?v=' + V, '/shared/home/kidkit.js?v=' + V];
     },
     open: function (ctx) {
       var K = window.GGKidKit, tree = ctx.tree, id = ctx.talk, host = ctx.host;

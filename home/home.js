@@ -1593,7 +1593,7 @@
   /* BLD 963: the Membership sheet: the Membership card (gg-member.js) and the Welcome to Membership video. */
   /* BLD 963: once a profile has Membership, Today offers the Welcome to Membership tour until it is watched or set aside
      (gg-wm-<profile>, this device). The tour itself is a page video (shared/page-videos.js, welcome-membership). */
-  var PV_SRC = '/shared/page-videos.js?v=c247';
+  var PV_SRC = '/shared/page-videos.js?v=c248';
   function wmKey() { return 'gg-wm-' + (S.id || ''); }
   function wmSeen() { try { return !!localStorage.getItem(wmKey()); } catch (e) { return true; } }
   function wmMark() { try { localStorage.setItem(wmKey(), String(Date.now())); } catch (e) {} }
@@ -6137,7 +6137,7 @@
     if (t.hasAttribute('data-hm-vback')) { vBack(); return; }
     goTo('library=' + t.getAttribute('data-hm-set'));
   });
-  var LEARN_JS = '/shared/gg-learn.js?v=c247';
+  var LEARN_JS = '/shared/gg-learn.js?v=c248';
   function mPlay(key) {
     var c = key.indexOf('|'), sec = key.slice(0, c), id = key.slice(c + 1), all = mItems(sec), x = all.filter(function (i) { return i.id === id; })[0]; if (!x) return;
     if (sec === 'relationships') x = altFor(x, hhKind());
@@ -6338,7 +6338,7 @@
      and guides; each tree screen opens as a sheet with the app's own header, never as a second app. Every picture here
      is one of Grounded's own paintings (Chris: "do NOT go back to these graphics! i woked hard to make graphics we have").
      ===================================================================== */
-  var ART_JS = '/shared/learn-art.js?v=c247';
+  var ART_JS = '/shared/learn-art.js?v=c248';
   function heroSrc(im) { return /\//.test(im) ? HERO + im + '.webp' : im === 'marriage' ? '/heartwood/hero-wide.webp' : HERO + im + '-wide.webp'; }
   // A lesson's painting: the first painting in its art plan (shared/learn-art.js), or the tree's own painting.
   // A lesson card's painting by its topic (BLD 911: the art plans spread paintings across scenes, so the first one can miss
