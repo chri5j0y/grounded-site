@@ -1885,7 +1885,11 @@ async function hfSet(o, st, lastSide, lead){
 // six tenths of the rep), out on the push. A quick move (under 2 seconds a rep) takes one breath over two reps.
 // BLD 897 (breath first, Grounded's niche): the breath guide (the breathing rings since BLD 928) shows on every rep of every set, so RING_REPS no longer ends it.
 const RING_REPS = Infinity;
-function repBreath(st){ const t = tempoOf(st), per = t < 2 ? t * 2 : t; if (per <= 2) return [1, 1]; const i = Math.round(per * 6) / 10; return [i, Math.round((per - i) * 10) / 10]; }
+// BLD 1115 (Kayti, December 1, 2026, Arm Circles: "the breath is glitching"): a quick counted move (under QUICK_REP seconds a
+// rep, such as Arm Circles and March in Place at 2 seconds) takes one breath over two reps, in for one rep and out for the next,
+// so the circle and its words turn every rep, never every second. Every slower move keeps its figure's own breath plan.
+const QUICK_REP = 3;
+function repBreath(st){ const t = tempoOf(st); if (t < QUICK_REP) return [t, t]; const i = Math.round(t * 6) / 10; return [i, Math.round((t - i) * 10) / 10]; }
 const repShow = r => { const els = document.querySelectorAll('[data-hjrep]'); if (!els.length) return rerender(true); els.forEach(e => e.textContent = r);
   const g = document.querySelector('.hj-stagebox [data-ggstage]'); if (g && window.GGStage && GGStage.update){ try { GGStage.update(g, {rep: r}); } catch(e){} } };
 // BLD 896 (note 9): the figure starts its loop again on each counted rep, so it moves with Ava's count. GGMoves.restart (FIG) when
@@ -2197,7 +2201,7 @@ function stageUpd(pct, secs){ const el = document.querySelector('[data-ggstage]'
 // Chris, October 31, 2026: the 3D figure inside the painting's own room, in every player. The player keeps drawing its SVG figure
 // on the one clock (BLD 898); the 3D stage, loaded only when a player with a figure opens, follows that figure's own time, so
 // the body, the tree, and the count stay together. Without WebGL, with Save Data, or with the Simple Figure setting, the SVG shows.
-const FIG3D = 'shared/fig3d/gg-fig3d.js?v=c231';
+const FIG3D = 'shared/fig3d/gg-fig3d.js?v=c246';
 function fig3dBody(){ const h = H(), x = h && h.set ? h.set.sex || (h.set.prevent || {}).sex : ''; return x === 'f' ? 'woman' : x === 'm' ? 'man' : ''; }
 // BLD 979 (Chris, November 11, 2026: "Arm circles: turn over the hand on the second half"): after Now the other way, the
 // arm circles figure circles backward with the palms turned up.
@@ -2565,9 +2569,9 @@ function vAuto(o, top){
   let phases = null;
   if (pl && br && fex && fex.breath) phases = pl.phases;
   else if (ringNow && st.t === 'ex' && st.kind === 'time' && !(+st.tempo > 0)) br = BREATH.slow;   // BLD 928: a steady 4 in, 6 out on a hold
-  else if (ringNow && (st.t === 'ex' || (o.rep && +st.tempo > 0))){ const t = tempoOf(st); if (pl && t >= 2) phases = pl.phases; else if (pl) phases = [{k: 'in', d: t}, {k: 'out', d: t}]; else br = repBreath(st); }
+  else if (ringNow && (st.t === 'ex' || (o.rep && +st.tempo > 0))){ const t = tempoOf(st); if (pl && t >= QUICK_REP) phases = pl.phases; else if (pl) phases = [{k: 'in', d: t}, {k: 'out', d: t}]; else br = repBreath(st); }
   // BLD 928: a timed warm-up or cooldown item breathes too (its figure's own plan, or a slow breath on a hold).
-  else if (!br && st.t === 'time' && o.run && !still && !o.sw && !o.prac && !st.candle && !st.lines){ const t = +st.tempo; if (pl && t >= 2) phases = pl.phases; else if (pl && t > 0) phases = [{k: 'in', d: t}, {k: 'out', d: t}]; else br = BREATH.slow; }
+  else if (!br && st.t === 'time' && o.run && !still && !o.sw && !o.prac && !st.candle && !st.lines){ const t = +st.tempo; if (pl && t >= QUICK_REP) phases = pl.phases; else if (pl && t > 0) phases = [{k: 'in', d: t}, {k: 'out', d: t}]; else br = BREATH.slow; }
   // November 12, 2026: a plain breath (with or without a moving figure) rides the same clock too (data-dur), so it waits for the voice and holds on Pause.
   if (!phases && br && !st.candle) phases = [{k: 'in', d: br[0]}, {k: 'out', d: br[1]}];
   if ((pl || phases) && (!o.clk || (o.clk.key !== clkKey(o) && !o.clk.beat))) clkOn(o);
