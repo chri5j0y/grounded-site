@@ -2201,7 +2201,7 @@ function stageUpd(pct, secs){ const el = document.querySelector('[data-ggstage]'
 // Chris, October 31, 2026: the 3D figure inside the painting's own room, in every player. The player keeps drawing its SVG figure
 // on the one clock (BLD 898); the 3D stage, loaded only when a player with a figure opens, follows that figure's own time, so
 // the body, the tree, and the count stay together. Without WebGL, with Save Data, or with the Simple Figure setting, the SVG shows.
-const FIG3D = 'shared/fig3d/gg-fig3d.js?v=c246';
+const FIG3D = 'shared/fig3d/gg-fig3d.js?v=c256';
 function fig3dBody(){ const h = H(), x = h && h.set ? h.set.sex || (h.set.prevent || {}).sex : ''; return x === 'f' ? 'woman' : x === 'm' ? 'man' : ''; }
 // BLD 979 (Chris, November 11, 2026: "Arm circles: turn over the hand on the second half"): after Now the other way, the
 // arm circles figure circles backward with the palms turned up.
@@ -2314,7 +2314,7 @@ const W_ADJ = [-5, 0, 5, 10, 15];
 // of one dumbbell held the row's usual way (2: a pair, one in each hand; 1: one in one hand; 'b': one held in both hands, at
 // the chest, overhead, or resting on the hips); when the words hold it another way the share follows (one dumbbell in both
 // hands is about two of a pair, a pair is about half of one held in both hands). A machine or cable move holds no dumbbell,
-// so it shows Your Choice, and a band move holds none either.
+// so it shows Your Choice. A band move has its own recommendation (BLD 1117, recBand below).
 const W_SHARE = [
   [/swing/i, .14, 1], [/squat to press|thruster/i, .07, 2], [/push press/i, .09, 2], [/goblet/i, .17, 'b'],
   [/(lateral|front|y.?t|rear|delt|scaption)\b.*raise|reverse fly|\bfly\b/i, .03, 2, 1],
@@ -2343,13 +2343,35 @@ function holdOf(st){ const kb = /kettlebell/i.test([st.name, st.load, st.how].jo
     if (ONE_RE.test(t)) return {n: 1, both: BOTH_RE.test([st.name, st.load, st.how].concat(arr(st.steps)).join(' ')) || /swing/i.test(st.name) && !/one.?arm|single.?arm/i.test(st.name), kb}; }
   return null; }
 // {lb, each, line} or null: the recommended weight for a move, with the adjustment applied.
-function recW(st, bw, adj){ if (!st || st.t !== 'ex' || !recOK(st)) return null; bw = bw == null ? bodyW() : bw; if (!(bw > 0)) return null;
+function recW(st, bw, adj){ if (bandMove(st)) return recBand(st, bw, adj); if (!st || st.t !== 'ex' || !recOK(st)) return null; bw = bw == null ? bodyW() : bw; if (!(bw > 0)) return null;
   const nm = st.name + ' ' + (st.how || ''), row = W_SHARE.find(r => r[0].test(st.name)) || W_SHARE.find(r => r[0].test(nm)) || [null, .07, 2];
   const hd = holdOf(st) || {n: row[2] === 2 ? 2 : 1, both: row[2] === 'b', kb: /kettlebell/i.test(st.name + ' ' + (st.load || ''))}, was = row[2], now = hd.n === 2 ? 2 : hd.both ? 'b' : 1;
   const k = was === now ? 1 : was === 2 && now === 'b' ? 2 : was === 'b' && now === 2 ? .5 : 1;
   const lv = PUB() ? W_LEVEL[(H().set || {}).level] || 1 : 1, a = adj == null ? wAdj() : adj, base = snapDB(bw * row[1] * k * lv);
   const lb = Math.max(DB_STEPS[0], snapDB(base + (row[3] ? a / 2 : a))), each = hd.n === 2;
   return {lb, each, n: hd.n, line: lb + ' lb ' + (each ? 'each hand' : hd.kb ? 'kettlebell' : 'dumbbell')}; }
+// BLD 1117 (Chris's workout notes, December 1, 2026: a band recommendation on every band move, like the dumbbells; "one 40 lb
+// band in each arm" on face pulls): a band move's recommendation from the same body weight, level (W_LEVEL), and personal
+// adjustment (wAdj), landed on a common band size. Bands are rated at full stretch, so a band's share runs higher than a
+// dumbbell's for the same pattern. How it is held comes from the move's own words (load line, how, and steps; never Easier
+// or Harder; "each hand" anywhere wins over "both hands"): one band in each hand reads "40 lb band, one in each hand"; one band held in both hands reads "30 lb
+// band", and a heavy one also offers two lighter bands together ("50 lb band, or two 25s together"). The 3D figure draws the
+// same: two bands from the anchor, one to each hand, or one band to a handle held in both hands (patches/bld1117/audit).
+// Each row: [name, share of body weight for one band, 'each' (one band in each hand) or 'one' (one band, both hands)].
+const BAND_STEPS = [10, 15, 20, 25, 30, 40, 50, 60, 80];
+const W_BAND = [[/face pull/i, .25, 'each'], [/pull.?apart/i, .1, 'one'], [/pallof|anti.?rotation/i, .2, 'one'], [/chop/i, .2, 'one'],
+  [/\blift\b/i, .17, 'one'], [/(single|one).?leg.*row/i, .2, 'each'], [/pull.?down|lat pull/i, .27, 'each'], [/row/i, .27, 'each']];
+const bandMove = st => !!st && st.t === 'ex' && !wtMove(st) && !BODY_LOAD.test(st.load || '') && /\bbands?\b/i.test([st.name, st.load].join(' ')) && !/assist/i.test([st.name, st.load].join(' '));
+const BAND_EACH = /\btwo bands\b|\beach hand\b/i, BAND_ONE = /\bboth hands\b|\bone (light )?band\b|\bthe handle\b/i;
+function bandHold(st){ const t = [st.load || '', st.how || '', arr(st.steps).join(' ')].join(' '); return BAND_EACH.test(t) ? 'each' : BAND_ONE.test(t) ? 'one' : null; }
+// The nearest band; a tie goes the way the adjustment points (up when there is none).
+const snapBand = (v, dir) => BAND_STEPS.reduce((b, x) => { const d = Math.abs(x - v) - Math.abs(b - v); return d < -1e-9 || (Math.abs(d) < 1e-9 && (dir < 0 ? x < b : x > b)) ? x : b; }, BAND_STEPS[0]);
+function recBand(st, bw, adj){ if (!bandMove(st) || TEEN()) return null; bw = bw == null ? bodyW() : bw; if (!(bw > 0)) return null;
+  const row = W_BAND.find(r => r[0].test(st.name)) || W_BAND.find(r => r[0].test(st.name + ' ' + (st.how || ''))) || [null, .2, 'one'];
+  const hd = bandHold(st) || row[2], k = hd === row[2] ? 1 : hd === 'one' ? 2 : .5;
+  const lv = PUB() ? W_LEVEL[(H().set || {}).level] || 1 : 1, a = adj == null ? wAdj() : adj, lb = snapBand(snapBand(bw * row[1] * k * lv, 0) + a, a);
+  const two = hd === 'one' && lb >= 50 && BAND_STEPS.includes(lb / 2);
+  return {lb, band: true, each: hd === 'each', n: hd === 'each' ? 2 : 1, line: lb + ' lb band' + (hd === 'each' ? ', one in each hand' : two ? ', or two ' + lb / 2 + 's together' : '')}; }
 // What the screen shows for a move's weight: the recommendation; else the Founder's starting suggestion; else the library's line.
 function weightTip(st){ if (!st || st.t !== 'ex') return '';
   const r = recW(st); if (r) return r.line;
@@ -2357,19 +2379,19 @@ function weightTip(st){ if (!st || st.t !== 'ex') return '';
   return st.load || ''; }
 const weightRule = () => { const m = MOV() ? null : MINE(); return (m && m.weightsRule) || ''; };
 // The main exercise screen: the recommended weight right under the reps (a body weight move shows its own line lower down).
-function recLine(st){ const r = recW(st); if (r) return `<p class="hj-recw" data-hjrec="${r.lb}"><span>Recommended Weight</span><b>${esc(r.line)}</b></p>`;
-  const t = st && st.t === 'ex' ? weightTip(st) : ''; return t ? `<p class="hj-wtl"><b>Weight:</b> ${esc(t)}</p>` : ''; }
+function recLine(st){ const r = recW(st); if (r) return `<p class="hj-recw" data-hjrec="${r.lb}"><span>Recommended ${r.band ? 'Band' : 'Weight'}</span><b>${esc(r.line)}</b></p>`;
+  const t = st && st.t === 'ex' ? weightTip(st) : ''; return t ? `<p class="hj-wtl"><b>${bandMove(st) ? 'Band' : 'Weight'}:</b> ${esc(t)}</p>` : ''; }
 // Between moves and in a rest: the same, with no question to answer (BLD 915: hands free).
 const weightBox = st => st && st.t === 'ex' ? recLine(st) : '';
 // BLD 928 (Chris's workout notes, 1): the weight chip on the stage, bottom right, on every move with a weight (each set, each rest,
 // and the Break before the move): the recommendation; with no body weight, the Founder's starting suggestion, else Your Choice.
 // A teen sees no weights; a body weight move shows no chip.
 const sugShort = w => { const t = String(w).replace(/^\s*start\s+(at\s+)?/i, '').replace(/\.\s*$/, '').trim(); return t.charAt(0).toUpperCase() + t.slice(1); };
-function wChip(st){ if (!st || st.t !== 'ex' || TEEN() || !wtMove(st)) return null;
+function wChip(st){ if (!st || st.t !== 'ex' || TEEN() || !(wtMove(st) || bandMove(st))) return null;
   const r = recW(st); if (r) return {cap: 'Recommended', line: r.line};
   const m = MINE(), w = m && m.weights && (m.weights[st.name] || m.weights[st.id]);
   if (w && !/body ?weight|^\s*just you/i.test(w)) return {cap: 'Suggested', line: sugShort(w)};
-  return {cap: 'Weight', line: 'Your Choice'}; }
+  return {cap: bandMove(st) ? 'Band' : 'Weight', line: 'Your Choice'}; }
 // BLD 928 (note 6): Grounded Tips, type only, on the card during a Break between moves (never during a set). 2 a workout under 30
 // minutes, 3 for longer, turning by day; a workout with dumbbells always gets a dumbbell safety tip, and its last Break shows the
 // clear-the-floor tip. A library may give its own list (workouts.tips); then those turn by day with no dumbbell rule.
@@ -2427,7 +2449,7 @@ function shortTip(t){
   return out.length > 60 ? out.slice(0, 58).replace(/\s+\S*$/, '') : out; }
 const ftipOf = st => st ? shortTip(sayLine(st.form) || arr(st.tips)[0] || st.how || '') : '';
 // Asked once, on the start screen of the first workout that has a weight in it, before Play.
-const bwAsk = o => !!o && !o.prac && !o.med && !TEEN() && !bodyW() && !(H().set || {}).bwAsked && arr(o.steps).some(recOK);
+const bwAsk = o => !!o && !o.prac && !o.med && !TEEN() && !bodyW() && !(H().set || {}).bwAsked && arr(o.steps).some(st => recOK(st) || bandMove(st));
 const adjChips = (cur, a) => `<div class="hj-adj" role="group" aria-label="Personal adjustment">${W_ADJ.map(x => `<button type="button" class="chip${x === cur ? ' on' : ''}" aria-pressed="${x === cur}" data-hja="${a}" data-hjv="${x}">${x > 0 ? '+' : ''}${x} lb</button>`).join('')}</div>`;
 function bwCard(o){ const v = o.bw != null ? o.bw : '', a = o.adj != null ? o.adj : wAdj();
   return `<div class="hj-bw" data-hjbw><p class="hj-bwq"><b>One quick question before you begin.</b> Your body weight sets a recommended weight for every move, so the workout runs hands free. We ask once; you can change it anytime in Settings.</p>
@@ -2436,11 +2458,11 @@ function bwCard(o){ const v = o.bw != null ? o.bw : '', a = o.adj != null ? o.ad
     <div class="hj-ovbtns"><button type="button" class="btn btn-gold" data-hja="bwsave">Save My Weight</button><button type="button" class="btn btn-line" data-hja="bwskip">Skip</button></div></div>`; }
 // Settings (Tending and The Grounded Way): body weight and the personal adjustment, for every workout.
 // BLD 935 (audit M8): My Weights rides with Membership's workouts, so Start shows none.
-function weightCard(){ const h = H(); if (!h || TEEN() || START()) return ''; const b = +h.set.bw || '', a = wAdj(), ex = recW({t: 'ex', name: 'One-Arm Dumbbell Swing', load: 'One dumbbell', kind: 'reps'});
+function weightCard(){ const h = H(); if (!h || TEEN() || START()) return ''; const b = +h.set.bw || '', a = wAdj(), ex = recW({t: 'ex', name: 'One-Arm Dumbbell Swing', load: 'One dumbbell', kind: 'reps'}), bx = recW({t: 'ex', name: 'Band Face Pull', load: 'Two bands, one in each hand, each one you can pull smoothly.', kind: 'reps'});
   return `<div class="tn-card" id="tn-wts"><div class="tn-hd">${badge('dumbbell', 'p-leaves', 'move-strength-sq')}<div><div class="tn-k p-leaves">My Weights</div><div class="tn-sub">Your body weight sets a recommended weight for every move with a weight, in every workout. Private to this device.</div></div></div>
     <div class="tn-set"><label class="hj-fld" style="max-width:260px"><span>Body weight (lb)</span><input id="tn-bw" inputmode="decimal" autocomplete="off" value="${esc(b)}" placeholder="${esc(bodyW() || 150)}"></label>
     <p class="tn-sub" style="margin:10px 0 4px">Personal adjustment, added to every recommended weight</p>${adjChips(a, 'wadj')}
-    ${ex ? `<p class="tn-sub" style="margin-top:8px">For example, a One-Arm Dumbbell Swing: ${esc(ex.line)}.</p>` : ''}</div></div>`; }
+    ${ex ? `<p class="tn-sub" style="margin-top:8px">For example, a One-Arm Dumbbell Swing: ${esc(ex.line)}${bx ? `; a Band Face Pull: ${esc(bx.line)}` : ''}.</p>` : ''}</div></div>`; }
 // Save the start screen's answer (Play with a weight typed saves it too; Play with the box empty counts as asked, then plays).
 function bwKeep(o, only){ const h = H(), n = bwNum(o.bw);
   if (!n && only){ o.bwErr = true; toast('Type your body weight in pounds, or tap Skip.'); rerender(true); return; }
@@ -6296,7 +6318,7 @@ window.GGHealth = {
   // BLD 1016 (tests): a day's dinner and lunch as Today shows them (the lunch picked by the variety rules).
   mealsOf: d => { const x = day0(parseD(d) || d), dn = dinnerFor(x), L = arr(((APP() || {}).dinners || {}).lunches), i = L.length ? lunchIx(x) : -1; return {dinner: dn ? {id: dn.id, wk: dn.wk, name: dn.name, prepped: dn.prepped || '', nut: dn.nut || null, steps: arr(dn.steps).length, hsOpen: dn.hsOpen || null, leftover: !!dn.leftover} : null, lunch: i >= 0 ? {i, id: L[i].id || '', name: L[i].name, nut: (lunchNut(L[i], x) || {}).nut || null} : null}; },
   // BLD 915: the recommended weight (tests and other views): rec(step, bodyWeight?, adjustment?) gives {lb, each, line} or null.
-  weights: {rec: (st, bw, adj) => recW(st, bw, adj), body: () => bodyW(), adj: () => wAdj(), chip: st => wChip(st), ok: st => recOK(st)},
+  weights: {rec: (st, bw, adj) => recW(st, bw, adj), body: () => bodyW(), adj: () => wAdj(), chip: st => wChip(st), ok: st => recOK(st), band: st => bandMove(st), hold: st => bandHold(st), steps: BAND_STEPS},
   tips: {list: TIPS, plan: (o, day) => tipPlan(o, day)},
   // BLD 857: the honest estimate, for tests and for setting each session's minutes: seconds for a session id, phase '1' to '3', light week.
   // BLD 921, the Family Kitchen: kitchenLink() shares (the link, also drawn as a QR code), kitchenInfo(code) {table, update} for
