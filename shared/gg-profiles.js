@@ -230,7 +230,7 @@
   function blankVault() { return { v: 1, keys: {}, email: '', stories: { saved: {}, read: {} } }; }
 
   /* ---------- Root Words (GWG BLD 780) ---------- */
-  var ROOT_SRC = '/shared/gg-rootwords.js?v=c258', rootP = null;
+  var ROOT_SRC = '/shared/gg-rootwords.js?v=c259', rootP = null;
   function needRoot() {
     if (window.GGRoot) return Promise.resolve(window.GGRoot);
     if (!rootP) rootP = new Promise(function (ok, no) {
@@ -689,7 +689,7 @@
       function treeLine() {
         var w = st.age === 'adult' ? TREE[st.tree] || TREE.oak : AGE[st.age], who = String(w.who || '').replace(/^Built for /, '');
         who = who.charAt(0).toLowerCase() + who.slice(1);
-        return '<p class="ggp-small ggp-treeline">' + (other || st.age !== 'adult' ? 'Their tree: ' : 'Your tree: ') + esc(w.tool) + ', built for ' + esc(who) + '.' + (st.age === 'adult' ? ' Change it any time in Manage My Profile.' : '') + '</p>';
+        return '<p class="ggp-small ggp-treeline">' + (other || st.age !== 'adult' ? 'Their tree: ' : 'Your tree: ') + esc(w.tool) + ', built for ' + esc(who) + '.' + (st.age === 'adult' ? ' Change it any time in ' + (!other && acctNeed(opt) ? 'Your Tree' : 'Manage My Profile') + '.' : '') + '</p>'; // BLD 1123: an account's tree is changed in Your Tree
       }
       function step1(d) {
         d.show('<h2 id="ggp-title">' + (other ? 'A profile for someone you love' : own ? 'Your Tree' : 'Create a Grounded profile') + '</h2>' +
@@ -1891,7 +1891,7 @@
      The Family Kitchen and Grounded Money shared spaces are wired in home/home.js.
      ===================================================================== */
   var LIVE = ACCOUNTS_LIVE === true || window.GG_ACCOUNTS_LIVE === true;
-  var ACCT_SRC = ['/shared/gg-account.js?v=c258', '/shared/gg-sync.js?v=c235'], CARRY = 'gg-acct-carry';
+  var ACCT_SRC = ['/shared/gg-account.js?v=c259', '/shared/gg-sync.js?v=c235'], CARRY = 'gg-acct-carry';
   var HEAD = ['id', 'name', 'avatar', 'age', 'tree', 'code', 'salt', 'wrap', 'rw', 'acct', 'grown', 'helpers', 'shared', 'agreed', 'created', 'pub', 'kidAcct'];   // BLD 1047: acct; BLD 1075: kidAcct, a kid's own account
   var AC = { on: false, booted: false, acct: '', ids: [], reg: {}, q: 0, quiet: {}, ready: null };
   function acIn() { return !!(AC.on && window.GGAccount && GGAccount.state() !== 'out' && AC.acct); }

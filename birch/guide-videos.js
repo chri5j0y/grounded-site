@@ -2443,6 +2443,7 @@ window.GG_LEARN_GUIDES.birch = {
    "title": "Gambling and Sports Betting",
    "you": {
     "id": "br-g-gambling-you",
+    "crisis": ["Minnesota gambling help: 1-800-333-4673", "1-800-MY-RESET: 1-800-697-3738"],
     "guide": "gambling",
     "side": "you",
     "title": "Gambling and Sports Betting",
