@@ -5,7 +5,7 @@
 <script>(function(){try{var m=document.cookie.match(/(?:^|; )gg_theme=(light|dark)/);var t=m?m[1]:localStorage.getItem("gg_theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);document.documentElement.style.colorScheme=t;}}catch(e){}})();</script>
 <script src="/shared/gg-app.js?v=c257"></script>
 <script src="/shared/gg-shelf.js?v=c242"></script>
-<script src="/shared/gg-sources.js?v=c257"></script>
+<script src="/shared/gg-sources.js?v=c258"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
@@ -1049,7 +1049,6 @@ html.ts-2 main{zoom:1.25;}
 <div class="view" id="client-week"></div>
 <div class="view" id="client-season"></div>
 <div class="view" id="client-intro">
-  <div id="prac-moved"></div>
   <span class="gg-spot oak-spot" style="--ic:url('/shared/art/spot/round.svg?v=c212');--ar:.973;--h:72px;margin:0 0 14px" aria-hidden="true"></span><!-- BLD 1065: the Oak round from the book, a quiet section mark -->
   <p class="lead">Have you ever known a person, or perhaps been a person, who gives the impression that everything is good, but you sense it would only take one small bump in the road before the house of cards comes tumbling down? It takes one to know one. I lived this way for a long time, and I have met countless others who have felt the same.</p>
   <p class="lead">The answer is resilience: your ability to bounce back when something unexpected and unwanted occurs. The key is strengthening the different parts of your life, so when one part is injured, the healthy parts provide support for real healing and a return to wholeness.</p>
@@ -1149,17 +1148,17 @@ html.ts-2 main{zoom:1.25;}
 <script src="/shared/gg-qr.js?v=b934"></script>
 <script src="/shared/gg-filelock.js?v=b766"></script>
 <script src="/shared/gg-practice-alias.js?v=b907"></script>
-<script src="/shared/gg-profiles.js?v=c235"></script>
+<script src="/shared/gg-profiles.js?v=c258"></script>
 <script src="/shared/gg-life.js?v=c197"></script>
 <script src="/shared/gg-life-kit.js?v=b888"></script>
-<script src="/shared/gg-sober.js?v=c257"></script>
-<script src="/shared/gg-journey.js?v=c220"></script>
-<script src="/shared/gg-library.js?v=c228"></script>
+<script src="/shared/gg-sober.js?v=c258"></script>
+<script src="/shared/gg-journey.js?v=c258"></script>
+<script src="/shared/gg-library.js?v=c258"></script>
 <script src="/shared/gg-parts.js?v=c212"></script>
 <script src="/shared/gg-tend.js?v=b949"></script>
 <script src="/shared/gg-treeart.js?v=c212"></script>
 <script src="/oak/guides.js?v=c242"></script>
-<script src="/oak/practices.js?v=c242"></script>
+<script src="/oak/practices.js?v=c258"></script>
 <script src="/shared/gg-guided.js?v=c212"></script>
 <script src="/shared/guided/oak.js?v=b949"></script>
 <script src="/shared/practice-rhythm.js?v=c209" defer></script>
@@ -1181,8 +1180,8 @@ const SUBSCRIBE_URL = "https://growwithgrounded.com/the-grounded-way.html#ways";
 const STORIES = {
   roots: [
     { title: "The Atypical Atheist", url: "/stories.html#the-atypical-atheist", snippet: "I believe in God, or something. I just cannot stand the church crap." },
-    { title: "Prayer.", url: "/stories.html#prayer", snippet: "The prayer stayed whole long after everything else had come apart." },
-    { title: "Love.", url: "/stories.html#love", snippet: "Love between us, right here, right now, is God loving us through each other." }
+    { title: "Prayer: A Language Dementia Cannot Touch", url: "/stories.html#prayer", snippet: "The prayer stayed whole long after everything else had come apart." },
+    { title: "Love: A Connection Words Could Never Carry", url: "/stories.html#love", snippet: "Love between us, right here, right now, is God loving us through each other." }
   ],
   bark: [
     { title: "Grief Debt", url: "/stories.html#grief-debt", snippet: "Turns out my heart was keeping better count than my head was." },
@@ -1196,7 +1195,7 @@ const STORIES = {
   ],
   fruit: [
     { title: "He Was Praying Too", url: "/stories.html#he-was-praying-too", snippet: "When you were praying for me&hellip; I was praying too." },
-    { title: "Total Bliss", url: "/stories.html#total-bliss", snippet: "Peace wasn't a big enough word for what she had. She needed bliss." },
+    { title: "Jane", url: "/stories.html#jane", snippet: "Peace wasn't a big enough word for what she had. She needed bliss." },
     { title: "Welcome Home", url: "/stories.html#welcome-home", snippet: "His arms stayed open the whole time, reaching for someone neither of us could see." }
   ],
   leaves: [
@@ -1206,12 +1205,12 @@ const STORIES = {
   branches: [
     { title: "If She Is Still Here", url: "/stories.html#if-she-is-still-here", snippet: "I almost said tomorrow. She didn't have a tomorrow." },
     { title: "He Came to Collect", url: "/stories.html#he-came-to-collect", snippet: "You cannot save the whole field if the fence is broken in one spot." },
-    { title: "Please Help My Dad Die", url: "/stories.html#please-help-my-dad-die", snippet: "Sometimes the hardest part of dying is finding permission to leave." }
+    { title: "Free to Go", url: "/stories.html#free-to-go", snippet: "Sometimes the hardest part of dying is finding permission to leave." }
   ]
 };
 
 // Quotes that rotate on the About page
-const ROTATION_TITLES = ["Drift Away", "Welcome Home", "Prayer.", "He Was Praying Too", "If She Is Still Here"];
+const ROTATION_TITLES = ["Drift Away", "Welcome Home", "Prayer: A Language Dementia Cannot Touch", "He Was Praying Too", "If She Is Still Here"];
 
 // ---------- HELPERS ----------
 function escapeHtml(value) {
@@ -2202,44 +2201,6 @@ function printGrowthPlanNow(sheetId) {
   window.print();
 }
 
-// ---------- PRACTITIONER SESSIONS SAVED BEFORE SESSION 11 ----------
-// Practitioner mode moved to Oak Guide in the Field Guide. Sessions saved here before
-// that stay until they're moved: the Field Guide can move them straight from this browser, or from the
-// backup file below. This card lets people download that file and then clear this browser.
-const FG_ABOUT = 'https://growwithgrounded.com/field-guide/#about';
-function renderPracMoved() {
-  const box = document.getElementById('prac-moved'); if (!box) return;
-  const codes = storageAvailable() ? getClientIndex() : [];
-  if (!codes.length) { box.innerHTML = ''; return; }
-  const n = codes.length;
-  box.innerHTML = `<div class="privacy-note prac-moved"><strong>Practitioner mode has moved.</strong> Walking someone else through Oak now lives in Oak Guide, part of the Field Guide, where visits stay encrypted on your device. You still have sessions for ${n} ${n === 1 ? 'person' : 'people'} saved in this browser. Oak Guide can move them in from this browser or from a backup file. Once they're moved, remove them here.
-   <div class="btn-row" style="margin:14px 0 0;"><button class="btn btn-primary" onclick="exportBackup()">Download a Locked Backup</button><button class="btn btn-secondary" onclick="removePracSessions()">Remove From This Browser</button><a class="btn btn-secondary" href="${FG_ABOUT}">About the Field Guide</a></div></div>`;
-}
-function removePracSessions() {
-  const codes = getClientIndex(), n = codes.length; if (!n) return;
-  if (!confirm(`Remove saved practitioner sessions for ${n} ${n === 1 ? 'person' : 'people'} from this browser? Download a backup or move them into Oak Guide first if you want to keep them.`)) return;
-  if (!confirm("This can't be undone. Remove them now?")) return;
-  codes.forEach(code => { try { window.localStorage.removeItem(STORE_PREFIX + 'client:' + code); } catch (e) {} });
-  try { window.localStorage.removeItem(INDEX_KEY); } catch (e) {}
-  renderPracMoved();
-  showToast('Practitioner sessions removed from this browser.');
-}
-
-// ---------- BACKUP (practitioner sessions, for moving into Oak Guide) ----------
-function exportBackup() {
-  if (!storageAvailable()) { showToast('Saving is turned off in this browser.'); return; }
-  const clients = getClientIndex();
-  if (clients.length === 0) { showToast('There are no saved practitioner sessions to back up.'); return; }
-  const data = { app: 'oak', version: 1, exportedAt: new Date().toISOString(), clients: {} };
-  clients.forEach(code => { data.clients[code] = getClientHistory(code); });
-  // Locked with a passcode the person chooses, like every Grounded file (shared/gg-filelock.js).
-  if (!window.GGFileLock) { showToast('Saving to a file needs a newer browser.'); return; }
-  GGFileLock.save({ app: 'oak', filename: `oak-backup-${todayKey()}.json`, data, what: 'these practitioner sessions' }).then(ok => {
-    if (ok) showToast('Saved to a locked file. Keep it, and its passcode, somewhere private.');
-  });
-}
-
-
 // ---------- GROUNDED STORIES ----------
 function featuredStory(key) {
   const list = STORIES[key] || [];
@@ -3104,7 +3065,7 @@ function loadPersonalFile(input) {
     // Birch and Pine results files load too, set apart as From Birch and From Pine.
     const take = data => {
       if (window.GGParts && data) GGParts.fix(data);
-      if (data && data.clients) { showToast('That is a practitioner backup. Move it into Oak Guide in the Field Guide.'); return; }
+      if (data && data.clients) { showToast('That file holds practitioner sessions from an older Oak.'); return; }
       if (!data || !['oak', 'the-root-system', 'birch', 'pine'].includes(data.app) || data.type !== 'personal' || !Array.isArray(data.entries)) throw new Error('Not an Oak results file');
       const valid = data.entries.filter(e => e && e.scores && typeof e.scores === 'object');
       const ids = new Set(personalHistory.map(e => e.id));
@@ -3258,7 +3219,6 @@ function cycleTextSize() {
 applyTextSize();
 renderAboutParts();
 renderCheckin();
-renderPracMoved();
 
 renderProgress();
 
@@ -3545,8 +3505,8 @@ setTimeout(lcFromHash, 0);
   });
 })();
 </script>
-<script src="/shared/gg-learn.js?v=c257" defer onerror="var s=document.createElement('script');s.src='https://growwithgrounded.com/shared/gg-learn.js?v=c257';document.head.appendChild(s)"></script>
+<script src="/shared/gg-learn.js?v=c258" defer onerror="var s=document.createElement('script');s.src='https://growwithgrounded.com/shared/gg-learn.js?v=c258';document.head.appendChild(s)"></script>
 <script src="/read.js?v=c030" defer onerror="var s=document.createElement('script');s.src='https://growwithgrounded.com/read.js?v=c030';document.head.appendChild(s)"></script>
-<script src="/nav.js?v=c242" defer onerror="var s=document.createElement('script');s.src='https://growwithgrounded.com/nav.js?v=c242';document.head.appendChild(s)"></script>
+<script src="/nav.js?v=c258" defer onerror="var s=document.createElement('script');s.src='https://growwithgrounded.com/nav.js?v=c258';document.head.appendChild(s)"></script>
 </body>
 </html>

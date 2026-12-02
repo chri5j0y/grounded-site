@@ -19,7 +19,7 @@
   'use strict';
   window.GGScreen = window.GGScreen || {};
   if (window.GGScreen.next) return;
-  var FILES = ['/pine/nextsteps.js?v=c257', '/pine/checkin.js?v=b907', '/shared/gg-sources.js?v=c257', '/shared/gg-pdf.js?v=c242', '/shared/home/notebook.js?v=b912'];
+  var FILES = ['/pine/nextsteps.js?v=c257', '/pine/checkin.js?v=b907', '/shared/gg-sources.js?v=c258', '/shared/gg-pdf.js?v=c242', '/shared/home/notebook.js?v=b912'];
 
   function open(ctx) {
     var N = window.GGScrNotebook, esc = N.esc, NS = window.PINE_NEXTSTEPS || { chapters: [], intro: [] };

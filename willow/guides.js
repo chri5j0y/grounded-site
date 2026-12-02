@@ -79,7 +79,7 @@ const G = [
       ['you', `If you feel like a burden: it's hard to be on this side of the caring, and that loss is real. When you let people care for you, you give them a way to love you back. You still have much to give: words for each person, a story from your life, your advice, one specific thank-you. If the feeling gets heavy, tell your hospice team.`],
       ['pro', `When burden is high, listen with open questions and let them lead. Follow the Grounded Response Plan if harm comes up on its own.`]
     ] },
-  { id: 'end', ring: 'spirit', title: `"I wish it would end." "I'm ready."`, story: `Total Bliss`,
+  { id: 'end', ring: 'spirit', title: `"I wish it would end." "I'm ready."`, story: `Jane`,
     keys: `want to die, wish it would end, ready to go, done, tired of living, end it`,
     parts: [
       ['what', `Usually not suicide. It's most often relief, exhaustion, readiness, or a cry for help with suffering. Asking about it doesn't cause harm.`],
@@ -165,7 +165,7 @@ const G = [
       ['helper', `If you're helping the family: encourage them to ask, not correct ("Who's here? What are they saying?"). Visions usually bring comfort. If you need to share that death may be getting closer, say it gently and in person if you can: "We might be getting close. Can I come by?"`],
       ['pro', `Ask what they're seeing and how it feels to them before anyone explains it. Let the nurse know, and call right away when a vision brings fear or agitation.`]
     ] },
-  { id: 'hanging', ring: 'last', title: `"Why are they hanging on?"`, story: `Please Help My Dad Die`,
+  { id: 'hanging', ring: 'last', title: `"Why are they hanging on?"`, story: `Free to Go`,
     keys: `hanging on, waiting, permission to go, letting go, why so long`,
     parts: [
       ['what', `Some people seem to wait: for a visitor, a date, permission. Bedside workers see it often, though no one can prove why.`],

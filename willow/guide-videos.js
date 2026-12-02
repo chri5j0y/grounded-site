@@ -1148,7 +1148,7 @@ window.GG_LEARN_GUIDES.willow = {
 },
 {
 "k": "story",
-"title": "Total Bliss",
+"title": "Jane",
 "lines": [
 "Jane had been a young widow, and never stopped loving her husband.",
 "A few days before she died, she told me she could feel her death getting close.",
@@ -1158,8 +1158,8 @@ window.GG_LEARN_GUIDES.willow = {
 "note": "From a Grounded story by Chris Joy",
 "say": "I met Jane a few days before she died, and she told me she could feel her death getting close. And she smiled, and said she felt nothing but peace and joy. Almost bliss. Readiness can be peace.",
 "link": {
-"href": "/stories.html#total-bliss",
-"label": "Read the Full Story: Total Bliss"
+"href": "/stories.html#jane",
+"label": "Read the Full Story: Jane"
 }
 },
 {
@@ -1486,7 +1486,7 @@ window.GG_LEARN_GUIDES.willow = {
 },
 {
 "k": "story",
-"title": "Please Help My Dad Die",
+"title": "Free to Go",
 "lines": [
 "A man was struggling to let go. One of his sons could not bring himself to come.",
 "I told him his children would be okay, and that his son loved him even from afar.",
@@ -1496,8 +1496,8 @@ window.GG_LEARN_GUIDES.willow = {
 "note": "From a Grounded story by Chris Joy",
 "say": "I was called to the bedside of a man near the end whose son could not bring himself to come. I told the man that his children would be okay, and that his son loved him, even from afar. He died peacefully the next day. Love can reach across a distance, even one that never closed.",
 "link": {
-"href": "/stories.html#please-help-my-dad-die",
-"label": "Read the Full Story: Please Help My Dad Die"
+"href": "/stories.html#free-to-go",
+"label": "Read the Full Story: Free to Go"
 }
 },
 {
@@ -2635,7 +2635,7 @@ window.GG_LEARN_GUIDES.willow = {
 },
 {
 "k": "story",
-"title": "Please Help My Dad Die",
+"title": "Free to Go",
 "lines": [
 "A man was struggling to let go. His son could not bring himself to come.",
 "I told him his children would be okay, that his son loved him even from afar, and that he was free to go.",
@@ -2645,8 +2645,8 @@ window.GG_LEARN_GUIDES.willow = {
 "note": "From a Grounded story by Chris Joy",
 "say": "Let me tell you about a man who seemed to be holding on, while one of his sons could not bring himself to come. I told him his children would be okay, that his son loved him even from afar, and that he was free to go. His arm lifted, as if reaching for something, and his daughter said, Dad, I am here, you can go. He died peacefully the next day, with her at his side.",
 "link": {
-"href": "/stories.html#please-help-my-dad-die",
-"label": "Read the Full Story: Please Help My Dad Die"
+"href": "/stories.html#free-to-go",
+"label": "Read the Full Story: Free to Go"
 }
 },
 {

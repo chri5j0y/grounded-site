@@ -2,7 +2,7 @@
 (function () {
   if (window.GGP || document.querySelector('script[src*="gg-profiles.js"]')) return;
   var home = /(^|\.)growwithgrounded\.com$|^localhost$|^127\.0\.0\.1$/.test(location.hostname) ? '' : 'https://growwithgrounded.com';
-  var s = document.createElement('script'); s.src = home + '/shared/gg-profiles.js?v=c235'; s.defer = true;
+  var s = document.createElement('script'); s.src = home + '/shared/gg-profiles.js?v=c258'; s.defer = true;
   (document.head || document.documentElement).appendChild(s);
 })();
 
@@ -496,7 +496,7 @@
     if (window.GGSearch && window.GGSearch.attach) return Promise.resolve(window.GGSearch);
     if (loading) return loading;
     loading = new Promise(function (ok) {
-      var s = document.createElement('script'); s.src = base + '/search.js?v=c242';
+      var s = document.createElement('script'); s.src = base + '/search.js?v=c258';
       s.onload = function () { ok(window.GGSearch); }; s.onerror = function () { loading = null; ok(null); };
       document.body.appendChild(s);
     });
@@ -688,6 +688,8 @@
     var inner = document.querySelector('.topbar-inner'); if (!inner) return false;
     var r = document.documentElement.clientWidth + 1, kids = inner.querySelectorAll('.site-menu > *, .topbar-inner > *');
     for (var i = 0; i < kids.length; i++) { var b = kids[i].getBoundingClientRect(); if (b.width && b.right > r) return true; }
+    // BLD 1121: also when the bar runs past its own row (signed in, the avatar and pills can, while still inside the window)
+    if (inner.scrollWidth > inner.clientWidth + 1) return true;
     return document.documentElement.scrollWidth > document.documentElement.clientWidth + 1;
   }
   function fit() {

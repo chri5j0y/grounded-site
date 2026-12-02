@@ -80,7 +80,7 @@
   function form(fn) { var f = cur.w.querySelector('form'); if (f) f.addEventListener('submit', function (ev) { ev.preventDefault(); fn(f.querySelector('button[type=submit]')); }); }
   function fail(btn) { return function (e) { busy(btn, false); say((e && e.message) || G().words('server')); }; }
   function showWords(words, again) {
-    if (window.GGRoot && GGRoot.show) return GGRoot.show({ words: words, who: '', again: !!again, title: 'Your Account Root Words', lead: 'If your password ever slips your mind, these 12 words and your email open your Grounded Account again, with everything in place. Write them down or print the card, and keep them somewhere private.' });
+    if (window.GGRoot && GGRoot.show) return GGRoot.show({ words: words, who: '', again: !!again, acct: true, title: 'Your Account Root Words', lead: 'If your password ever slips your mind, these 12 words and your email open your Grounded Account again, with everything in place. Write them down or print the card, and keep them somewhere private.' });
     var c = sheet('Your Account Root Words', 'If your password ever slips your mind, these 12 words and your email open your Grounded Account again. Write them down and keep them somewhere private.');
     c.body.innerHTML = '<ol class="ga-words">' + words.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ol><button type="button" class="ga-btn big" data-ga="close">I Saved My Root Words</button>';
     return c.p;
