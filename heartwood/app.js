@@ -175,7 +175,7 @@
   function needRoot() {
     if (window.GGRoot) return Promise.resolve(window.GGRoot);
     if (!rootP) rootP = new Promise(function (ok, no) {
-      var s = document.createElement('script'); s.src = '/shared/gg-rootwords.js?v=b788';
+      var s = document.createElement('script'); s.src = '/shared/gg-rootwords.js?v=c258';
       s.onload = function () { if (window.GGRoot) ok(window.GGRoot); else { rootP = null; no(new Error('load')); } };
       s.onerror = function () { rootP = null; s.remove(); no(new Error('load')); };
       document.head.appendChild(s);
@@ -1328,7 +1328,7 @@
     var el = $('gm-learn');
     if (!learnData()) { el.innerHTML = '<div class="ff-card"><p>The lessons are on their way.</p></div>'; return; }
     el.innerHTML = '<div class="ff-card"><p>One moment...</p></div>';
-    need('/read.js?v=c030', function () { return !!window.GGRead; }).then(function () { return need('/shared/gg-learn.js?v=c257', function () { return !!window.GGLearn; }); }).then(function () {
+    need('/read.js?v=c030', function () { return !!window.GGRead; }).then(function () { return need('/shared/gg-learn.js?v=c258', function () { return !!window.GGLearn; }); }).then(function () {
       if (window.GGLearn) learnList(); else el.innerHTML = '<div class="ff-card"><p>The lessons could not load. Check the connection and try again.</p></div>';
     });
   }

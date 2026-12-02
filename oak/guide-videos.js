@@ -2181,7 +2181,7 @@ window.GG_LEARN_GUIDES.oak = {
 },
 {
 "k": "story",
-"title": "Total Bliss",
+"title": "Jane",
 "lines": [
 "Jane had been a young widow, left to raise two children alone.",
 "She never remarried. I have never stopped loving my Gary, she told me.",
@@ -2190,8 +2190,8 @@ window.GG_LEARN_GUIDES.oak = {
 "lesson": "Love keeps its own shape.",
 "note": "From a Grounded story by Chris Joy",
 "link": {
-"href": "/stories.html#total-bliss",
-"label": "Read the Full Story: Total Bliss"
+"href": "/stories.html#jane",
+"label": "Read the Full Story: Jane"
 },
 "hold": 2,
 "say": "I once sat with a woman named Jane, a few days before she died. She had been a young widow, left to raise two children alone. I asked if she ever remarried. No, she said. I have never stopped loving my Gary. He has a place in my heart forever. Then she smiled. I made a promise til death, and I have not died yet."
@@ -6308,7 +6308,7 @@ window.GG_LEARN_GUIDES.oak = {
 },
 {
 "k": "story",
-"title": "Love.",
+"title": "Love: A Connection Words Could Never Carry",
 "lines": [
 "Kathy's dementia has taken most of her words. The charts call what's left word salad.",
 "I listen for the one real word hiding inside the scatter.",
@@ -6318,7 +6318,7 @@ window.GG_LEARN_GUIDES.oak = {
 "note": "From a Grounded story by Chris Joy",
 "link": {
 "href": "/stories.html#love",
-"label": "Read the Full Story: Love."
+"label": "Read the Full Story"
 },
 "hold": 2,
 "say": "I've been visiting a woman named Kathy for over a year. Her dementia has taken most of her words. What's left, the charts call word salad. I've never liked that term. Most people would hear nonsense. I listen for the one real word hiding inside the scatter. When I catch it, I say it back to her. She knows she's been heard."

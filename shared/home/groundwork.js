@@ -36,7 +36,7 @@
   window.GGScreen = window.GGScreen || {};
   if (window.GGScreen.ground) return;
   var GW_JS = '/birch/groundwork.js?v=c257';
-  var COMMON = ['/shared/gg-sources.js?v=c257', '/shared/gg-pdf.js?v=c242', '/shared/home/notebook.js?v=b912'];
+  var COMMON = ['/shared/gg-sources.js?v=c258', '/shared/gg-pdf.js?v=c242', '/shared/home/notebook.js?v=b912'];
   var BIRCH = ['/shared/gg-parts.js?v=c212', '/birch/practices.js?v=c242', '/birch/guides.js?v=c234', '/birch/checkin.js?v=b929'];
   var PART_ORDER = ['roots', 'trunk', 'bark', 'branches', 'leaves', 'fruit'];
   // birch/app.js 2078: skills whose Oak guide has a Birch guide that fits better.

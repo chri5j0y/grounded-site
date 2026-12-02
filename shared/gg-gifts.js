@@ -747,7 +747,7 @@
   function acctSheet(view) {
     if (!uiP) uiP = new Promise(function (ok) {
       if (window.GGAccountUI) return ok(window.GGAccountUI);
-      var s = document.createElement('script'); s.src = '/shared/gg-account-ui.js?v=c228'; s.onload = function () { ok(window.GGAccountUI || null); }; s.onerror = function () { uiP = null; ok(null); }; document.head.appendChild(s);
+      var s = document.createElement('script'); s.src = '/shared/gg-account-ui.js?v=c258'; s.onload = function () { ok(window.GGAccountUI || null); }; s.onerror = function () { uiP = null; ok(null); }; document.head.appendChild(s);
     });
     return uiP.then(function (U) {
       if (!U) { toast('Check the connection, then try again.'); return; }

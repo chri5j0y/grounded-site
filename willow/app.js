@@ -59,17 +59,17 @@ const STORY = {
   'He Was Praying Too': '/stories.html#he-was-praying-too',
   'The Atypical Atheist': '/stories.html#the-atypical-atheist',
   'He Came to Collect': '/stories.html#he-came-to-collect',
-  'Total Bliss': '/stories.html#total-bliss',
+  'Jane': '/stories.html#jane',
   'The Recovery': '/stories.html#the-recovery',
   'Drift Away': '/stories.html#drift-away',
   'Welcome Home': '/stories.html#welcome-home',
-  'Please Help My Dad Die': '/stories.html#please-help-my-dad-die',
+  'Free to Go': '/stories.html#free-to-go',
   'If She Is Still Here': '/stories.html#if-she-is-still-here',
   'Grief Debt': '/stories.html#grief-debt',
   'Birth Plan': '/stories.html#birth-plan',
   'My Boundaries Have Gates': '/stories.html#my-boundaries-have-gates',
   'Grounded in Coffee': '/stories.html#grounded-in-coffee',
-  'Prayer.': '/stories.html#prayer',
+  'Prayer: A Language Dementia Cannot Touch': '/stories.html#prayer',
   'Enlightenment': '/stories.html#enlightenment'
 };
 const storyUrl = t => STORY[t] || 'https://growwithgrounded.com/stories.html';
@@ -77,7 +77,7 @@ const storyUrl = t => STORY[t] || 'https://growwithgrounded.com/stories.html';
 const PART_STORY = {
   roots: ['He Was Praying Too', 'When you were praying for me, I was praying too.'],
   trunk: ['Birth Plan', 'You get a say in how it goes.'],
-  bark: ['Total Bliss', 'Peace wasn\'t a big enough word for what she had.'],
+  bark: ['Jane', 'Peace wasn\'t a big enough word for what she had.'],
   branches: ['If She Is Still Here', 'I almost said tomorrow. She didn\'t have a tomorrow.'],
   leaves: ['Drift Away', 'Some people don\'t say goodbye. They sing it.'],
   fruit: ['Welcome Home', 'His arms stayed open the whole time.']

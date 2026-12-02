@@ -344,7 +344,7 @@
     title: function (tree) { return tree === 'maple' ? 'The Grown-up Guide' : 'For Grown-ups'; },
     files: function (tree) {
       var f = ['/shared/gg-parts.js?v=c212', '/shared/gg-life.js?v=c197', '/shared/gg-pdf.js?v=c242', '/shared/home/kidsdata.js?v=' + V, '/shared/home/kidkit.js?v=' + V];
-      if (tree === 'aspen') f.splice(3, 0, '/aspen/checkin.js?v=b907', '/shared/gg-journey.js?v=c220', '/shared/gg-filelock.js?v=b766');
+      if (tree === 'aspen') f.splice(3, 0, '/aspen/checkin.js?v=b907', '/shared/gg-journey.js?v=c258', '/shared/gg-filelock.js?v=b766');
       return f;
     },
     open: function (ctx) {

@@ -11,7 +11,7 @@
 var TAG = new URL(self.location.href).searchParams.get('b') || '0';
 var NAME = 'gfg-' + TAG, PREFIX = 'gfg-';
 var SCOPE = self.registration.scope, SCOPE_PATH = new URL(SCOPE).pathname, ORIGIN = self.location.origin;
-// BLD 1020: the libraries live in /shared/lib/ (the old /field-guide/ address is read only until Chris uploads there once).
+// BLD 1020: the libraries live in /shared/lib/ (the old /field-guide/ address stays as a safety net).
 var LIB_DIR = ORIGIN + '/shared/lib/';
 var LIBS = ['codes.js', 'lib-guide.js', 'lib-staff.js', 'lib-founder.js'];
 var LIB_RE = /\/(shared\/lib|field-guide)\/(codes|lib-guide|lib-staff|lib-founder)\.js$/;

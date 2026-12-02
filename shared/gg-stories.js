@@ -213,7 +213,7 @@
     return any ? o : null;
   }
   // BLD 1002: a series (a Story Vault collection told in parts) shows as its own section on Grounded Stories, by part (story.part), then the Vault's order.
-  var SERIES = { 'The Wisdom They Share': 'Four short stories from the edge of life, in full for everyone.' };
+  var SERIES = { 'The Wisdom They Share': 'Seven stories from Part Five of In the End.' };
   var THEMES = [['', 'All Stories'], ['dying', 'Dying and Saying Goodbye'], ['grief', 'Grief and After'], ['faith', 'Faith and Doubt'], ['kids', 'Kids and Families']];
 
   /* ---------------- small helpers ---------------- */
@@ -255,6 +255,8 @@
   function colName(c) { c = String(c || ''); return c === 'Published on Substack' ? 'Published Stories' : c; }
   function creditHtml(s) {
     var c = String((s && s.credit) || '').trim(); if (!c) return '';
+    // BLD 1121: a story posted on Grounded Stories is published, so its line names it (CLAUDE.md), whatever the Vault's line says.
+    if (s.status === 'posted' && s.title && /from my notebook/i.test(c)) c = 'Story: Chris Joy, ' + String(s.title).trim();
     var m = /^Story:\s*(.*?)(?:\s*[·|]\s*Read it on Grounded\.?)?$/.exec(c);
     if (m) return '<small class="gg-src-line"><span class="gg-src-k">Story:</span> ' + esc(m[1]) + '</small>';
     return '<small class="gg-src-line">' + esc(c) + '</small>';
@@ -519,7 +521,7 @@
   var BOOK = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg>';
   var SHARE = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="M8 8l4-4 4 4"/><path d="M5 12v6.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V12"/></svg>';
   var ROOT = (function () { try { var s = root.document && document.currentScript && document.currentScript.src; if (s) return new URL('..', s).href.replace(/\/$/, ''); } catch (e) {} return root.location ? location.origin : ''; })();
-  var READ_JS = '/read.js?v=c030', LEARN_JS = '/shared/gg-learn.js?v=c257';
+  var READ_JS = '/read.js?v=c030', LEARN_JS = '/shared/gg-learn.js?v=c258';
   function need(src, test) { return new Promise(function (ok) { if (test()) return ok(); var s = document.createElement('script'); s.src = ROOT + src; s.onload = s.onerror = function () { ok(); }; document.head.appendChild(s); }); }
   function css() { if (document.getElementById('gs-css')) return; var s = document.createElement('style'); s.id = 'gs-css'; s.textContent = CSS; document.head.appendChild(s); }
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -693,7 +695,7 @@
       } else cEl.innerHTML = invite('A printable card each month for members', 'A line from a Grounded Story and a practice to carry it into your week. Become a Member to receive your member code.', Cs.map(function (c) { return monthLabel(c.month) + ': ' + c.title; }));
     }
   }
-  var PRINT_JS = '/shared/gg-print.js?v=c242', SOURCES_JS = '/shared/gg-sources.js?v=c257';
+  var PRINT_JS = '/shared/gg-print.js?v=c242', SOURCES_JS = '/shared/gg-sources.js?v=c258';
   function warmPrint() { return need(SOURCES_JS, function () { return !!root.GGSources; }).then(function () { return need(PRINT_JS, function () { return !!root.GGPrint; }); }); }
   function cardModel(id) { var c = cardOf(id), t = ((data() || {}).cards || []).filter(function (x) { return x.id === id; })[0]; if (!c || !t) return null; return { month: t.month, line: c.line, story: c.story, practice: c.practice }; }
   function cardAct(g, id, btn) {

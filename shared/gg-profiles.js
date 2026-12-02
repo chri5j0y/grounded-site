@@ -230,7 +230,7 @@
   function blankVault() { return { v: 1, keys: {}, email: '', stories: { saved: {}, read: {} } }; }
 
   /* ---------- Root Words (GWG BLD 780) ---------- */
-  var ROOT_SRC = '/shared/gg-rootwords.js?v=b788', rootP = null;
+  var ROOT_SRC = '/shared/gg-rootwords.js?v=c258', rootP = null;
   function needRoot() {
     if (window.GGRoot) return Promise.resolve(window.GGRoot);
     if (!rootP) rootP = new Promise(function (ok, no) {
@@ -693,7 +693,7 @@
       }
       function step1(d) {
         d.show('<h2 id="ggp-title">' + (other ? 'A profile for someone you love' : own ? 'Your Tree' : 'Create a Grounded profile') + '</h2>' +
-          (opt.reason ? '<p>' + esc(opt.reason) + '</p>' : '<p>Your profile keeps what you save across every Grounded tool, locked with a passcode only you know.</p>') +
+          (opt.reason ? '<p>' + esc(opt.reason) + '</p>' : '<p>Your profile keeps what you save across every Grounded tool, locked with a ' + (st.age === 'adult' && !other && acctNeed(opt) ? 'password' : 'passcode') + ' only you know.</p>') +
           '<label class="ggp-l" for="ggp-name">' + (other ? 'Their first name, or what you call them' : 'First name or a nickname') + '</label><input type="text" id="ggp-name" maxlength="30" autocomplete="off" value="' + esc(st.name) + '">' +
           (other || fixAge ? '' : '<label class="ggp-l">' + (own ? 'My grade in school' : 'Who is this profile for?') + '</label><div class="ggp-ages">' + AGES.filter(function (a) { return !opt.ages || opt.ages.indexOf(a.id) >= 0; }).map(function (a) { return '<button type="button" class="ggp-age" data-age="' + a.id + '" aria-pressed="' + (st.age === a.id) + '"><b>' + (own ? a.tool + ', ' + a.name : a.name) + '</b><span>' + a.who + '</span></button>'; }).join('') + '</div>') +
           (fixTree || (fixAge && st.age !== 'adult') ? treeLine() : treeBlock(st, other)) +
@@ -1891,7 +1891,7 @@
      The Family Kitchen and Grounded Money shared spaces are wired in home/home.js.
      ===================================================================== */
   var LIVE = ACCOUNTS_LIVE === true || window.GG_ACCOUNTS_LIVE === true;
-  var ACCT_SRC = ['/shared/gg-account.js?v=c228', '/shared/gg-sync.js?v=c235'], CARRY = 'gg-acct-carry';
+  var ACCT_SRC = ['/shared/gg-account.js?v=c258', '/shared/gg-sync.js?v=c235'], CARRY = 'gg-acct-carry';
   var HEAD = ['id', 'name', 'avatar', 'age', 'tree', 'code', 'salt', 'wrap', 'rw', 'acct', 'grown', 'helpers', 'shared', 'agreed', 'created', 'pub', 'kidAcct'];   // BLD 1047: acct; BLD 1075: kidAcct, a kid's own account
   var AC = { on: false, booted: false, acct: '', ids: [], reg: {}, q: 0, quiet: {}, ready: null };
   function acIn() { return !!(AC.on && window.GGAccount && GGAccount.state() !== 'out' && AC.acct); }
@@ -2378,7 +2378,7 @@
     return !!(AC.on && window.GGAccount && GGAccount.configured && GGAccount.configured());
   }
   // The account sheets (shared/gg-account-ui.js), loaded when needed
-  var ACCT_UI_SRC = '/shared/gg-account-ui.js?v=c228', acctUiP = null;
+  var ACCT_UI_SRC = '/shared/gg-account-ui.js?v=c258', acctUiP = null;
   function acctSheet(view, o) {
     if (!acctUiP) acctUiP = new Promise(function (ok) {
       if (window.GGAccountUI) return ok(window.GGAccountUI);
@@ -2430,7 +2430,7 @@
   }
   function acctWordsShow(words) {
     return needRoot().then(function (R) {
-      return R.show({ words: words, who: '', again: false, title: 'Your Root Words', lead: 'If your password ever slips your mind, these 12 words and your email open your Grounded Account and your tree again, with everything in place. Write them down or print the card, and keep them somewhere private.' });
+      return R.show({ words: words, who: '', again: false, acct: true, title: 'Your Root Words', lead: 'If your password ever slips your mind, these 12 words and your email open your Grounded Account and your tree again, with everything in place. Write them down or print the card, and keep them somewhere private.' });
     });
   }
   // The account key, for a moment (GGAccount.onKeys): a new password reaches the own profile here; Root Words or a sign in

@@ -2043,7 +2043,7 @@ let SRCL = 0;
 function musicSrc(files){
   try { if (window.GGSources && GGSources.audio){ const h = GGSources.audio(files, {tag: 'p'}); if (h) return `<div class="hj-src">${h}</div>`; return ''; } } catch(e){}
   // the credits file loads the first time a session shows, then the screen draws again
-  if (!SRCL && typeof document !== 'undefined' && document.head && document.head.appendChild){ SRCL = 1; try { const s = document.createElement('script'); s.src = asset('shared/gg-sources.js?v=c257'); s.onload = () => rerender(true); s.onerror = () => { SRCL = 0; }; document.head.appendChild(s); } catch(e){ SRCL = 0; } }
+  if (!SRCL && typeof document !== 'undefined' && document.head && document.head.appendChild){ SRCL = 1; try { const s = document.createElement('script'); s.src = asset('shared/gg-sources.js?v=c258'); s.onload = () => rerender(true); s.onerror = () => { SRCL = 0; }; document.head.appendChild(s); } catch(e){ SRCL = 0; } }
   return '';
 }
 async function runSession(o){
@@ -3436,7 +3436,7 @@ const PARTY_MEALS = ['party', 'drink', 'sauce']; // BLD 903: Sauces and Dressing
 function partyRecs(){ if (PUB()) return []; const P = window.GGTendPublic; if (!P){ partyLoad(); return []; } return arr(P.recipes).filter(r => r && PARTY_MEALS.includes(r.meal) && arr(r.steps).length); }
 function partyLoad(){
   if (partyLoad.p || PUB() || window.GGTendPublic) return; partyLoad.p = 1;
-  try { const el = document.createElement('script'); el.src = asset('shared/tending-public.js?v=c223'); el.async = true; el.onload = () => { try { rerender(true); } catch(e){} }; document.head.appendChild(el); } catch(e){}
+  try { const el = document.createElement('script'); el.src = asset('shared/tending-public.js?v=c258'); el.async = true; el.onload = () => { try { rerender(true); } catch(e){} }; document.head.appendChild(el); } catch(e){}
 }
 function recipesShown(all){
   const m = S.rMeal || 'all', g = arr(S.rGoals), f = arr(S.rFits), q = String(S.rq || '').toLowerCase().split(/\s+/).filter(Boolean);
@@ -3571,7 +3571,7 @@ function view(){
 const SEED_URL = '/the-grounded-way.html#ways', SEED_SEED = 920;
 const SEEDS_ON = () => START() && !TEEN();
 const seedChipH = () => '<span class="hm-seedchip">Seed</span>';
-const seedLineH = () => `<div class="hm-seedline" data-hm-seedline="1"><p>This was a seed. Membership grows the whole tree.</p><div class="hm-acts tight"><a class="hm-btn sm hm-pill" href="${SEED_URL}" data-hm-mlink="1">See Membership</a><button type="button" class="hm-btn sm line hm-pill" data-hm-mcode="1">I Have a Code</button></div></div>`;
+const seedLineH = () => `<div class="hm-seedline" data-hm-seedline="1"><p>This is a seed. Membership grows the whole tree.</p><div class="hm-acts tight"><a class="hm-btn sm hm-pill" href="${SEED_URL}" data-hm-mlink="1">See Membership</a><button type="button" class="hm-btn sm line hm-pill" data-hm-mcode="1">I Have a Code</button></div></div>`;
 function vSampleWeek(){
   const L = PLIB(), P = TP(); if (!SEEDS_ON() || !L || !P) return '';
   const set = Object.assign(planSet(), {seed: SEED_SEED}), pw = P.planWeeks(arr(L.recipes), set), wk = (pw.weeks || {}).A || {dinners: []};
@@ -3674,7 +3674,7 @@ function vRisk(){
 const clone = x => x == null ? x : JSON.parse(JSON.stringify(x));
 function loadGGP(){
   if (window.GGP) return Promise.resolve();
-  return new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = '/shared/gg-profiles.js?v=c235'; sc.onload = () => res(); sc.onerror = () => rej(new Error('profiles')); document.head.appendChild(sc); });
+  return new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = '/shared/gg-profiles.js?v=c258'; sc.onload = () => res(); sc.onerror = () => rej(new Error('profiles')); document.head.appendChild(sc); });
 }
 // BLD 1015: the moved plan keeps the keys to its own libraries (w.libKeys: the Guide key, the Founder key for a Founder plan,
 // the access code's id, and which sealed file each copy came from), inside the person's locked profile, so The Grounded Way
@@ -4109,7 +4109,7 @@ function kitCard(){
   // BLD 921b: a grown-up Member always sees the Family Kitchen card here; when Food is off in Tending or no meal plan is
   // made yet, the card says the one step that opens it (Chris could not find it on November 5, 2026).
   if (PUB() && START() && !KJ() && !TEEN()){
-    return `<div class="tn-card a-kitchen" id="tn-kitchen"><div class="tn-hd">${badge('kitchen', 'a-kitchen')}<div><div class="tn-k a-kitchen">Family Kitchen</div><div class="tn-sub">Family Kitchen shares your weekly meal plan with your family, and meal plans open with Membership. If you have a code, add it here on this phone.</div></div></div><div class="tn-acts"><button type="button" class="tn-btn sm a-kitchen" data-hm-mcode="1">I Have a Code</button><a class="tn-btn sm line" href="${MEM_URL}">See Membership</a></div></div>`;
+    return `<div class="tn-card a-kitchen" id="tn-kitchen"><div class="tn-hd">${badge('kitchen', 'a-kitchen')}<div><div class="tn-k a-kitchen">Family Kitchen</div><div class="tn-sub">Family Kitchen shares your weekly meal plan with your family, and meal plans open with Membership. If you have a code, add it here on this device.</div></div></div><div class="tn-acts"><button type="button" class="tn-btn sm a-kitchen" data-hm-mcode="1">I Have a Code</button><a class="tn-btn sm line" href="${MEM_URL}">See Membership</a></div></div>`;
   }
   const mv = KMOVED(), ready = () => mv ? !!libWeeks() : !!ensurePlan();
   if ((mv || (PUB() && !START())) && !KJ() && (!U('food') || !ready())){

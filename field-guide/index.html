@@ -677,8 +677,8 @@ body.cd-noscroll{overflow:hidden;}
 <script src="../shared/gg-pdf.js?v=c242"></script>
 <script src="../shared/gg-bridge.js?v=b782"></script>
 <script src="../read.js?v=c030"></script>
-<script src="../shared/gg-sources.js?v=c257"></script>
-<script src="../shared/gg-learn.js?v=c257"></script>
+<script src="../shared/gg-sources.js?v=c258"></script>
+<script src="../shared/gg-learn.js?v=c258"></script>
 <script src="../shared/gg-parts.js?v=c212"></script>
 <script src="../shared/gg-print.js?v=c242"></script>
 <script src="../shared/grove-scene.js?v=b929"></script>
@@ -701,14 +701,14 @@ body.cd-noscroll{overflow:hidden;}
 <script src="member-acct.js?v=b950"></script>
 <script src="../shared/gg-live.js?v=c184"></script>
 <script src="live-fg.js?v=c184"></script>
-<script src="../shared/gg-stories.js?v=c257"></script>
-<script src="vault.js?v=c228"></script>
+<script src="../shared/gg-stories.js?v=c258"></script>
+<script src="vault.js?v=c258"></script>
 <script src="offline.js?v=b798"></script>
 <script>
 // Load the code and library files fresh every time, so an upload from the Access manager is picked up right away.
 // BLD 1020: every sealed library and codes.js live in one shared folder, /shared/lib/ (The Grounded Way and Membership read
 // them there too). The Member library (GWG BLD 908): lib-member.js, opened on /home/ by shared/gg-member.js.
-// Until Chris uploads into /shared/lib/ once, a file missing there is read from its old /field-guide/ address.
+// A safety net: a file missing from /shared/lib/ is read from its old /field-guide/ address.
 window.GFG_LIBS = [['codes', 'GFG_CODES'], ['lib-founder', 'GFG_FOUNDER'], ['lib-staff', 'GFG_STAFF'], ['lib-guide', 'GFG_GUIDE'], ['lib-member', 'GFG_MEMBER']];
 (function(){ var t = Date.now(); window.__gfgT = t; window.GFG_LIBS.forEach(function(n){ document.write('<script src="/shared/lib/' + n[0] + '.js?t=' + t + '"><\/script>'); }); })();
 </script>
@@ -1266,7 +1266,7 @@ if (window.GGCli) GGCli.init({data: () => DATA, lib: () => LIB, tier: () => TIER
 // holds (DATA.health) in its own locked store, untouched; nothing is deleted. Bring Your Tending Over (Settings) carries them
 // over once: it loads the engine (/shared/tend/health.js) for that moment only and runs the same tested Move My Plan merge
 // (newest entry wins, removed entries stay removed), with the keys to this device's libraries for the plan's own refresh.
-const TEND_JS = '/shared/tend/health.js?v=c257';
+const TEND_JS = '/shared/tend/health.js?v=c258';
 const TC = {busy: false};
 function fgLoadJs(src){ return new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = src; sc.onload = () => res(); sc.onerror = () => rej(new Error(src)); document.head.appendChild(sc); }); }
 async function fgTendEngine(){
@@ -2362,7 +2362,7 @@ function vFounder(){
     : needsSetup() ? `<div class="card" style="border-left:4px solid var(--gold)"><h3>Finish Setup</h3><p class="muted">One time only. This links the Founder code to the Staff and Guide libraries, so a Founder code opens everything on any device.</p><button class="btn btn-gold" style="margin-top:10px" data-act="fdr-setup">Finish Setup</button></div>` : ''}`;
   const fgFiles = d ? [...(d.stamp ? ['codes.js'] : []), ...Object.keys(d.libs).filter(f => f !== 'kitchen').map(f => 'lib-' + f + '.js')] : [];
   const readyH = `  ${d || storiesUp || hwUp ? `<div class="card" style="border-left:4px solid var(--gold)"><h3>Ready to Upload</h3><p class="muted">${d && Object.keys(d.libs || {}).length ? 'This device already shows these library changes, so you can try them first. ' : ''}Nothing changes for anyone else until these are live.</p>
-    <ol class="acc-steps"><li>Download each file below${storiesUp ? ', data.js first' : ''}.</li>${fgFiles.length ? `<li>Upload ${listAnd(fgFiles)} to the <b>field-guide</b> folder in the site repo, replacing what's there.</li>` : ''}${storiesUp ? `<li>Upload data.js to the <b>stories</b> folder in the site repo, replacing what's there.</li>` : ''}${hwUp ? `<li>Upload lib-heartwood.js to the <b>heartwood</b> folder in the site repo, replacing what's there${hwUp.newKey ? ', together with lib-staff.js' : ''}.</li>` : ''}</ol>
+    <ol class="acc-steps"><li>Download each file below${storiesUp ? ', data.js first' : ''}.</li>${fgFiles.length ? `<li>Upload ${listAnd(fgFiles)} to the <b>shared/lib</b> folder in the site repo, replacing what's there.</li>` : ''}${storiesUp ? `<li>Upload data.js to the <b>stories</b> folder in the site repo, replacing what's there.</li>` : ''}${hwUp ? `<li>Upload lib-heartwood.js to the <b>heartwood</b> folder in the site repo, replacing what's there${hwUp.newKey ? ', together with lib-staff.js' : ''}.</li>` : ''}</ol>
     <p class="muted" style="font-size:14px">This card clears itself the next time you open the Field Guide after they're live.</p>
     <div style="margin-top:8px">${fileRows}</div>${d ? `<div class="row" style="margin-top:12px"><button class="btn btn-line btn-sm" data-act="fdr-discard">Discard These Changes</button></div>` : ''}</div>` : ''}`;
   const rotH = `  <div class="card"><h3>Rotate a Level</h3><p class="muted">Rotating gives a level a new key and one new code. Every old code for that level stops working once you upload. Use Staff when someone leaves, and Guide for the yearly change.</p>
@@ -10089,7 +10089,7 @@ let HD = null, HD_WAIT = null, HD_FAIL = false;
 function htLoad(){
   if (HD || HD_WAIT) return;
   HD_FAIL = false;
-  HD_WAIT = Promise.all(['../maple/guides.js?v=c197', '../aspen/guides.js?v=c197', '../oak/guides.js?v=c242', '../willow/guides.js?v=c183', '../sequoia/guides.js?v=c234', '../pine/guides.js?v=c234', '../birch/guides.js?v=c234'].map(u => fetch(u, {cache:'no-cache'}).then(r => { if (!r.ok) throw 0; return r.text(); })))
+  HD_WAIT = Promise.all(['../maple/guides.js?v=c197', '../aspen/guides.js?v=c197', '../oak/guides.js?v=c242', '../willow/guides.js?v=c258', '../sequoia/guides.js?v=c234', '../pine/guides.js?v=c234', '../birch/guides.js?v=c234'].map(u => fetch(u, {cache:'no-cache'}).then(r => { if (!r.ok) throw 0; return r.text(); })))
     .then(([a, b, c, d, e, f, g]) => {
       const run = src => { const w = {}; new Function('window', src)(w); return w; };
       const sp = run(a).MAPLE_GUIDES, sa = run(b).ASPEN_GUIDES, st = run(c).OAK_GUIDES;

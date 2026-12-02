@@ -79,8 +79,8 @@ const GROUNDED_URL = "/stories.html"; // Chris, November 26, 2026: keep people o
 const SUBSCRIBE_URL = "https://growwithgrounded.com/the-grounded-way.html#ways"; // Chris, November 13, 2026: invites point to Membership, never a newsletter
 const STORIES = {
   roots: [
-    { title: "Prayer.", url: "/stories.html#prayer", snippet: "The prayer stayed whole long after everything else had come apart." },
-    { title: "Love.", url: "/stories.html#love", snippet: "Love between us, right here, right now, is God loving us through each other." },
+    { title: "Prayer: A Language Dementia Cannot Touch", url: "/stories.html#prayer", snippet: "The prayer stayed whole long after everything else had come apart." },
+    { title: "Love: A Connection Words Could Never Carry", url: "/stories.html#love", snippet: "Love between us, right here, right now, is God loving us through each other." },
     { title: "The Atypical Atheist", url: "/stories.html#the-atypical-atheist", snippet: "I believe in God, or something. I just cannot stand the church crap." }
   ],
   bark: [
@@ -94,7 +94,7 @@ const STORIES = {
     { title: "The Impossible Dance of Particles", url: "/stories.html#the-impossible-dance-of-particles", snippet: "Finally naming the God you have known all along in your own sacred language." }
   ],
   fruit: [
-    { title: "Total Bliss", url: "/stories.html#total-bliss", snippet: "Peace wasn't a big enough word for what she had. She needed bliss." },
+    { title: "Jane", url: "/stories.html#jane", snippet: "Peace wasn't a big enough word for what she had. She needed bliss." },
     { title: "He Was Praying Too", url: "/stories.html#he-was-praying-too", snippet: "When you were praying for me&hellip; I was praying too." },
     { title: "Welcome Home", url: "/stories.html#welcome-home", snippet: "His arms stayed open the whole time, reaching for someone neither of us could see." }
   ],
@@ -105,10 +105,10 @@ const STORIES = {
   branches: [
     { title: "If She Is Still Here", url: "/stories.html#if-she-is-still-here", snippet: "I almost said tomorrow. She didn't have a tomorrow." },
     { title: "He Came to Collect", url: "/stories.html#he-came-to-collect", snippet: "You cannot save the whole field if the fence is broken in one spot." },
-    { title: "Please Help My Dad Die", url: "/stories.html#please-help-my-dad-die", snippet: "Sometimes the hardest part of dying is finding permission to leave." }
+    { title: "Free to Go", url: "/stories.html#free-to-go", snippet: "Sometimes the hardest part of dying is finding permission to leave." }
   ]
 };
-const ROTATION_TITLES = ["Drift Away", "Total Bliss", "Prayer.", "Enlightenment", "Love."];
+const ROTATION_TITLES = ["Drift Away", "Jane", "Prayer: A Language Dementia Cannot Touch", "Enlightenment", "Love: A Connection Words Could Never Carry"];
 
 // ---------- HELPERS ----------
 

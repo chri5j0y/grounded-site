@@ -84,7 +84,7 @@ window.GGJourney = {
    "intro": "Eight weeks in, some of this is becoming yours. The practices you keep on tired days are your roots. They hold when other things give way.",
    "q": "Which practice has started to hold you?",
    "story": {
-    "title": "Prayer.",
+    "title": "Prayer: A Language Dementia Cannot Touch",
     "url": "/stories.html#prayer",
     "line": "The prayer stayed whole long after everything else had come apart."
    }
@@ -104,7 +104,7 @@ window.GGJourney = {
    "intro": "Everything in a grove grows toward something. This week, grow toward the people you love.",
    "q": "Where did you give or receive love this week?",
    "story": {
-    "title": "Love.",
+    "title": "Love: A Connection Words Could Never Carry",
     "url": "/stories.html#love",
     "line": "Love between us, right here, right now, is God loving us through each other."
    }

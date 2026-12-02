@@ -1549,7 +1549,19 @@
     'enlightenment': '/stories.html#enlightenment',
     'love: a connection words could never carry': '/stories.html#love',
     'the impossible dance of particles': '/stories.html#the-impossible-dance-of-particles',
-    'he deserves that': '/stories.html#he-deserves-that'
+    'he deserves that': '/stories.html#he-deserves-that',
+    // BLD 1121: the other stories posted on Grounded Stories credit their title too.
+    'sarah': '/stories.html#sarah',
+    'earl and dorothy': '/stories.html#earl-and-dorothy',
+    'marcus': '/stories.html#marcus',
+    'walter': '/stories.html#walter',
+    'beyond six months': '/stories.html#beyond-six-months',
+    'tell them i love them': '/stories.html#tell-them-i-love-them',
+    'what do you have left?': '/stories.html#what-do-you-have-left',
+    'i can use both': '/stories.html#i-can-use-both',
+    'time of your life': '/stories.html#time-of-your-life',
+    'off duty': '/stories.html#off-duty',
+    'in the beginning': '/stories.html#in-the-beginning'
     // Drafts, not yet published (credited as from the notebook until they go live on Grounded Stories; then add the link here):
     // Why Is God Doing This to Me?, A Presence That Cannot Be Boxed, The Beautiful Hodgepodge, Divine Sign,
     // I Know That One, Silly.

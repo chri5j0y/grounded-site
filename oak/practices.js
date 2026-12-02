@@ -127,7 +127,7 @@
     "today": "Find two quiet minutes. Say, or write, three sentences: what you're thankful for, what you're carrying, and what you need. That's a whole prayer.",
     "build": "Pick one anchor in your day, like your first coffee or the drive home, and pray there daily for two weeks. Keep a short list of what you pray for, and notice what changes.",
     "hard": "If you don't know who you're talking to anymore, say so. \"I don't know if you're there, but here's what's true\" is a real prayer. Silence counts too.",
-    "story": "Prayer."
+    "story": "Prayer: A Language Dementia Cannot Touch"
    },
    "roots|Ritual": {
     "why": "Ritual gives the sacred a shape your body can feel. Lighting a candle or washing your hands with intention tells your whole self: this moment matters.",
@@ -152,7 +152,7 @@
     "today": "Put on one song that stirs something sacred in you, and give it your full attention. Or step outside and take in the sky for two minutes without your phone.",
     "build": "Make a small space for personal worship at home: a chair, a playlist, a view. Go there a few times a week. Let it be yours, whatever shape it takes.",
     "hard": "If corporate worship has hurt you, you're allowed to start private and small. Worship is attention and gratitude, and nobody can take that from you.",
-    "story": "Love."
+    "story": "Love: A Connection Words Could Never Carry"
    },
    "roots|Scripture": {
     "why": "Sacred texts hold words people have leaned on for centuries. Reading slowly, the same passage more than once, lets them find you where you are.",
@@ -245,7 +245,7 @@
     "today": "Send one family member a message that has nothing to do with logistics. Tell them something you appreciate about them.",
     "build": "Set one simple recurring connection, like a weekly call, a monthly meal, or a shared text thread. Protect it like an appointment.",
     "hard": "Not every family relationship is safe or healthy. Invest where there's life, and it's okay to hold boundaries where there isn't.",
-    "story": "Please Help My Dad Die"
+    "story": "Free to Go"
    },
    "branches|Friends": {
     "why": "Friendships that don't depend on convenience are the ones that hold when life gets hard. They need tending, especially as we get older.",
@@ -361,7 +361,7 @@
     "today": "Write down one moment from today that gave you even a small lift, and why it landed.",
     "build": "Keep a hope journal, or a note on your phone. Add three lines a week. Reread it on hard days.",
     "hard": "If nothing felt hopeful today, write something that was simply okay. Small counts. Ordinary counts.",
-    "story": "Total Bliss"
+    "story": "Jane"
    }
   };
   /* Oak growth plan library, 2026.
