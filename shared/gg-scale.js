@@ -39,7 +39,8 @@
     ['leaf', 'leaves', 1], ['egg', 'eggs', 1], ['tortilla', 'tortillas', 1], ['fillet', 'fillets', 1], ['bun', 'buns', 1], ['pita', 'pitas', 1],
     ['skewer', 'skewers', 1], ['date', 'dates', 1], ['onion', 'onions', 0], ['lemon', 'lemons', 0], ['lime', 'limes', 0], ['avocado', 'avocados', 0],
     ['cucumber', 'cucumbers', 0], ['pepper', 'peppers', 0], ['tomato', 'tomatoes', 0], ['carrot', 'carrots', 0], ['apple', 'apples', 0],
-    ['banana', 'bananas', 0], ['potato', 'potatoes', 0], ['container', 'containers', 1], ['cup', 'cups', 1]];
+    ['banana', 'bananas', 0], ['potato', 'potatoes', 0], ['container', 'containers', 1], ['cup', 'cups', 1],
+    ['bag', 'bags', 0], ['piece', 'pieces', 0]];   // BLD 1125: a bag or a piece takes the plural above 1 ("1 1/2 bags"); rounding as before
   var NOUN = {};
   PAIRS.forEach(function (p) { NOUN[p[0]] = { one: p[0], many: p[1], whole: !!p[2] }; NOUN[p[1]] = NOUN[p[0]]; });
   var CONTAINER = { can: 1, block: 1, jar: 1 };
