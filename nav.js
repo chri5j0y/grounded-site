@@ -2,7 +2,7 @@
 (function () {
   if (window.GGP || document.querySelector('script[src*="gg-profiles.js"]')) return;
   var home = /(^|\.)growwithgrounded\.com$|^localhost$|^127\.0\.0\.1$/.test(location.hostname) ? '' : 'https://growwithgrounded.com';
-  var s = document.createElement('script'); s.src = home + '/shared/gg-profiles.js?v=c260'; s.defer = true;
+  var s = document.createElement('script'); s.src = home + '/shared/gg-profiles.js?v=c262'; s.defer = true;
   (document.head || document.documentElement).appendChild(s);
 })();
 
@@ -368,7 +368,7 @@
       if (wh && way.className && /(^|\s)current(\s|$)/.test(link.className)) { link.classList.remove('current'); link.removeAttribute('aria-current'); }
       link.parentNode.insertBefore(way, link);
     }
-    // Contact moves inside About (it stays in the footer and the Get in touch button too)
+    // Contact moves inside About (it stays in the footer too)
     if (about && contact) {
       if (/(^|\s)current(\s|$)/.test(contact.className) || contact.getAttribute('aria-current') || /^\/rates(\.html)?$/.test(location.pathname)) { about.classList.add('current'); about.setAttribute('aria-current', 'page'); }
       contact.parentNode.removeChild(contact);
@@ -710,15 +710,22 @@
   function words() {
     var on = false; try { on = !!(window.GGP && GGP.active && GGP.active()); } catch (e) {}
     var t = on ? 'Open The Grounded Way' : 'Begin The Grounded Way', inApp = /^\/home\//.test(location.pathname);
+    // BLD 1126: a signed out visitor with nothing on this device: the gold pill reads Get Started and opens the setup
+    // (/home/#start), beside the header's Sign In. The footer keeps Begin The Grounded Way, which names the product.
+    var fresh = false; try { fresh = !on && !!(window.GGP && GGP.fresh && GGP.fresh()); } catch (e) {}
     document.querySelectorAll('.site-menu a.gg-way-link, footer a, .footer a, .site-footer a').forEach(function (a) {
+      var pill = a.matches('.site-menu a.gg-way-link');
       // BLD 935 (audit M6): inside The Grounded Way, with a profile open, the gold pill reads Today (the app is already open).
-      var want = on && inApp && a.matches('.site-menu a.gg-way-link') ? 'Today' : t;
-      if (/^((Begin|Open) The Grounded Way|Today)$/.test(a.textContent.trim()) && a.textContent !== want) { a.textContent = want; if (inApp && a.matches('.site-menu a.gg-way-link')) a.setAttribute('href', want === 'Today' ? '/home/#today' : '/home/'); }
+      var want = pill && fresh ? 'Get Started' : on && inApp && pill ? 'Today' : t;
+      if (/^((Begin|Open) The Grounded Way|Today|Get Started)$/.test(a.textContent.trim()) && (pill || !/^Get Started$/.test(a.textContent.trim())) && a.textContent !== want) {
+        a.textContent = want;
+        if (pill) a.setAttribute('href', want === 'Get Started' ? '/home/#start' : inApp && want === 'Today' ? '/home/#today' : '/home/');
+      }
     });
     fitSoon();
   }
   function hook(n) {
-    if (window.GGP && GGP.ready && GGP.ready.then) { GGP.ready.then(words); if (GGP.on) GGP.on(function (t) { if (t === 'change') words(); }); return; }
+    if (window.GGP && GGP.ready && GGP.ready.then) { GGP.ready.then(words); if (GGP.on) GGP.on(function (t) { if (t === 'change') words(); }); if (GGP.account && GGP.account.ready && GGP.account.ready.then) GGP.account.ready.then(words, words); return; }
     if (n < 40) setTimeout(function () { hook(n + 1); }, 150);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { hook(0); }); else hook(0);

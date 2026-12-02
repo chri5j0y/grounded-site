@@ -471,6 +471,14 @@
     '@media (max-width:600px){.ggp-btn{width:36px;height:36px;margin:0 2px;}.gg-theme{width:36px !important;height:36px !important;margin:0 2px !important;}.topbar-inner:has(.brand-sep) .brand-word,.topbar-in:has(.brand-sep) .brand-word{display:none !important;}}' +
     '@media (max-width:350px){.topbar-inner .brand-word{display:none !important;}}' +
     '@media (max-width:380px){.topbar-inner:has(.brand-sep),.topbar-in:has(.brand-sep){gap:4px !important;padding-left:8px !important;padding-right:8px !important;}.topbar .size-btn{min-width:38px !important;}.ggp-btn,.gg-theme{margin:0 1px !important;}}' +
+    // BLD 1126 (Chris, December 2, 2026, on his iPad: no clear sign in): signed out, the header carries a Sign In pill
+    '.ggp-signin{flex:none;display:inline-flex;align-items:center;justify-content:center;height:42px;padding:0 16px;border-radius:999px;border:1px solid rgba(128,112,90,.55);background:transparent;color:inherit;font-family:\'Barlow Condensed\',Barlow,system-ui,sans-serif;font-weight:700;font-size:15px;line-height:1;letter-spacing:1px;text-transform:uppercase;text-decoration:none;white-space:nowrap;cursor:pointer;margin:0 2px 0 6px;}' +
+    '.ggp-signin[hidden],.ggp-btn[hidden]{display:none !important;}' +
+    '.ggp-signin:hover,.ggp-signin:focus-visible{background:rgba(160,120,60,.14);}' +
+    '@media (max-width:600px){.ggp-signin{height:36px;padding:0 12px;font-size:14px;letter-spacing:.6px;margin:0 2px;}}' +
+    '@media (max-width:380px){.ggp-signin{padding:0 9px;font-size:13.5px;letter-spacing:.3px;margin:0 1px !important;}}' +
+    // with both Sign In and the profiles button (a profile on this device, signed out), a narrow phone shows the tree mark alone
+    '@media (max-width:440px){html.ggp-both .brand-name,html.ggp-both .brand-word,html.ggp-both .brand-sep{display:none !important;}}' +
     '.ggp-btn .gga,.ggp-btn img,.ggp-btn svg.gga-svg{border-radius:50%;}' +
     '.ggp-btn .ggp-dot{position:absolute;right:-1px;bottom:-1px;width:12px;height:12px;border-radius:50%;background:#4E8A4A;border:2px solid #FAF7F2;}' +
     '.ggp-pop{position:absolute;z-index:9998;width:min(340px,calc(100vw - 20px));background:var(--ggp-card);color:var(--ggp-ink);border:1px solid var(--ggp-line);border-radius:16px;box-shadow:0 18px 40px rgba(0,0,0,.18);padding:14px;font:15px/1.4 Barlow,system-ui,sans-serif;text-align:left;}' +
@@ -888,7 +896,7 @@
         var list = readList(), legacy = legacyOak(), act = cur && getP(cur.id);
         if (!list.length && !legacy.length) { d.close(); createDialog(opt).then(resolve); return; }
         d.show('<h2 id="ggp-title">' + (act ? 'Switch person' : 'Open your profile') + '</h2>' +
-          (opt.reason ? '<p>' + esc(opt.reason) + '</p>' : '<p>Profiles on this device.</p>') +
+          (opt.reason ? '<p>' + esc(opt.reason) + '</p>' : '<p>Tap your name to open your profile.</p>') +
           '<div class="ggp-people">' + list.map(function (p) {
             var here = act && act.id === p.id;
             return '<button type="button" class="ggp-person" data-id="' + p.id + '"' + (here ? ' aria-pressed="true"' : '') + '>' + av(p.avatar, p.name, 56) + '<b>' + esc(p.name) + '</b><span>' + (here ? 'Open now' : ageName(p.age)) + '</span></button>';
@@ -1585,7 +1593,7 @@
   /* =====================================================================
      NAVIGATION BUTTON
      ===================================================================== */
-  var navBtn = null, pop = null;
+  var navBtn = null, pop = null, siBtn = null;
   function mountNav() {
     if (navBtn || document.body.hasAttribute('data-no-profiles')) return;
     var menu = document.getElementById('site-menu') || document.querySelector('.site-menu');
@@ -1595,6 +1603,12 @@
     var anchor = document.querySelector('.gg-theme') || document.querySelector('.size-btn') || document.getElementById('size-btn') || document.querySelector('.menu-btn');
     if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(navBtn, anchor);
     else if (menu.parentNode) menu.parentNode.appendChild(navBtn);
+    // BLD 1126: the Sign In pill sits just before the account button; it opens the sign in sheet in The Grounded Way
+    // (/home/#signin, which BLD 1124 built; inside The Grounded Way the same address opens the sheet in place)
+    if (LIVE) {
+      siBtn = document.createElement('a'); siBtn.className = 'ggp-signin ggp-root'; siBtn.href = HOME + '/home/#signin'; siBtn.textContent = 'Sign In'; siBtn.hidden = true;
+      navBtn.parentNode.insertBefore(siBtn, navBtn);
+    }
     pop = document.createElement('div'); pop.className = 'ggp-pop ggp-root'; pop.hidden = true; pop.setAttribute('role', 'menu'); document.body.appendChild(pop);
     navBtn.addEventListener('click', function (e) { e.stopPropagation(); if (pop.hidden) showPop(); else hidePop(); });
     document.addEventListener('click', function (e) { if (!pop.hidden && !pop.contains(e.target)) hidePop(); });
@@ -1604,11 +1618,24 @@
     window.addEventListener('resize', hidePop);
     paintNav();
   }
+  /* BLD 1126 (Chris, December 2, 2026): signed out, the header shows Sign In on every page; signed in, the account button
+     as before. A device with profiles on it, or a profile open, keeps the account button beside Sign In, so those
+     profiles stay one tap away in its menu. Before the account files finish loading, a device that never signed in shows
+     Sign In at once; one that has signed in before waits for them, so a signed in person never sees Sign In flash. */
+  function signedOut() {
+    if (!LIVE) return false;
+    if (AC.booted || AC.failed) return !acIn();
+    return !Object.keys(knownGet()).length;
+  }
   function paintNav() {
     if (!navBtn) return;
-    var p = cur && getP(cur.id);
+    var p = cur && getP(cur.id), out = signedOut(), n = readList().length + legacyOak().length;
+    if (siBtn) siBtn.hidden = !out;
+    navBtn.hidden = out && !p && !n;
+    document.documentElement.classList.toggle('ggp-both', !!siBtn && !siBtn.hidden && !navBtn.hidden);
     if (p) { navBtn.innerHTML = av(p.avatar, p.name, 36) + '<span class="ggp-dot" aria-hidden="true"></span>'; navBtn.setAttribute('aria-label', p.name + '\'s profile is open. Profile menu'); navBtn.title = p.name; navBtn.style.borderColor = 'transparent'; }
-    else { navBtn.innerHTML = PERSON_SVG; navBtn.setAttribute('aria-label', 'Profiles on this device'); navBtn.title = 'Profiles'; navBtn.style.borderColor = ''; }
+    else { navBtn.innerHTML = PERSON_SVG; navBtn.setAttribute('aria-label', out ? 'Profiles here. Profile menu' : 'My Account. Account menu'); navBtn.title = out ? 'Your Profiles' : 'My Account'; navBtn.style.borderColor = ''; }
+    if (navBtn.hidden) hidePop();
   }
   function hidePop() { if (pop && !pop.hidden) { pop.hidden = true; navBtn.setAttribute('aria-expanded', 'false'); } }
   function showPop() { try { document.dispatchEvent(new CustomEvent('gg:menu-open', { detail: { from: 'profiles' } })); } catch (e) {}
@@ -1641,7 +1668,7 @@
       html += '<div class="ggp-h">This device</div>' + item('switch', /^\/(willow|grove|heartwood|live)(\/|$)/.test(location.pathname) ? 'Who Is Tending?' : 'Switch Account') + item('move', 'Move to Another Device') + item('bk', 'Back Up Everything') + item('ld', 'Load a Backup') + item('lock', 'Lock');
     } else {
       var n = readList().length + legacyOak().length;
-      html += '<div class="ggp-who">' + '<span style="display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ggp-gold-soft);color:var(--ggp-gold)">' + PERSON_SVG + '</span><div><b>' + (n ? 'Profiles on this device' : 'Welcome to Grounded') + '</b><small>' + (n ? 'Save your check-ins, your tree, and stories, locked so only you can open them.' : 'Get Started with your own tree, or Sign In, and your tree is here.') + '</small></div></div>';
+      html += '<div class="ggp-who">' + '<span style="display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ggp-gold-soft);color:var(--ggp-gold)">' + PERSON_SVG + '</span><div><b>' + (n ? 'Welcome Back' : 'Welcome to Grounded') + '</b><small>' + (n ? 'Open your profile here, or Sign In to your Grounded Account.' : 'Get Started with your own tree, or Sign In, and your tree is here.') + '</small></div></div>';
       // BLD 1124 (Chris, December 2, 2026: "you either sign in or sign up"): signed out, the menu offers Get Started and
       // Sign In, one tap each, on every page. Bring In My Profile lives in Settings in The Grounded Way (and /home/#bring-in).
       // Once a profile is on this device, Open a Profile and the backup items join.
@@ -1894,7 +1921,7 @@
   var LIVE = ACCOUNTS_LIVE === true || window.GG_ACCOUNTS_LIVE === true;
   var ACCT_SRC = ['/shared/gg-account.js?v=c259', '/shared/gg-sync.js?v=c235'], CARRY = 'gg-acct-carry';
   var HEAD = ['id', 'name', 'avatar', 'age', 'tree', 'code', 'salt', 'wrap', 'rw', 'acct', 'grown', 'helpers', 'shared', 'agreed', 'created', 'pub', 'kidAcct'];   // BLD 1047: acct; BLD 1075: kidAcct, a kid's own account
-  var AC = { on: false, booted: false, acct: '', ids: [], reg: {}, q: 0, quiet: {}, ready: null };
+  var AC = { on: false, booted: false, failed: false, acct: '', ids: [], reg: {}, q: 0, quiet: {}, ready: null };
   function acIn() { return !!(AC.on && window.GGAccount && GGAccount.state() !== 'out' && AC.acct); }
   function carryLoad() {
     var i = window.GGAccount && GGAccount.info(), j = null;
@@ -2066,6 +2093,7 @@
         acctReg();
         if (!was) GGSync.sync().catch(function () {});
       }
+      paintNav();   // BLD 1126: Sign In or the account button, as the account changes
     } else if (t === 'erase') {
       // Erase This Device Too: every carried profile leaves this browser
       var ids = readList().filter(function (p) { return acctCarried(p.id); }).map(function (p) { return p.id; });
@@ -2602,8 +2630,8 @@
       AC.on = true;
       GGAccount.on(acctEvent);
       if (GGAccount.onKeys) GGAccount.onKeys(acctKeys);   // BLD 1047
-      return GGAccount.ready.then(asideLoad).then(function () { carryLoad(); AC.booted = true; try { mvSweep(); } catch (e) {} acctReg(); if (acIn()) GGSync.sync().catch(function () {}); return true; });
-    }).catch(function () { return false; });
+      return GGAccount.ready.then(asideLoad).then(function () { carryLoad(); AC.booted = true; try { mvSweep(); } catch (e) {} acctReg(); paintNav(); if (acIn()) GGSync.sync().catch(function () {}); return true; });
+    }).catch(function () { return false; }).then(function (r) { if (!r) { AC.failed = true; paintNav(); } return r; });   // BLD 1126: the header settles on Sign In or the account button
   }
   AC.ready = acctBoot();
 
@@ -2646,6 +2674,8 @@
     setTree: function (id, t) { var p = getP(id); if (!p || p.age !== 'adult' || !open[id]) return false; if (t === 'sequoia' || t === 'birch') p.tree = t; else delete p.tree; putP(p); emit('change'); return true; },
     helpers: function (id) { var p = getP(id); return p ? (p.helpers || []).slice() : []; },
     helping: helping, addHelper: addHelper, removeHelper: removeHelper, giveTo: giveTo,
+    // BLD 1126: true for a signed out visitor with nothing on this device (the header pill then reads Get Started)
+    fresh: function () { return signedOut() && !cur && !(readList().length + legacyOak().length); },
     active: function () { var p = cur && getP(cur.id); return p ? { id: p.id, name: p.name, avatar: p.avatar, age: p.age, until: cur.until } : null; },
     openIds: function () { return Object.keys(open); },
     isOpen: function (id) { return !!open[id]; },
