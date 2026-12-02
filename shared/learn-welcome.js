@@ -8,6 +8,7 @@
    ===================================================================== */
 /* BLD 964: six tabs with Week second, Grow led by the growth plan, Settings in place of the initials; Home screens from shared/demo/b964 (patches/bld964/welcome/edit964w.py). */
 /* BLD 975: the Home screens that changed are retaken in shared/demo/b975/app-* (patches/bld975/app/putapp975.py). */
+/* BLD 1123: lessons 2 and 10 teach the Grounded Account (email and password); screens from shared/demo/b1123 (patches/bld1123/a3/edit1123w.py). */
 window.GG_LEARN_WELCOME = {
  "version": "b924",
  "trees": {
@@ -238,8 +239,8 @@ window.GG_LEARN_WELCOME = {
        "k": "demo",
        "hero": "home",
        "eyebrow": "Your Profile",
-       "h": "A name and a passcode",
-       "shot": "b975/app-g-name",
+       "h": "A name, an email, and a password",
+       "shot": "b1123/g-name",
        "items": [
         {
          "b": "A first name or a nickname",
@@ -251,18 +252,18 @@ window.GG_LEARN_WELCOME = {
          ]
         },
         {
-         "b": "A passcode only you know",
-         "s": "At least six characters",
+         "b": "Your email and a password",
+         "s": "At least 10 characters",
+         "shot": "b1123/g-account",
          "m": [
           32,
-          233,
+          360,
           326,
           134
-         ],
-         "shot": "b924/g-passcode"
+         ]
         }
        ],
-       "say": "Next comes your profile: a first name or a nickname, and a passcode only you know. Everything you save stays locked with that passcode.",
+       "say": "Next comes your profile: a first name or a nickname. Then your Grounded Account: your email and a password only you know. Your tree comes with you to every device you sign in on.",
        "cue": {
         "at": [
          0,
@@ -275,24 +276,30 @@ window.GG_LEARN_WELCOME = {
        "hero": "home",
        "eyebrow": "Keep It Safe",
        "h": "Your 12 Root Words",
-       "shot": "b975/app-g-rootwords",
+       "shot": "b1123/g-rootwords",
        "items": [
         {
          "b": "Twelve plain words",
-         "s": "They open your tree if a passcode slips your mind"
+         "s": "They open your account if your password slips your mind",
+         "m": [
+          32,
+          388,
+          326,
+          211
+         ]
         },
         {
          "b": "I Kept Them Safe",
          "s": "Then on to your four",
          "m": [
           197,
-          670,
+          684,
           161,
           52
          ]
         }
        ],
-       "say": "Then you get twelve Root Words. If your passcode ever slips your mind, these words open your tree again, so keep them somewhere safe.",
+       "say": "Then you get twelve Root Words. If your password ever slips your mind, these words and your email open your account again, so keep them somewhere safe.",
        "cue": {
         "at": [
          0,
@@ -1477,7 +1484,7 @@ window.GG_LEARN_WELCOME = {
      "n": 10,
      "title": "Your Settings and Privacy",
      "mins": 2,
-     "blurb": "Settings, Change My Setup, your Root Words and backups, and Move to Another Device.",
+     "blurb": "Settings, Change My Setup, your Root Words and backups, and signing in on a new device.",
      "voice": "jenny",
      "img": "home",
      "scenes": [
@@ -1494,26 +1501,26 @@ window.GG_LEARN_WELCOME = {
        "hero": "home",
        "eyebrow": "Settings",
        "h": "One tap, top right",
-       "shot": "b975/app-g-me",
+       "shot": "b1123/g-me",
        "items": [
         {
          "b": "Settings",
          "s": "Your four, voice, music, and Tending",
          "m": [
           14,
-          457,
+          370,
           362,
-          74
+          94
          ]
         },
         {
          "b": "Privacy",
-         "s": "Locked with your passcode",
+         "s": "Locked with your password",
          "m": [
           14,
-          523,
+          522,
           362,
-          74
+          94
          ]
         },
         {
@@ -1521,23 +1528,23 @@ window.GG_LEARN_WELCOME = {
          "s": "The painted tour again",
          "m": [
           14,
-          589,
+          609,
           362,
           94
          ]
         },
         {
-         "b": "Who Is Tending?",
-         "s": "Everyone on this device",
+         "b": "Switch Account",
+         "s": "Another person on this device",
          "m": [
           14,
-          675,
+          695,
           362,
-          93
+          73
          ]
         }
        ],
-       "say": "Tap Settings at the top right. Inside, Settings shapes your four, the voice, and the music. Privacy shows how your Grounded Way stays yours. How It Works plays the tour again, and Who Is Tending? opens another person on this device.",
+       "say": "Tap Settings at the top right. Inside, Settings shapes your four, the voice, and the music. Privacy shows how your Grounded Way stays yours. How It Works plays the tour again, and Switch Account opens another person’s tree on this device.",
        "cue": {
         "at": [
          1,
@@ -1582,28 +1589,40 @@ window.GG_LEARN_WELCOME = {
        "hero": "home",
        "eyebrow": "Privacy",
        "h": "Your Grounded Way stays yours",
-       "shot": "b975/app-g-privacy",
+       "shot": "b1123/g-privacy2",
        "items": [
         {
          "b": "Private",
-         "s": "Locked with your passcode"
+         "s": "Locked with your password",
+         "m": [
+          33,
+          36,
+          324,
+          160
+         ]
         },
         {
          "b": "Root Words",
          "s": "A second key",
          "m": [
-          89,
-          470,
-          266,
-          33
+          33,
+          188,
+          324,
+          141
          ]
         },
         {
          "b": "Save a Backup",
-         "s": "One locked file you keep"
+         "s": "One locked file you keep",
+         "m": [
+          33,
+          321,
+          324,
+          121
+         ]
         }
        ],
-       "say": "Everything stays locked with your passcode, with your Root Words as a second key. Save a Backup keeps one locked file wherever you like.",
+       "say": "Everything stays locked with your password, with your Root Words as a second key. Save a Backup keeps one locked file wherever you like.",
        "cue": {
         "at": [
          0,
@@ -1615,20 +1634,26 @@ window.GG_LEARN_WELCOME = {
       {
        "k": "demo",
        "hero": "home",
-       "eyebrow": "Move to Another Device",
+       "eyebrow": "A New Device",
        "h": "Phone, tablet, or computer",
-       "shot": "b924/g-move",
+       "shot": "b1123/g-signin",
        "items": [
         {
-         "b": "Send My Profile",
-         "s": "One locked file"
+         "b": "Sign In",
+         "s": "Your email and password",
+         "m": [
+          32,
+          351,
+          326,
+          134
+         ]
         },
         {
-         "b": "On the other device",
-         "s": "Open it, then enter your passcode"
+         "b": "Your tree is there",
+         "s": "With everything in place"
         }
        ],
-       "say": "And Move to Another Device carries your profile as one locked file. Open it on your other phone, tablet, or computer, enter your passcode, and your tree comes with you.",
+       "say": "And on a new phone, tablet, or computer, sign in with your email and password. Your tree is there, with everything in place.",
        "cue": {
         "at": [
          0,

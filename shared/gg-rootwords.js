@@ -275,7 +275,9 @@
           '<p>' + esc(o.lead || 'If you ever forget your passcode, these 12 words open your tree again, so you can choose a new passcode.') + '</p>' +
           '<p class="ggr-note"><b>' + SAFE + '</b><br><span class="ggr-small">' + SEED + '</span></p>' +
           wordsHtml(words) +
-          '<p class="ggr-small">Write them down in order, or print the card, and keep it somewhere private. They never leave this device, so no one, including us, can recover them. ' + (o.again ? '' : 'You can see them again in Settings, after your ' + (o.acct ? 'password' : 'passcode') + '.') + '</p>' +
+          // BLD 1123 (A4): account Root Words are kept with the account, and My Account shows them again after the password
+          (o.acct ? '<p class="ggr-small">Write them down in order, or print the card. Keep them somewhere private. ' + (o.again ? '' : o.acct === 'other' && o.who ? esc(o.who) + ' can see them again in My Account.' : 'You can see them again in My Account.') + '</p>'
+            : '<p class="ggr-small">Write them down in order, or print the card, and keep it somewhere private. They never leave this device, so no one, including us, can recover them. ' + (o.again ? '' : 'You can see them again in Settings, after your passcode.') + '</p>') +
           '<div class="ggr-row"><button type="button" class="ggr-b" data-r="print">Print My Card</button>' +
           (o.again ? '<button type="button" class="ggr-b ggr-go" data-r="done">Done</button>' : '<button type="button" class="ggr-b ggr-go" data-r="next">I Kept Them Safe</button>') + '</div>';
         box.querySelector('[data-r="print"]').onclick = function () { print(words, o.who); };

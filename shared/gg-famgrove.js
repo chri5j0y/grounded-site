@@ -73,6 +73,12 @@
   }
   // The Family grove shows only once the Worker answers its routes (Worker c202, BLD 1079). Before the deploy GET /famgrove
   // answers 404, so this answers false and The Grove keeps working exactly as before. Tests may set window.GG_FAMGROVE_OFF.
+  // BLD 1123 (A14): one public question per page (shared by Gift Lists and the Family grove): /health first, which every
+  // Worker answers, then /open once the Worker is c203 or later; null when either is missing.
+  function openAsk() {
+    if (!window.GG_OPEN_P) window.GG_OPEN_P = api('GET', '/health', null, { tries: 1 }).then(function (h) { return +String((h && h.v) || '').replace(/^c/, '') >= 203 ? api('GET', '/open', null, { tries: 1 }) : null; }).then(null, function () { return null; });
+    return window.GG_OPEN_P;
+  }
   function live() {
     if (window.GG_FAMGROVE_OFF) return Promise.resolve(false);
     if (liveP) return liveP;
@@ -82,7 +88,10 @@
     try { if (sessionStorage.getItem('gg-famgrove-on') === V) { S.on = true; return (liveP = ready().then(function () { return true; })); } } catch (e) {}
     liveP = ready().then(function () {
       if (!X()) return false;
-      return api('GET', '/famgrove', null, { quiet401: true, tries: 1 }).then(function () { return true; }, function (e) { return !!(e && e.why === 'signin' && e.status === 401); });
+      // BLD 1123 (A14): the Worker's public answer (GET /open, Worker c203 and later) names this part, so a signed out visit asks
+      // nothing that needs a sign in; an older Worker is asked the way it always was (its 401 means the routes are there).
+      return openAsk().then(function (o) { if (o && o.famgrove === true) return true;
+        return api('GET', '/famgrove', null, { quiet401: true, tries: 1 }).then(function () { return true; }, function (e) { return !!(e && e.why === 'signin' && e.status === 401); }); });
     }).then(function (ok) { if (ok) { try { sessionStorage.setItem('gg-famgrove-on', V); } catch (e) {} } else { liveP = null; liveNo = now(); window.GG_FAMGROVE_NONE = liveNo; } S.on = ok; return ok; });
     return liveP;
   }

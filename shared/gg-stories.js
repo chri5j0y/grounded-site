@@ -143,6 +143,16 @@
   }
   // The three Supporter perks (BLD 787), named the same way in the members bar, the invites, and supporters.html.
   var PERKS = 'the Story Behind the Story, the Monthly Letter, and Reflection Cards';
+  // BLD 1123 (P3): only the perks that have something in them yet are named (Chris: hide the empty spots until they have
+  // content). The Story Behind the Story shows once an opened story carries one; the Monthly Letter and Reflection Cards
+  // once one is posted.
+  function perksNow() {
+    var d = data() || {}, P = [];
+    if (OPENED && Object.keys(OPENED).some(function (k) { return k.indexOf('b:') === 0; })) P.push('the Story Behind the Story');
+    if ((d.letters || []).some(function (l) { return l && l.id; })) P.push('the Monthly Letter');
+    if ((d.cards || []).some(function (c) { return c && c.id; })) P.push('Reflection Cards');
+    return P.length > 2 ? P.slice(0, -1).join(', ') + ', and ' + P[P.length - 1] : P.join(' and ');
+  }
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   function monthLabel(m) { var x = /^(\d{4})-(\d\d)/.exec(m || ''); return x ? MONTHS[+x[2] - 1] + ' ' + x[1] : ''; }
   var WORDS = (
@@ -521,7 +531,7 @@
   var BOOK = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg>';
   var SHARE = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="M8 8l4-4 4 4"/><path d="M5 12v6.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V12"/></svg>';
   var ROOT = (function () { try { var s = root.document && document.currentScript && document.currentScript.src; if (s) return new URL('..', s).href.replace(/\/$/, ''); } catch (e) {} return root.location ? location.origin : ''; })();
-  var READ_JS = '/read.js?v=c030', LEARN_JS = '/shared/gg-learn.js?v=c258';
+  var READ_JS = '/read.js?v=c030', LEARN_JS = '/shared/gg-learn.js?v=c259';
   function need(src, test) { return new Promise(function (ok) { if (test()) return ok(); var s = document.createElement('script'); s.src = ROOT + src; s.onload = s.onerror = function () { ok(); }; document.head.appendChild(s); }); }
   function css() { if (document.getElementById('gs-css')) return; var s = document.createElement('style'); s.id = 'gs-css'; s.textContent = CSS; document.head.appendChild(s); }
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -603,10 +613,12 @@
   function membersBar() {
     var el = document.getElementById('gs-members'); if (!el) return;
     if (unlocked()) {
-      el.innerHTML = '<p><b>Unlocked on this device.</b> Every Grounded Story is open to you in full, with ' + PERKS + '. Stories from our book In the End show their opening here, with the rest in the book.</p><div class="gs-acts"><a class="gs-link" href="supporters.html">Welcome, Supporters</a><button type="button" class="gs-link" data-gs="forget">Forget This Device</button></div>';
+      var pk = perksNow();
+      el.innerHTML = '<p><b>Unlocked on this device.</b> Early Previews and every story outside the book are open to you in full' + (pk ? ', with ' + pk : '') + '. Stories from our book In the End show their opening here, with the rest in the book.</p><div class="gs-acts"><a class="gs-link" href="supporters.html">Welcome, Supporters</a><button type="button" class="gs-link" data-gs="forget">Forget This Device</button></div>';
       return;
     }
-    el.innerHTML = '<p><b>Members hear Grounded Stories in full,</b> with ' + PERKS + '. Grounded Membership opens them on the device where you entered your Member code.</p>'
+    var pz = perksNow();
+    el.innerHTML = '<p><b>Members get Early Previews of new stories before they go into a book.</b>' + (pz ? ' Members also receive ' + pz + '.' : '') + ' Grounded Membership opens them on the device where you entered your Member code.</p>'
       + '<div class="gs-acts"><button type="button" class="btn btn-primary" data-gs="code">Enter Your Code</button><a class="btn btn-secondary" href="' + SUBSCRIBE + '">Start Membership</a><a class="gs-link" href="supporters.html">Welcome, Supporters</a></div><div class="gs-code-host" hidden></div>';
   }
   function render() {
@@ -621,7 +633,7 @@
     if (postEl) postEl.innerHTML = Pz.map(card).join('');
     if (earlyEl) {
       if (unlocked()) earlyEl.innerHTML = E.length ? E.map(card).join('') : '<p class="gs-wait">New early previews arrive here first.</p>';
-      else earlyEl.innerHTML = '<article class="card gs-invite"><h3>Members hear new stories first</h3><p>Early Previews are stories on their way to everyone. Members also receive ' + PERKS + '. Become a Member to receive your member code.</p>'
+      else earlyEl.innerHTML = '<article class="card gs-invite"><h3>Members hear new stories first</h3><p>Members get Early Previews of new stories before they go into a book.' + (perksNow() ? ' Members also receive ' + perksNow() + '.' : '') + ' Become a Member to receive your member code.</p>'
         + (E.length ? '<ul>' + E.map(function (s) { return '<li>' + esc(s.title) + '</li>'; }).join('') + '</ul>' : '')
         + '<div class="card-actions" style="margin-top:14px;display:flex;gap:12px;flex-wrap:wrap;"><a class="btn btn-primary" href="' + SUBSCRIBE + '">Start Membership</a><button type="button" class="btn btn-secondary" data-gs="code">Enter Your Code</button></div></article>';
     }
@@ -673,6 +685,9 @@
   function perks(d) {
     var lEl = document.getElementById('gs-letters'), cEl = document.getElementById('gs-cards');
     var Ls = (d.letters || []).filter(function (l) { return l && l.id; }), Cs = (d.cards || []).filter(function (c) { return c && c.id; });
+    // BLD 1123 (P3): each section shows once it has its first letter or card
+    var lSec = document.getElementById('gs-letters-sec'), cSec = document.getElementById('gs-cards-sec');
+    if (lSec) lSec.hidden = !Ls.length; if (cSec) cSec.hidden = !Cs.length;
     if (lEl) {
       if (unlocked()) { var mine = Ls.filter(function (l) { return letterParas(l.id); }); lEl.innerHTML = mine.length ? mine.map(letterCard).join('') : '<p class="gs-wait">The first letter arrives here soon.</p>'; }
       else lEl.innerHTML = invite('A letter each month for members', 'A letter each month from Grow With Grounded, read aloud. Become a Member to receive your member code.', Ls.map(function (l) { return monthLabel(l.month) + ': ' + l.title; }));

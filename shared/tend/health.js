@@ -1534,9 +1534,10 @@ const FLT = new WeakMap();
 const flowTimed = x => { if (!x || typeof x !== 'object' || !arr(x.steps).length) return x; if (FLT.has(x)) return FLT.get(x); const y = Object.assign({}, x, {mins: flowMins(x)}); FLT.set(x, y); return y; };
 const PRT = new WeakMap();
 const prTimed = p => { if (!p) return p; if (PRT.has(p)) return PRT.get(p); const q = Object.assign({}, p, {sessions: arr(p.sessions).map(flowTimed)}); PRT.set(p, q); return q; };
-const PR = () => { const p = (APP() || {}).practice || null; if (!p || !START()) return prTimed(p); const f = startPicks().flow; return Object.assign({}, p, {sessions: f ? [flowTimed(f)] : []}); };
+const PR = () => { const p = (APP() || {}).practice || null; if (!p || !START()) return prTimed(p); const f = startPicks().flow; return Object.assign({}, p, {sessions: f ? [f] : []}); };
+// BLD 1123 (A9): Today's Flow carries its own clock too (flowTimed), so its card and its start screen show the same minutes.
 function startPicks(d){ d = d || new Date(); const a = APP() || {}, ps = arr(a.practice && a.practice.sessions), ms = arr(a.meditations && a.meditations.sessions), i = (d.getDay() + 6) % 7;
-  return {flow: ps.length ? ps[i % ps.length] : null, med: ms.find(x => x.day === DOW[d.getDay()]) || ms[i % Math.max(1, ms.length)] || null}; }
+  return {flow: ps.length ? flowTimed(ps[i % ps.length]) : null, med: ms.find(x => x.day === DOW[d.getDay()]) || ms[i % Math.max(1, ms.length)] || null}; }
 const MED = () => { const m = (APP() || {}).meditations; if (!(m && arr(m.sessions).length)) return null; if (!START()) return m; const x = startPicks().med; return Object.assign({}, m, {sessions: x ? [x] : []}); };
 const BRIAN = 'brian';
 const lineSecs = t => 1.4 + String(t).split(/\s+/).length / 2.4;
@@ -2490,7 +2491,10 @@ function moveWell(){
   return `<details class="hj-doc hj-mw" data-hjmw style="text-align:left;margin-top:16px"><summary><span>Move Well</span></summary><div class="hj-body">${lead ? `<p class="hj-mwl">${esc(lead)}</p>` : ''}<ol>${items.map(x => `<li>${li(x)}</li>`).join('')}</ol></div></details>`;
 }
 // The start screen's minutes: the player's clock for a workout, the session's own minutes for Flow and meditation.
-const startMins = o => o.prac || o.med ? (o.mins || Math.round(estLeft(o) / 60000)) : Math.max(1, Math.round(estLeft(o) / 60000 + (lineSecs(LN.ses(o.title, 50)) + lineSecs(LN.out)) / 60));
+// BLD 1123 (A9): a workout's start screen shows the same minutes as its card and Ava's opening line ("About N minutes"): the
+// session's own clock (Gentle and the levels: the builder's clock; a Guide session: its minutes on the player's clock; Flow:
+// flowMins). A session with no minutes of its own reads the whole session on the engine's clock.
+const startMins = o => o.prac || o.med ? (o.mins || Math.round(estLeft(o) / 60000)) : +o.mins > 0 && !o.live ? +o.mins : Math.max(1, Math.round(engineSecs(o) / 60));
 function vStart(o, top){
   const moves = o.steps.filter(s => s.t === 'ex'), mins = startMins(o);
   const kit = !o.med && !o.prac && PUB() ? [...new Set(moves.map(m => m.equip).filter(Boolean))] : o.med ? ['a comfortable seat'] : !o.prac ? ['dumbbells', 'bench', 'pull-up bar', 'dip bar', 'mat'].filter(k => moves.some(m => new RegExp(k.split(' ')[0].replace('dumbbells', 'dumbbell'), 'i').test((m.name || '') + ' ' + (m.how || '')))) : ['a mat or a cushion', 'water'];
@@ -3674,7 +3678,7 @@ function vRisk(){
 const clone = x => x == null ? x : JSON.parse(JSON.stringify(x));
 function loadGGP(){
   if (window.GGP) return Promise.resolve();
-  return new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = '/shared/gg-profiles.js?v=c258'; sc.onload = () => res(); sc.onerror = () => rej(new Error('profiles')); document.head.appendChild(sc); });
+  return new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = '/shared/gg-profiles.js?v=c259'; sc.onload = () => res(); sc.onerror = () => rej(new Error('profiles')); document.head.appendChild(sc); });
 }
 // BLD 1015: the moved plan keeps the keys to its own libraries (w.libKeys: the Guide key, the Founder key for a Founder plan,
 // the access code's id, and which sealed file each copy came from), inside the person's locked profile, so The Grounded Way

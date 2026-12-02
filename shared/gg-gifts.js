@@ -81,6 +81,12 @@
     return Promise.resolve(g && g.ready).then(function () { return g && g.account && g.account.ready; }).then(function () { return A() && A().ready; }).catch(function () {});
   }
   var liveP = null;
+  // BLD 1123 (A14): one public question per page (shared by Gift Lists and the Family grove): /health first, which every
+  // Worker answers, then /open once the Worker is c203 or later; null when either is missing.
+  function openAsk() {
+    if (!window.GG_OPEN_P) window.GG_OPEN_P = api('GET', '/health', null, { tries: 1 }).then(function (h) { return +String((h && h.v) || '').replace(/^c/, '') >= 203 ? api('GET', '/open', null, { tries: 1 }) : null; }).then(null, function () { return null; });
+    return window.GG_OPEN_P;
+  }
   function live() {
     if (GIFTS_LIVE !== true || window.GG_GIFTS_OFF) return Promise.resolve(false);
     if (liveP) return liveP;
@@ -88,7 +94,10 @@
     liveP = ready().then(function () {
       if (!X()) return false;
       // the routes answer once the Worker c201 is deployed: signed out, GET /gifts asks to sign in (401) instead of 404
-      return api('GET', '/gifts', null, { quiet401: true, tries: 1 }).then(function () { return true; }, function (e) { return !!(e && e.why === 'signin' && e.status === 401); });
+      // BLD 1123 (A14): the Worker's public answer (GET /open, Worker c203 and later) names this part, so a signed out visit asks
+      // nothing that needs a sign in; an older Worker is asked the way it always was (its 401 means the routes are there).
+      return openAsk().then(function (o) { if (o && o.gifts === true) return true;
+        return api('GET', '/gifts', null, { quiet401: true, tries: 1 }).then(function () { return true; }, function (e) { return !!(e && e.why === 'signin' && e.status === 401); }); });
     }).then(function (ok) { if (ok) { try { sessionStorage.setItem('gg-gifts-on', V); } catch (e) {} } else liveP = null; return ok; });
     return liveP;
   }

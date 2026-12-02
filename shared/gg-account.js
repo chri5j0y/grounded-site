@@ -302,7 +302,7 @@
   function needRoot() {
     if (window.GGRoot) return Promise.resolve(window.GGRoot);
     return new Promise(function (ok, no) {
-      var s = document.createElement('script'); s.src = (site ? '' : (CFG.home || '')) + '/shared/gg-rootwords.js?v=c258';
+      var s = document.createElement('script'); s.src = (site ? '' : (CFG.home || '')) + '/shared/gg-rootwords.js?v=c259';
       s.onload = function () { window.GGRoot ? ok(window.GGRoot) : no(kind('setup')); }; s.onerror = function () { no(kind('offline')); };
       document.head.appendChild(s);
     });

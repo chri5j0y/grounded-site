@@ -50,26 +50,26 @@ h2.gs-h{font-size:29px;line-height:1.2;margin-bottom:0;}
 </section>
 <section class="stories-body">
   <div class="wrap">
-    <p class="story-privacy">Real stories from the edge of life, written by Chris and read by a narrator. Watch it, or read it. Names and details changed when a family asked. A new one every Wednesday.</p>
-    <div id="gs-members" class="gs-members"><p><b>Members hear every story in full.</b> Grounded Membership opens them all. <a class="text-link" href="/the-grounded-way.html#ways">Start Membership</a></p></div>
+    <p class="story-privacy">Real stories from the edge of life, written by Chris and read by a narrator. Watch it, or read it. Names and details changed when a family asked. New stories along the way.</p>
+    <div id="gs-members" class="gs-members"><p><b>Members get Early Previews of new stories before they go into a book.</b> <a class="text-link" href="/the-grounded-way.html#ways">Start Membership</a></p></div>
     <div class="theme-filter gs-filter" role="group" aria-label="Show stories by theme"></div>
     <h2 class="gs-h">Start with these</h2>
     <p class="gs-lead">In full for everyone.</p>
     <div id="gs-open" class="gs-grid"><noscript><p>Grounded Stories plays and reads with JavaScript on.</p></noscript></div>
     <div id="gs-posted-h">
       <h2 class="gs-h">More Stories</h2>
-      <p class="gs-lead">A preview for everyone. Members and Supporters hear every story in full.</p>
+      <p class="gs-lead">A preview for everyone. Members and Supporters hear these stories in full.</p>
       <div id="gs-posted" class="gs-grid"></div>
     </div>
     <h2 class="gs-h">Early Previews</h2>
     <p class="gs-lead">New stories for Members, before they reach everyone.</p>
     <div id="gs-early" class="gs-grid"></div>
-    <section id="gs-letters-sec" aria-labelledby="gs-letters-h">
+    <section id="gs-letters-sec" aria-labelledby="gs-letters-h" hidden>
       <div class="gs-lban"><img src="shared/heroes/p/stories-letters-banner.webp" alt="A cup of coffee, an open journal, and a bundle of letters by a snowy window" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('gs-lban-plain');this.remove()"><h2 class="gs-h" id="gs-letters-h">The Monthly Letter</h2></div>
       <p class="gs-lead">A letter each month from Grow With Grounded, read aloud.</p>
       <div id="gs-letters" class="gs-grid"></div>
     </section>
-    <section id="gs-cards-sec" aria-labelledby="gs-cards-h">
+    <section id="gs-cards-sec" aria-labelledby="gs-cards-h" hidden>
       <h2 class="gs-h" id="gs-cards-h">Reflection Cards</h2>
       <p class="gs-lead">A printable card each month: a line from a Grounded Story and a practice to carry it into your week.</p>
       <div id="gs-cards" class="gs-cards-wrap"></div>
@@ -91,8 +91,8 @@ h2.gs-h{font-size:29px;line-height:1.2;margin-bottom:0;}
   <p class="copyright">&copy; <span class="year"></span> Grow With Grounded LLC. All rights reserved. Grow With Grounded&trade; is a trademark of Grow With Grounded LLC.</p>
 </div></footer>
 <script src="site.js?v=b934"></script>
-<script src="nav.js?v=c258" defer></script>
-<script src="shared/gg-stories.js?v=c258"></script>
+<script src="nav.js?v=c259" defer></script>
+<script src="shared/gg-stories.js?v=c259"></script>
 <script>
 // Grounded Stories (BLD 784): the stories file is sealed and uploaded from the Story Vault, so it loads fresh every ten minutes.
 (function () { var s = document.createElement('script'); s.src = 'stories/data.js?t=' + Math.floor(Date.now() / 6e5); s.onload = s.onerror = function () { if (window.GGStories) GGStories.mount(); }; document.head.appendChild(s); })();

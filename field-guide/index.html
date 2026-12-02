@@ -678,7 +678,7 @@ body.cd-noscroll{overflow:hidden;}
 <script src="../shared/gg-bridge.js?v=b782"></script>
 <script src="../read.js?v=c030"></script>
 <script src="../shared/gg-sources.js?v=c258"></script>
-<script src="../shared/gg-learn.js?v=c258"></script>
+<script src="../shared/gg-learn.js?v=c259"></script>
 <script src="../shared/gg-parts.js?v=c212"></script>
 <script src="../shared/gg-print.js?v=c242"></script>
 <script src="../shared/grove-scene.js?v=b929"></script>
@@ -701,7 +701,7 @@ body.cd-noscroll{overflow:hidden;}
 <script src="member-acct.js?v=b950"></script>
 <script src="../shared/gg-live.js?v=c184"></script>
 <script src="live-fg.js?v=c184"></script>
-<script src="../shared/gg-stories.js?v=c258"></script>
+<script src="../shared/gg-stories.js?v=c259"></script>
 <script src="vault.js?v=c258"></script>
 <script src="offline.js?v=b798"></script>
 <script>
@@ -953,7 +953,7 @@ function lockScreen(mode, msg){
       <form id="lf"><label for="l1">Access code</label><input id="l1" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" required>
       <button class="btn btn-gold" type="submit">Continue</button></form>
       <div class="lock-about" id="about"><h2>What is the Field Guide?</h2>
-      <p>The private workspace for Grounded's own team of Guides, Staff, and Founders: guided visits for every age, with a Take-Home Sheet; When Life Changes for every age; For Guides training with Certificates of Completion, on the way to becoming a Certified Grounded Guide, including Walking with Someone Growing Sober and Walking Someone Through The Grounded Way; the Grounded Response Plan; Support for Guides; the Hospital Guide; Skills for Every Guide; Learn videos; and Grounded Stories. Your own Tending lives in The Grounded Way. Anything you write stays encrypted on your own device.</p>
+      <p>The private workspace for Grounded's own team of Guides, Staff, and Founders: guided visits for every age, with a Take-Home Sheet; When Life Changes for every age; For Guides training with Certificates of Completion, on the way to becoming a Certified Grounded Guide, including Walking with Someone Growing Sober and Walking Someone through The Grounded Way; the Grounded Response Plan; Support for Guides; the Hospital Guide; Skills for Every Guide; Learn videos; and Grounded Stories. Your own Tending lives in The Grounded Way. Anything you write stays encrypted on your own device.</p>
       <div class="lock-ask"><div><b>For the Grounded team</b><span>Guides, Staff, and Founders ask for access here.</span><a class="btn btn-gold btn-sm" data-mail="individual" href="../contact.html">Request Access</a></div>
       <div><b>For organizations</b><span>Membership Packs for churches, schools, and teams.</span><a class="btn btn-ghost btn-sm" href="../organizations.html">See For Organizations</a></div></div></div>`,
     upgrade: `<p class="lock-sub">The Field Guide now has levels. If you were given a Founder code, enter it once here. Your notes and records stay just as they are.</p>
@@ -1266,7 +1266,7 @@ if (window.GGCli) GGCli.init({data: () => DATA, lib: () => LIB, tier: () => TIER
 // holds (DATA.health) in its own locked store, untouched; nothing is deleted. Bring Your Tending Over (Settings) carries them
 // over once: it loads the engine (/shared/tend/health.js) for that moment only and runs the same tested Move My Plan merge
 // (newest entry wins, removed entries stay removed), with the keys to this device's libraries for the plan's own refresh.
-const TEND_JS = '/shared/tend/health.js?v=c258';
+const TEND_JS = '/shared/tend/health.js?v=c259';
 const TC = {busy: false};
 function fgLoadJs(src){ return new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = src; sc.onload = () => res(); sc.onerror = () => rej(new Error(src)); document.head.appendChild(sc); }); }
 async function fgTendEngine(){
@@ -2644,7 +2644,7 @@ function lnAct(a, v, el){
 }
 // ----- The Grounded Way series (GWG BLD 878) -----
 /* A Learn track with path: 'grounded-way' (in the Guide library, so every level reads it: The Grounded Way Walkthrough and
-   Walking Someone Through The Grounded Way) has its own card in Learn and a row in Your Path, and prints a Certificate of
+   Walking Someone through The Grounded Way) has its own card in Learn and a row in Your Path, and prints a Certificate of
    Completion. Once every series with the same tool is finished, that tool (The Grounded Way) joins the tiles on the
    Certified Grounded Guide certificate (pathTools). A series may carry a Quick Card (card: {title, lead, rows, foot}, the
    For Guides shape) and a practice quiz (quiz: {pass, items: [{id, lesson, s, q, o, a, why}]}, the Guide Training shape).

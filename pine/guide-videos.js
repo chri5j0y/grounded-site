@@ -9258,6 +9258,7 @@ window.GG_LEARN_GUIDES.pine = {
    "title": "Gambling and Sports Betting",
    "you": {
     "id": "pn-g-gambling-you",
+    "crisis": ["Minnesota gambling help: 1-800-333-4673"],
     "guide": "gambling",
     "side": "you",
     "title": "Gambling and Sports Betting",

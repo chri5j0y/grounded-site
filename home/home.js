@@ -57,11 +57,11 @@
   'use strict';
   if (window.GGHome) return;
   var V = 'c223';   // shared/gg-scale.js (BLD 1070: step amounts)
-  var TEND_SRC = ['/shared/tend/moves.js?v=c151', '/shared/tend/stage.js?v=c246', '/shared/tend/coach.js?v=c207', '/shared/tend/health.js?v=c258', '/shared/gg-scale.js?v=' + V, '/shared/gg-meal-tags.js?v=c195', '/shared/gg-tend-plan.js?v=c233', '/shared/tending-public.js?v=c258', '/shared/gentle-public.js?v=c151'];
+  var TEND_SRC = ['/shared/tend/moves.js?v=c151', '/shared/tend/stage.js?v=c246', '/shared/tend/coach.js?v=c207', '/shared/tend/health.js?v=c259', '/shared/gg-scale.js?v=' + V, '/shared/gg-meal-tags.js?v=c195', '/shared/gg-tend-plan.js?v=c233', '/shared/tending-public.js?v=c258', '/shared/gentle-public.js?v=c151'];
   var WORDS_SRC = '/shared/sober-words.js?v=b916';
-  var GGN_SRC = '/shared/ggn.js?v=c258';
+  var GGN_SRC = '/shared/ggn.js?v=c259';
   var MONEY_SRC = '/shared/gg-money.js?v=c121';
-  var PLANNER_SRC = '/shared/gg-planner.js?v=c232', GIFTS_SRC = '/shared/gg-gifts.js?v=c258';   // BLD 1072: Gift Lists, for the planner's Birthday link   // BLD 950: the Family Planner (it brings gg-planner.css itself)   // BLD 937: Grounded Money (it brings gg-money-tools.js and gg-money.css itself)
+  var PLANNER_SRC = '/shared/gg-planner.js?v=c232', GIFTS_SRC = '/shared/gg-gifts.js?v=c259';   // BLD 1072: Gift Lists, for the planner's Birthday link   // BLD 950: the Family Planner (it brings gg-planner.css itself)   // BLD 937: Grounded Money (it brings gg-money-tools.js and gg-money.css itself)
   var IMG = '/shared/heroes/way/';
   var PIMG = '/shared/heroes/p/';   // BLD 970: the new app paintings, each card its own
   // BLD 978: the painted set cards for Grounded Spirit, Relationships, and Seasons (home.js paintSets)
@@ -927,7 +927,7 @@
     var done = function () { if (location.hash) { try { history.replaceState(null, '', location.pathname); } catch (e) {} } render(); window.scrollTo(0, 0); };
     if (kid) {
       var kidStep = function () {
-        GGP.createDialog({ age: t.age, fixed: true, reason: t.n + ' is set up with a grown-up. Add the name your ' + (stage === 'pine' ? 'teen' : 'child') + ' goes by.', onCreated: function (kidId) { writeHome(kidId, { stage: stage, setup: newSetup() }).then(done); } }).then(function () { done(); });
+        GGP.createDialog({ age: t.age, fixed: true, reason: t.n + ' is set up with a grown-up. Add the name your ' + (stage === 'pine' ? 'teen' : 'child') + ' goes by.', onCreated: function (kidId) { writeHome(kidId, { stage: stage, setup: newSetup() }).then(done).then(function () { if (stage === 'maple' || stage === 'aspen') kidAcctStep(kidId); }); } }).then(function () { done(); });
       };
       if (hasAdult) { kidStep(); return; }
       var grownStep = function () {
@@ -1362,8 +1362,9 @@
           : '<div class="hm-row hm-p-branches"><span class="ic2">' + I('phone') + '</span><div class="tx"><b>Where it lives</b><small>Saved in this browser, locked with your passcode. You hold the only key.</small></div></div>' +
           '<div class="hm-row hm-p-trunk"><span class="ic2">' + I('key') + '</span><div class="tx"><b>Root Words</b><small>Twelve plain words that open The Grounded Way again if you forget your passcode. Keep them somewhere safe.</small></div></div>') +
         '<div class="hm-row hm-p-roots"><span class="ic2">' + I('save') + '</span><div class="tx"><b>Save a Backup</b><small>One locked file you keep in your files, iCloud, or a drive. It opens with your ' + (oneAcct() || oneHere() ? 'password' : 'passcode') + '.</small></div></div>' +
-        '<div class="hm-row hm-p-bark"><span class="ic2">' + I('swap') + '</span><div class="tx"><b>Move to Another Device</b><small>Send your locked profile to the new device, then tap Bring In My Profile there and enter your ' + (oneAcct() || oneHere() ? 'password' : 'passcode') + '. Your tree comes with you.</small></div></div>' +
-        (oneHere() ? '<div class="hm-row hm-p-fruit"><span class="ic2">' + I('gear') + '</span><div class="tx"><b>Start Fresh</b><small>Delete My Account, in My Account, erases your account and your tree for good. Save a backup first to keep anything.</small></div></div>'
+        // BLD 1123 (A5): with a Grounded Account, a new device needs only a sign in
+        '<div class="hm-row hm-p-bark"><span class="ic2">' + I('swap') + '</span><div class="tx"><b>Move to Another Device</b><small>' + (oneAcct() || oneHere() ? 'On a new device, sign in with your email and password, and your tree is there.' : 'Send your locked profile to the new device, then tap Bring In My Profile there and enter your passcode. Your tree comes with you.') + '</small></div></div>' +
+        (oneHere() || (oneAcct() && !open) ? '<div class="hm-row hm-p-fruit"><span class="ic2">' + I('gear') + '</span><div class="tx"><b>Start Fresh</b><small>Delete My Account, in My Account, erases your account and your tree for good. Save a backup first to keep anything.</small></div></div>'
           : '<div class="hm-row hm-p-fruit"><span class="ic2">' + I('gear') + '</span><div class="tx"><b>Start Fresh</b><small>Manage My Profile removes a profile and its saved days from this device for good. Save a backup first to keep anything.</small></div></div>') +
       '</div>' +
       (open ? '<div class="hm-acts"><button class="hm-btn hm-p-leaves" type="button" data-hm="backup">' + I('save') + 'Save a Backup</button><button class="hm-btn line hm-p-leaves" type="button" data-hm="restore">' + I('open') + 'Load a Backup</button><button class="hm-btn line hm-p-bark" type="button" data-hm="move">' + I('swap') + 'Move to Another Device</button></div>' +
@@ -1593,7 +1594,7 @@
   /* BLD 963: the Membership sheet: the Membership card (gg-member.js) and the Welcome to Membership video. */
   /* BLD 963: once a profile has Membership, Today offers the Welcome to Membership tour until it is watched or set aside
      (gg-wm-<profile>, this device). The tour itself is a page video (shared/page-videos.js, welcome-membership). */
-  var PV_SRC = '/shared/page-videos.js?v=c258';
+  var PV_SRC = '/shared/page-videos.js?v=c259';
   function wmKey() { return 'gg-wm-' + (S.id || ''); }
   function wmSeen() { try { return !!localStorage.getItem(wmKey()); } catch (e) { return true; } }
   function wmMark() { try { localStorage.setItem(wmKey(), String(Date.now())); } catch (e) {} }
@@ -2816,7 +2817,7 @@
 
   /* ---------- Library: search and the shelves, with real counts ---------- */
   var LEARN_SRC = '/shared/learn-lessons.js?v=c258';
-  var WELCOME_SRC = '/shared/learn-welcome.js?v=c021'; // BLD 975 (BLD 924): Welcome to The Grounded Way, one series per age group
+  var WELCOME_SRC = '/shared/learn-welcome.js?v=c259'; // BLD 975 (BLD 924): Welcome to The Grounded Way, one series per age group
   var GUIDES = { oak: ['/oak/guides.js?v=c242', 'OAK_GUIDES'], birch: ['/birch/guides.js?v=c234', 'BIRCH_GUIDES'], sequoia: ['/sequoia/guides.js?v=c234', 'SEQUOIA_GUIDES'], pine: ['/pine/guides.js?v=c234', 'PINE_GUIDES'] };
   var LIB = { load: null, guidesFor: null };
   // BLD 1041 (the November 21 site test: a kid could reach no When Life Changes guide): Maple's guides (one list) and Aspen's (in
@@ -3045,8 +3046,9 @@
       var hh = tableOf(), fam = familyHtml(h);
       // BLD 963 (Kaden could not find Household): Our Household on a Grounded Account leads this sheet for a grown-up.
       var ourH = acctFor() ? '<article class="hm-card hm-p-branches hm-ourh"><div class="hm-hd">' + pb(PEOPLE + 'household-sq.webp') + '<div><div class="hm-k">Our Household</div><div class="hm-sub">Up to 6 people, each with their own private account, sharing the Family Kitchen, Grounded Money, and the Family Planner.</div></div></div><div class="hm-acts tight"><button type="button" class="hm-btn sm hm-p-branches" data-hm-acct="household">' + I('people') + (acctIn() ? 'Open Our Household' : 'Sign In to Start a Household') + '</button></div></article>' : '';
-      // BLD 980: Our Household on this device, the local version (shared/gg-house.js)
-      var devH = window.GGHouse ? GGHouse.card({ pic: pb(PEOPLE + 'household-sq.webp'), I: I }) : '';
+      // BLD 980: Our Household on this device, the local version (shared/gg-house.js). BLD 1123 (A10): signed in to a Grounded
+      // Account, only the account's Household shows (the move brings a device Household along).
+      var devH = window.GGHouse && !acctIn() ? GGHouse.card({ pic: pb(PEOPLE + 'household-sq.webp'), I: I }) : '';
       b.innerHTML = ourH + devH + '<article class="hm-wcard hm-tn-p">' + tile(PIMG + 'your-table-sq.webp') + '<div class="tx"><span class="ey">Your Table</span><b>' + (hh ? hh + (hh === 1 ? ' person at your table' : ' people at your table') : 'The people at your table') + '</b><small>Recipes and the shopping list follow this number. Change it in Tending setup.</small></div><button type="button" class="hm-pill" data-hm-me="settings">Change</button></article>' +
         (fam || '<article class="hm-card hm-p-branches"><div class="hm-hd">' + pb(PEOPLE + 'household-sq.webp') + '<div><div class="hm-k">Your Family</div><div class="hm-sub">Add the people you tend with. Each one has a tree of their own.</div></div></div><div class="hm-acts"><button type="button" class="hm-btn hm-p-branches" data-hm="addkid">' + I('plus') + 'Add a Family Member</button><button type="button" class="hm-btn line hm-p-branches" data-hm="addlove">' + I('love') + 'Someone I Love</button></div></article>');
       return;
@@ -3184,6 +3186,9 @@
     // BLD 1041: a teen's Week is their own days, day by day (youngWeekHtml), and their Settings holds no Membership or Numbers.
     if (S.p && isYoung(S.p) && !member()) L = L.map(function (c) { return c.k === 'week' ? Object.assign({}, c, { d: YWEEK_TOUR }) : c.k === 'library' ? Object.assign({}, c, { note: 'Settings, top right on every tab, opens Household, Settings, Privacy, and this tour again.' }) : c; });
     if (member() || !S.p) return L;
+    // BLD 1123 (A7): a grown-up's Week before Membership holds this week's practices from the growth plan (and the sample week
+    // of meals while the seeds are on); every day of the week, Back and Next, and Month come with Membership.
+    if (!isYoung(S.p)) L = L.map(function (c) { return c.k !== 'week' ? c : Object.assign({}, c, { d: 'The practices for this week from your growth plan, on any day that suits you' + (seedsOn() && !seedMoved() ? ', and A Sample Week of Meals from Grounded Recipes' : '') + '. Membership opens every day of your week, day by day, and the whole month.', tr: 'Tap Week, and see your practices for this week.' }); });
     return L.map(function (c) { return c.k !== 'today' ? c : Object.assign({}, c, { d: 'Your whole day in order: a practice for each of your four, your movement, and quiet, with Right Now at the top. Do Tomorrow moves any practice to tomorrow.' }); });
   }
   var YWEEK_TOUR = 'Every day of your week, day by day: the practice for each of your four, and the ones for any day this week. Back and Next move a week at a time.';
@@ -5206,7 +5211,9 @@
     library: ['Grow Deeper', 'Membership opens the whole Grounded Meditation library, every session of Grounded Spirit, Grounded Relationships, and Grounded Seasons, and every Grounded Story read aloud.'],
     numbers: ['Your Health Numbers', 'Membership opens Labs, the LDL Path, and the history of your scores, kept on this device inside your locked profile.'],
     // BLD 916: all of Living Sober is open to everyone, a gift from Grounded; day 90 invites the rest of The Grounded Way.
-    sober: ['The Rest of The Grounded Way', 'Living Sober stays open to you, a gift from Grounded. When you are ready, The Grounded Way grows with you: Tending for meals and movement, Grounded Recipes, and the full Library.']
+    // BLD 1123 (A8): Grounded Recipes are open to everyone, so the card names what Membership adds (each checked Member only:
+    // INVITE.tend and .library above, Start's Sample Week of Meals, Flow and Gentle, and the Seeds).
+    sober: ['The Rest of The Grounded Way', 'Living Sober stays open to you, a gift from Grounded. When you are ready, Membership grows The Grounded Way with you: meal plans for your table, every guided workout with a coach, and the full libraries of Grounded Meditation, Spirit, Relationships, and Seasons.']
   };
   function inviteHtml(id, cls) {
     var x = INVITE[id]; if (!x) return '';
@@ -5533,7 +5540,7 @@
   }
   /* BLD 912 Round 2: the tree's own screens (Tree Settings, Week, Groundwork, Next Steps, Legacy Book, For Grown-ups,
      the kids' talks) run here in Home's window through a screen module (shared/home/<name>.js, GGScreen[name].open). */
-  var SCR_MOD = { settings: '/shared/home/settings.js?v=c258', week: '/shared/home/week.js?v=c258', ground: '/shared/home/groundwork.js?v=c258', next: '/shared/home/nextsteps.js?v=c258', legacy: '/shared/home/legacy.js?v=c258', guide: '/shared/home/grownup.js?v=c258', talk: '/shared/home/talk.js?v=c258', visit: '/shared/home/visit.js?v=c258', helper: '/shared/home/helper.js?v=c257' };
+  var SCR_MOD = { settings: '/shared/home/settings.js?v=c258', week: '/shared/home/week.js?v=c258', ground: '/shared/home/groundwork.js?v=c258', next: '/shared/home/nextsteps.js?v=c258', legacy: '/shared/home/legacy.js?v=c258', guide: '/shared/home/grownup.js?v=c258', talk: '/shared/home/talk.js?v=c259', visit: '/shared/home/visit.js?v=c258', helper: '/shared/home/helper.js?v=c257' };
   var SCR_READY = { visit: true, helper: true, settings: true, guide: true, talk: true, week: true, ground: true, next: true, legacy: true };
   var SCR_CTL = null;
   function openScreen(name, tree, extra) {
@@ -5635,7 +5642,7 @@
   }
   /* Living Sober's tools in Home (BLD 911): the same shared module the trees used, opened right here (no tree page):
      My Anchor Plan, Healthy People, Strong on Your Own, My Good People, Sleep, Food, and Movement, and Loving Someone. */
-  var SOBER_JS = ['/shared/gg-life.js?v=c197', '/shared/gg-sober.js?v=c258'];
+  var SOBER_JS = ['/shared/gg-life.js?v=c197', '/shared/gg-sober.js?v=c259'];
   function soberTree() { return /^(birch|oak|sequoia)$/.test(S.tree) ? S.tree : 'oak'; }
   function soberTools(kind) {
     return soberReady().then(function (G) {
@@ -6137,7 +6144,7 @@
     if (t.hasAttribute('data-hm-vback')) { vBack(); return; }
     goTo('library=' + t.getAttribute('data-hm-set'));
   });
-  var LEARN_JS = '/shared/gg-learn.js?v=c258';
+  var LEARN_JS = '/shared/gg-learn.js?v=c259';
   function mPlay(key) {
     var c = key.indexOf('|'), sec = key.slice(0, c), id = key.slice(c + 1), all = mItems(sec), x = all.filter(function (i) { return i.id === id; })[0]; if (!x) return;
     if (sec === 'relationships') x = altFor(x, hhKind());
@@ -6216,7 +6223,7 @@
      always shows for a signed in person in a Household, with a short line while the grove's check runs; the names fill in
      when the grove answers. The check retries quietly (page focus, coming back to Today, a gentle timer), and the grove's
      own ten minute rest after a miss still decides when it asks the Worker. On a phone the card sits at the top of Today. */
-  var FG_JS = '/shared/gg-famgrove.js?v=c240';
+  var FG_JS = '/shared/gg-famgrove.js?v=c259';
   var FGC = { busy: 0, at: 0, n: 0, t: 0, hookF: false, hookS: false, hookA: false };
   function fgcHouse() { return acctIn() && window.GGSync && GGSync.household && GGSync.household(); }
   function fgcAnswered() { var F = window.GGFamilyGrove, st = F && F.st(); return !!(st && (st.g || st.house)); }
@@ -6338,7 +6345,7 @@
      and guides; each tree screen opens as a sheet with the app's own header, never as a second app. Every picture here
      is one of Grounded's own paintings (Chris: "do NOT go back to these graphics! i woked hard to make graphics we have").
      ===================================================================== */
-  var ART_JS = '/shared/learn-art.js?v=c254';
+  var ART_JS = '/shared/learn-art.js?v=c259';
   function heroSrc(im) { return /\//.test(im) ? HERO + im + '.webp' : im === 'marriage' ? '/heartwood/hero-wide.webp' : HERO + im + '-wide.webp'; }
   // A lesson's painting: the first painting in its art plan (shared/learn-art.js), or the tree's own painting.
   // A lesson card's painting by its topic (BLD 911: the art plans spread paintings across scenes, so the first one can miss
@@ -6503,7 +6510,7 @@
   }
   /* BLD 911 (Chris: "when i chose a vid from When life changes.. i am forced to a new page and then hard to find way back"):
      a guide's two videos (For You and For the Helper) play in the same window on Learn; Read the Guide opens the written guide. */
-  var GUIDE_JS = { oak: '/oak/guide-videos.js?v=c258', aspen: '/aspen/guide-videos.js?v=c220', maple: '/maple/guide-videos.js?v=c234', sequoia: '/sequoia/guide-videos.js?v=c234', pine: '/pine/guide-videos.js?v=c234', birch: '/birch/guide-videos.js?v=c234' };
+  var GUIDE_JS = { oak: '/oak/guide-videos.js?v=c258', aspen: '/aspen/guide-videos.js?v=c220', maple: '/maple/guide-videos.js?v=c234', sequoia: '/sequoia/guide-videos.js?v=c234', pine: '/pine/guide-videos.js?v=c259', birch: '/birch/guide-videos.js?v=c259' };
   function guideVideos(tree, id) { var D = window.GG_LEARN_GUIDES && window.GG_LEARN_GUIDES[tree]; return D ? arr(D.guides).filter(function (g) { return g && g.id === id; })[0] || null : null; }
   function playGuide(id, side, tree0) {
     var tree = tree0 && GUIDE_JS[tree0] ? tree0 : S.tree, src = GUIDE_JS[tree]; if (!src) { toast('This guide waits in Learn.'); goTo('learn'); return; }
@@ -6608,7 +6615,19 @@
   // Root Words for a new account made here: shown once, for that person (or a kid's grown-up) to keep
   function mvWords(r, who) {
     if (!r || !r.words || !window.GGRoot || !GGRoot.show) return Promise.resolve();
-    return GGRoot.show({ words: r.words, who: who, again: false, title: who + '’s Root Words', lead: 'If ' + who + '’s password ever slips their mind, these 12 words open ' + who + '’s Grounded Account and tree again. Write them down or print the card, and keep them somewhere private.' }).catch(function () {});
+    return GGRoot.show({ words: r.words, who: who, again: false, acct: 'other', title: who + '’s Root Words', lead: 'If ' + who + '’s password ever slips their mind, these 12 words open ' + who + '’s Grounded Account and tree again. Write them down or print the card, and keep them somewhere private.' }).catch(function () {});
+  }
+  /* BLD 1123 (A6): a brand new family makes the kid's account right inside setup, as the last step, so One Account, One Tree
+     has nothing to ask about later. Later waits a day, as Remind Me Tomorrow does, and the move list offers it then. */
+  function kidAcctStep(kidId, n) {
+    if (document.querySelector('.ggp-back,.ggr-back,.ga-wrap')) { if ((n || 0) < 40) setTimeout(function () { kidAcctStep(kidId, (n || 0) + 1); }, 700); return; }
+    if (!mvOn() || !S.p || S.p.age !== 'adult' || !oneHere()) return;
+    var r = mvRows().filter(function (x) { return x.id === kidId && x.kind === 'kid'; })[0]; if (!r) return;
+    mDialog(r.name + '’s Kid Account', '<p class="hm-sub" style="margin:4px 2px 14px">One last step. ' + esc(r.name) + '’s tree lives in a kid account in your Household, and it opens on every device where you sign in.</p>' +
+      '<div class="hm-mvlist"><div class="hm-mvrow" data-mv-row="' + esc(r.id) + '"><span class="av"><img src="' + treeArt(mvTree(r)) + '" alt=""></span><div class="tx"><b>' + MV_TN(r) + '</b><div class="hm-mvform" data-mv-form="' + esc(r.id) + '"></div></div></div></div>' +
+      '<div class="hm-quiet" style="margin-top:12px"><button type="button" data-hm-kidlater="1">Later</button></div>');
+    mvAct('kid', r.id);
+    var lt = document.querySelector('[data-hm-kidlater]'); if (lt) lt.onclick = function () { try { localStorage.setItem(MVL, String(Date.now())); } catch (e) {} mClose(); toast(r.name + '’s kid account can wait. One Account, One Tree offers it tomorrow.'); };
   }
   function mvAfter(r) { render(); if (r && r.next) return r.next(); if (mvOn() && GGP.trees.needed() && S.p && S.p.age === 'adult' && oneHere()) openMove(); else { mClose(); if (r && r.msg) toast(r.msg); } }
   function mvAct(a, id) {
