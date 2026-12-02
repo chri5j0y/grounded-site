@@ -1621,7 +1621,7 @@
       // BLD 963 (Kaden, through Chris, November 10, 2026: he could not find Membership, Household, and the rest): the account
       // places lead the menu, each opening its own sheet inside The Grounded Way. Sign Out shows once signed in to an account.
       var kidP = p.age === 'maple' || p.age === 'aspen', acc = LIVE && window.GGAccount && typeof GGAccount.state === 'function', inA = acc && GGAccount.state() !== 'out';
-      if (acc && !kidP) html += link('/home/#me=account', inA ? 'My Account' : 'Sign In to My Account');
+      if (acc && !kidP) html += inA ? link('/home/#me=account', 'My Account') : link('/home/#signin', 'Sign In');   // BLD 1124: Sign In opens the sign in sheet in one tap
       if (!kidP) html += link('/home/#me=membership', 'Membership');
       if (!kidP) html += link('/home/#me=household', 'Household');
       html += link('/home/#me=settings', 'Settings');
@@ -1641,12 +1641,13 @@
       html += '<div class="ggp-h">This device</div>' + item('switch', /^\/(willow|grove|heartwood|live)(\/|$)/.test(location.pathname) ? 'Who Is Tending?' : 'Switch Account') + item('move', 'Move to Another Device') + item('bk', 'Back Up Everything') + item('ld', 'Load a Backup') + item('lock', 'Lock');
     } else {
       var n = readList().length + legacyOak().length;
-      html += '<div class="ggp-who">' + '<span style="display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ggp-gold-soft);color:var(--ggp-gold)">' + PERSON_SVG + '</span><div><b>Profiles on this device</b><small>Save your check-ins, your tree, and stories, locked so only you can open them.</small></div></div>';
-      // BLD 929 (M14): one way to start. With no profile here: Begin The Grounded Way (the one setup) and Bring In My Profile
-      // (Load a Backup waits inside it). Once a profile is on this device, Open a Profile and the backup items join.
-      if (n) html += link('/home/', 'Open The Grounded Way') + item('open', 'Open a Profile') + item('bring', 'Bring In My Profile') + item('bk', 'Back Up Everything') + item('ld', 'Load a Backup');
-      else html += link('/home/', 'Begin The Grounded Way') + item('bring', 'Bring In My Profile');
-      html += link('/privacy.html#profiles', 'How Profiles Work');
+      html += '<div class="ggp-who">' + '<span style="display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ggp-gold-soft);color:var(--ggp-gold)">' + PERSON_SVG + '</span><div><b>' + (n ? 'Profiles on this device' : 'Welcome to Grounded') + '</b><small>' + (n ? 'Save your check-ins, your tree, and stories, locked so only you can open them.' : 'Get Started with your own tree, or Sign In, and your tree is here.') + '</small></div></div>';
+      // BLD 1124 (Chris, December 2, 2026: "you either sign in or sign up"): signed out, the menu offers Get Started and
+      // Sign In, one tap each, on every page. Bring In My Profile lives in Settings in The Grounded Way (and /home/#bring-in).
+      // Once a profile is on this device, Open a Profile and the backup items join.
+      var si = LIVE ? link('/home/#signin', 'Sign In') : '';
+      if (n) html += link('/home/', 'Open The Grounded Way') + item('open', 'Open a Profile') + si + item('bk', 'Back Up Everything') + item('ld', 'Load a Backup');
+      else html += link('/home/#start', 'Get Started') + si;
     }
     pop.innerHTML = html;
     pop.querySelectorAll('[data-a]').forEach(function (b) {

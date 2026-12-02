@@ -57,7 +57,7 @@
   'use strict';
   if (window.GGHome) return;
   var V = 'c223';   // shared/gg-scale.js (BLD 1070: step amounts)
-  var TEND_SRC = ['/shared/tend/moves.js?v=c151', '/shared/tend/stage.js?v=c246', '/shared/tend/coach.js?v=c207', '/shared/tend/health.js?v=c259', '/shared/gg-scale.js?v=' + V, '/shared/gg-meal-tags.js?v=c195', '/shared/gg-tend-plan.js?v=c233', '/shared/tending-public.js?v=c258', '/shared/gentle-public.js?v=c151'];
+  var TEND_SRC = ['/shared/tend/moves.js?v=c151', '/shared/tend/stage.js?v=c246', '/shared/tend/coach.js?v=c207', '/shared/tend/health.js?v=c260', '/shared/gg-scale.js?v=' + V, '/shared/gg-meal-tags.js?v=c195', '/shared/gg-tend-plan.js?v=c233', '/shared/tending-public.js?v=c260', '/shared/gentle-public.js?v=c151'];
   var WORDS_SRC = '/shared/sober-words.js?v=b916';
   var GGN_SRC = '/shared/ggn.js?v=c259';
   var MONEY_SRC = '/shared/gg-money.js?v=c121';
@@ -471,7 +471,9 @@
   var PRAC_SKIP = /^(Prayer|Worship|Tithe|Scripture|Faith|Faith Community|Chakras|Medicine|See the Doctor Early|My Medicines|Get Counseling|Talk With a Therapist)$/i;
 
   /* ---------- state ---------- */
-  var S = { id: null, p: null, tree: 'oak', view: 'home', tendLoad: null, tendInit: false, words: null };
+  var S = { id: null, p: null, tree: 'oak', view: 'home', tendLoad: null, tendInit: false, words: null, start: false };
+  // BLD 1124: /home/#start (Get Started in the menu on any page, and the old #hm-steps) opens the setup at once.
+  (function () { if (/^#(start|hm-steps)$/.test(location.hash || '')) { S.start = true; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} } })();
   var W = { who: 'me', stage: 'oak', parts: { move: true, food: true, still: true, connect: true, labs: false, pray: false, sober: false } };
   function homeRec(id) {
     var h = GGP.data(id || S.id, 'home'); if (!h) return { parts: [], hidden: {}, days: {}, kid: {} };   // BLD 1074: a profile closing as another opens
@@ -848,17 +850,25 @@
   function hasProfiles() { try { return GGP.list().length > 0; } catch (e) { return false; } }
   function welcomeHtml() {
     var back = window.GGP && hasProfiles();
+    // BLD 1124 (Chris, December 2, 2026, on an iPad as a first time visitor: "You get there and you either sign in or sign
+    // up."): a brand new visitor who is signed out meets two choices and nothing else, Get Started and Sign In. Get Started
+    // opens the setup below (who, stage, then the account); Sign In brings an account's tree to this device. An address that
+    // already knows the path (a tree page's start button, Living Sober, #start) opens the setup at once (S.start).
+    var signIn = acctLive() && !acctIn(), gate = !back && !acctIn() && !S.start && !W.parts.sober;
+    var siBtn = function (cls) { return '<button type="button" class="hm-btn ' + cls + '" data-hm-acct="signin">' + I('user') + 'Sign In</button>'; };
     // BLD 1075: signed out, the people who have signed in here before come first (Switch Account), then Sign In to Another
-    // Account; with nobody here before, Begin The Grounded Way and I Have an Account.
+    // Account; with nobody here before, Get Started and Sign In.
     var outT = acctOn() && !acctIn() ? swTrees() : [], acts;
     if (outT.length) acts = '<ul class="hm-wholist hm-welwho">' + outT.map(function (x) { return swRow(x, 'data-hm-sw="' + esc(x.id) + '"', 'sign in'); }).join('') + '</ul><div class="hm-acts tight"><button type="button" class="hm-btn light" data-hm-sw="new">' + I('open') + 'Sign In to Another Account</button></div>';
-    else if (back) acts = '<div class="hm-acts tight"><button type="button" class="hm-btn light" data-hm="open">' + I('lock') + 'Open The Grounded Way</button></div>';
-    else acts = '<div class="hm-acts tight"><a class="hm-btn light" href="#hm-steps" data-hm="steps">' + I('sprout') + 'Begin The Grounded Way</a>' + (acctOn() && !acctIn() ? '<button type="button" class="hm-btn ghost" data-hm-acct="signin">' + I('open') + 'I Have an Account</button>' : '') + '</div>';
+    else if (back) acts = '<div class="hm-acts tight"><button type="button" class="hm-btn light" data-hm="open">' + I('lock') + 'Open The Grounded Way</button>' + (signIn ? siBtn('ghost') : '') + '</div>';
+    else if (gate) acts = '<div class="hm-acts tight hm-gate"><button type="button" class="hm-btn light" data-hm="start">' + I('sprout') + 'Get Started</button>' + (signIn ? siBtn('ghost') : '') + '</div>';
+    else acts = '<div class="hm-acts tight"><a class="hm-btn light" href="#hm-steps" data-hm="steps">' + I('sprout') + 'Get Started</a>' + (signIn ? siBtn('ghost') : '') + '</div>';
     var hero = '<div class="hm-hero welcome"><picture><source media="(max-width:699px)" srcset="' + PIMG + 'app-welcome-hero-narrow.webp"><img class="art" src="' + PIMG + 'app-welcome-hero-wide.webp" alt="" width="1792" height="1008" fetchpriority="high"></picture>' +
       '<div class="in"><div class="hm-greet">' + I('sprout') + '<span>' + (back ? 'Welcome Back' : 'Welcome to Grounded') + '</span></div><h1>The Grounded Way</h1>' +
       '<p>See your tree, tend your day, and keep everything you use in one calm place.</p>' +
       acts +
       '</div></div>';
+    if (gate) return '<div class="hm-wrap hm-first">' + hero + '</div>';
     // BLD 927: someone who came from Begin Living Sober sees it is already on for them.
     var soberNote = W.parts.sober ? '<div class="hm-note hm-a-sober hm-lsnote" style="margin-top:16px">' + I('sun2') + '<span><b>Living Sober is on for you.</b> Make your profile, and your Day One waits on Today.</span></div>' : '';
     var sp = '<div class="hm-species" id="hm-species">' + STAGES.map(function (s) {
@@ -876,14 +886,20 @@
       '<div class="hm-card hm-step hm-p-roots"><div class="hm-shd"><span class="hm-num">3</span><div><div class="hm-k">Step 3 of 3</div><h2 class="hm-h2">Tend Your Four</h2></div></div>' +
         '<p class="hm-sub" style="margin:-4px 0 12px">Right after your ' + (oneAcct() ? 'account' : 'passcode') + ', you set up each part you tend, one at a time: ' + TEND4.map(function (k) { return esc(plabel(k, false)); }).join(', ') + '. Then a quick or full check-in.</p>' +
         '<p class="hm-promise-line">' + I('sprout') + '<span>' + esc(promise()) + '</span></p>' +
-        (oneAcct() ? '<div class="hm-go"><button class="hm-btn big hm-p-leaves" type="button" data-hm="create">' + I('lock') + 'Save My Tree</button><div class="hm-sub" style="text-align:center">Next: your email and one password, then your four, one at a time. Your account costs nothing.</div></div></div>'
+        (oneAcct() ? '<p class="hm-sub hm-acline">' + I('shield') + '<span>Your tree lives in your Grounded Account, locked on this device before it leaves, so only you can open it, on every device you sign in on.</span></p>' +
+          '<div class="hm-go"><button class="hm-btn big hm-p-leaves" type="button" data-hm="create">' + I('lock') + 'Save My Tree</button><div class="hm-sub" style="text-align:center">Next: your email and one password, then your four, one at a time. Your account costs nothing.</div></div></div>'
           : '<div class="hm-go"><button class="hm-btn big hm-p-leaves" type="button" data-hm="create">' + I('lock') + 'Choose My Passcode</button><div class="hm-sub" style="text-align:center">Next: your passcode and 12 Root Words, then your four, one at a time.</div></div></div>') +
     '</div>';
-    return '<div class="hm-wrap">' + hero + acctWelcome() + soberNote + promiseHtml() +
+    return '<div class="hm-wrap">' + hero + acctWelcome() + soberNote + (oneAcct() ? '' : promiseHtml()) +
       '<div class="hm-plink"><a class="hm-link hm-p-leaves" href="#hm-privacy">' + I('shield') + 'How your privacy works</a><span class="hm-time">' + (back ? 'New here? Three short steps' : 'Three short steps · about a minute') + '</span></div>' +
       steps + '<div style="margin-top:28px" id="hm-privacy">' + privacyBrief(false) + '</div></div>';
   }
   function afterWelcome() {}
+  // BLD 1124: Get Started opens the setup under the hero and moves to its first step.
+  function startSetup() {
+    S.start = true; render();
+    var stp = document.getElementById('hm-steps'); if (stp) setTimeout(function () { stp.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 60);
+  }
   // BLD 1047: a grown-up's own profile lives in a Grounded Account, with one password (shared/gg-profiles.js)
   function oneAcct() { return !!(window.GGP && GGP.account && GGP.account.need && GGP.account.need()); }
   function oneHere() { return !!(S.id && GGP.account && GGP.account.one && GGP.account.one(S.id)); }
@@ -1576,7 +1592,7 @@
     if (location.hash !== hash) location.hash = hash; else render();
     window.scrollTo(0, 0);
   }
-  window.addEventListener('hashchange', function () { if (acctHashRead()) { acctHashGo(); return; } if (/^#kitchen=/.test(location.hash)) { readKitchen(); KIN_ASK = false; render(); return; } if (/^#money=/.test(location.hash)) { readMoney(); moneyLink(); return; } if (location.hash === '#plan' && S.id) { render(); return; } if (viewOf() === S.view) return; var was = S.view; render(); if (!/^me/.test(S.view) && !/^me/.test(was || '')) window.scrollTo(0, 0); });
+  window.addEventListener('hashchange', function () { if (/^#(start|hm-steps)$/.test(location.hash)) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} if (!S.id) startSetup(); return; } if (acctHashRead()) { acctHashGo(); return; } if (/^#kitchen=/.test(location.hash)) { readKitchen(); KIN_ASK = false; render(); return; } if (/^#money=/.test(location.hash)) { readMoney(); moneyLink(); return; } if (location.hash === '#plan' && S.id) { render(); return; } if (viewOf() === S.view) return; var was = S.view; render(); if (!/^me/.test(S.view) && !/^me/.test(was || '')) window.scrollTo(0, 0); });
 
   /* ---------- the shell: header, the tab's own page, the tab bar ---------- */
   function headingOf(tab) {
@@ -2914,7 +2930,7 @@
     void t;
   }
   /* BLD 912: Grounded Recipes runs in Home's own window (GGRecipes.mount, recipes/recipes.js), the same recipe design as /recipes/. */
-  var RECIPES_JS = '/recipes/recipes.js?v=c258';
+  var RECIPES_JS = '/recipes/recipes.js?v=c260';
   function openRecipe(id) {
     var hh = tableOf();
     mDialog('Grounded Recipes', '<p class="hm-loading">Opening Grounded Recipes…</p>');
@@ -3069,7 +3085,9 @@
         textSizeHtml() +
         (pvCan() ? '<article class="hm-card hm-p-roots" id="hm-pvcard"><div class="hm-hd"><div style="min-width:0"><div class="hm-k">For Founders and Staff</div><h3 class="hm-h3">See It as a New Person</h3></div></div><p class="hm-sub" style="margin:6px 0 12px">See The Grounded Way just as a person new to Grounded sees it, before Membership, in this browser tab only. Your own plan and days stay just as they are.</p><div class="hm-acts tight"><button type="button" class="hm-btn sm hm-pill" data-hm="pvon">' + I('open') + 'Start the Preview</button></div></article>' : '') +
         '<details class="hm-fold"' + (S.foldTend !== false ? ' open' : '') + ' id="hm-foldtend"><summary><span>Tending</span><small>Voice and music, what you use, reminders, and holidays</small></summary><div id="hm-tend" class="hm-sec" data-sec="settings"><p class="hm-loading">Opening…</p></div></details>' +
-        '<p class="hm-sub" style="margin-top:10px">Health and Ability lives in <button type="button" class="hm-linkbtn" data-hm-tool="settings">Tree Settings</button>.</p>';
+        '<p class="hm-sub" style="margin-top:10px">Health and Ability lives in <button type="button" class="hm-linkbtn" data-hm-tool="settings">Tree Settings</button>.</p>' +
+        // BLD 1124: bringing in a profile file from another device lives here now (it left the first screen and the menu)
+        '<article class="hm-card hm-p-bark" id="hm-bringcard" style="margin-top:16px"><div class="hm-hd"><div style="min-width:0"><div class="hm-k">This Device</div><h3 class="hm-h3">Bring In My Profile</h3></div></div><p class="hm-sub" style="margin:6px 0 12px">Open a Grounded profile file sent from another device, or load a backup saved here. It stays locked the whole way.</p><div class="hm-acts tight"><button type="button" class="hm-btn sm hm-pill" data-hm="bringin">' + I('swap') + 'Bring In My Profile</button></div></article>';
       var ft = document.getElementById('hm-foldtend'); if (ft) ft.addEventListener('toggle', function () { S.foldTend = ft.open; });
       var box = document.getElementById('hm-tend');
       loadTending().then(function () { if (!box.isConnected) return; if (!tendReady()) { box.innerHTML = tendSoonHtml(); return; } if (hasFn('render')) paintSection(box, 'settings'); else box.innerHTML = '<p class="hm-sub">Voice, music, and your Tending plan live in Tending Setup.</p>'; });
@@ -3143,6 +3161,8 @@
     var act = t.getAttribute('data-hm');
     if (act === 'open') GGP.openDialog().then(render);
     else if (act === 'create') create();
+    else if (act === 'start') startSetup();
+    else if (act === 'bringin') { if (window.GGP && GGP.bringIn) GGP.bringIn(); }
     else if (act === 'steps') { e.preventDefault(); var stp = document.getElementById('hm-steps'); if (stp) stp.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
     else if (act === 'home') goTo('today');
     else if (act === 'me') { S.sheetDepth = 1; S.sheetPushed = 1; location.hash = '#me'; }
@@ -4381,6 +4401,12 @@
     if (!acctLive()) return false;
     // BLD 1017: #membership opens Start Membership's choice (Begin My 14 Days or Join Now), from any Start Membership
     // button whose page could not open it in place, and from the day 12 note's Join Now
+    // BLD 1124: #signin (Sign In in the menu on any page) opens the sign in sheet
+    if (location.hash === '#signin') {
+      AH.hash = { kind: 'signin', token: '', kid: '' };
+      try { history.replaceState(null, '', location.pathname + location.search + (S.id ? '#today' : '')); } catch (e) {}
+      return true;
+    }
     if (location.hash === '#membership') {
       AH.hash = { kind: 'membership', token: '', kid: '' };
       try { history.replaceState(null, '', location.pathname + location.search + (S.id ? '#today' : '')); } catch (e) {}
@@ -4480,6 +4506,8 @@
     if (a === 'sync') { t.disabled = true; GGSync.sync().then(function () { acctPaint(); }, function () { acctPaint(); }); return; }
     if (a === 'out') { acctOpen('account'); return; }
     if (a === 'setup') { osStart(); return; }   // BLD 1073
+    // BLD 1124: Sign In shows on the first screen before the account files finish loading; a tap that early waits for them
+    if (!acctOn() && window.GGP && GGP.account && GGP.account.ready) { GGP.account.ready.then(function (ok) { if (ok && acctOn()) acctOpen(a); else toast('Sign In is getting ready. Try again in a moment.'); }, function () { toast('Check the connection, then try again.'); }); return; }
     acctOpen(a);
   });
   // The shared spaces
@@ -4837,8 +4865,7 @@
     if (acctIn() && osPending()) return '<div class="hm-note hm-p-branches hm-acwel" style="margin-top:16px">' + I('shield') + '<span><b>Signed in as ' + esc(GGAccount.info().email) + '.</b> Your account is ready. <button type="button" class="hm-linkbtn" data-hm-acct="setup">Set Up My Tree</button></span></div>';   // BLD 1073
     if (acctIn()) return '<div class="hm-note hm-p-branches hm-acwel" style="margin-top:16px">' + I('shield') + '<span><b>Signed in as ' + esc(GGAccount.info().email) + '.</b> ' + (hasProfiles() ? 'Open your tree with your password.' : 'Your tree is coming in now.') + '</span></div>';
     if (!hasProfiles()) return '';   // BLD 1075: the hero carries I Have an Account
-    if (swTrees().length) return '';  // and Sign In to Another Account
-    return '<div class="hm-note hm-p-branches hm-acwel" style="margin-top:16px">' + I('shield') + '<span>Already growing on another device? <button type="button" class="hm-linkbtn" data-hm-acct="signin">Sign In to My Account</button></span></div>';
+    return '';   // BLD 1124: the hero carries Sign In (or Sign In to Another Account)
   }
 
   /* ---------- BLD 1071: Fresh Code and a New Day ----------
@@ -5658,7 +5685,7 @@
     sp.delete('tree');
     var h = location.hash || '';
     DOOR = { tree: tree, q: sp.toString(), hash: h, done: false };
-    W.stage = tree;
+    W.stage = tree; S.start = true;   // BLD 1124: the setup opens with this tree chosen
     try { history.replaceState(null, '', location.pathname + (/^#(today|week|grow|library|me)\b/.test(h) && !DOOR.q ? h : '')); } catch (e) {}
   }
   /* Called once the profile state is known. With no profile, a tree screen named in the old address (a guide, a lesson,
