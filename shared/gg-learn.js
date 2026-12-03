@@ -153,7 +153,7 @@
      imgs[n] behind the scene (a title takes it as its own painting); pN that painting as a paint scene (big scenes);
      cN a candle scene on it (words, big, breathe, paint); fN or fN.move the figure leads on it (breathe, big, words).
      A scene's own img or look always wins. The plan loads with this file, so it is there by the time Play is tapped. */
-  var ARTP = { p: null }, ARTV = 'c259'; // BLD 1123: Gentle Chair Stretch (Afterward), smoothed walls; BLD 1121: the plan's newest version, as home.js and page-videos.js load it; BLD 1085: Lockdowns, For You opens on its couch painting; BLD 990: the 3D figure leads the real stretches and moves (fN.move tokens); // BLD 970 Rounds 5 and 6: the plan has its own version (the video opening paintings); BLD 977 c051 (the Maple picture book paintings)
+  var ARTP = { p: null }, ARTV = 'c264'; // BLD 1123: Gentle Chair Stretch (Afterward), smoothed walls; BLD 1121: the plan's newest version, as home.js and page-videos.js load it; BLD 1085: Lockdowns, For You opens on its couch painting; BLD 990: the 3D figure leads the real stretches and moves (fN.move tokens); // BLD 970 Rounds 5 and 6: the plan has its own version (the video opening paintings); BLD 977 c051 (the Maple picture book paintings)
   function artLoad() {
     if (window.GG_ART) return Promise.resolve(window.GG_ART);
     if (ARTP.p) return ARTP.p;
