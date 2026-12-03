@@ -1,9 +1,9 @@
 // =====================================================================
 // GROUNDED FIELD GUIDE (TM): Email (GWG BLD 1128).
 // (c) 2026 Grow With Grounded LLC. Proprietary and confidential.
-// A Founders tab for preparing emails. Chris sends them by hand from his regular Gmail for now.
+// A Founders tab for preparing emails. Chris sends them by hand from Gmail for now.
 //   The List: the supporter list, by group, with Copy Addresses in batches of 25 for the Bcc line.
-//   Templates: Welcome, Thank You, Receipt, Grounded Wednesday, FLOP Invitation, and your own.
+//   Templates: Welcome, Thank You, Receipt, Grounded Wednesday, A Little News, FLOP Invitation, and your own.
 //   Prep: pick a template, fill the blanks, see it at phone width, and copy it for Gmail.
 // Privacy: the list and the templates live only in the sealed Founder library (FDR.email, from a Founder
 // library patch), so nothing private sits in this file. Drafts and your own templates live in DATA.email,
@@ -32,7 +32,7 @@ const isFounder = () => (C.tier && C.tier()) === 'founder';
 const fk = k => ` data-fk="${esc(k)}"`;
 const BATCH = 25;
 const SITE = /^(https:\/\/(www\.)?growwithgrounded\.com(\/[^\s()<>"]*)?|mailto:[^\s()<>"]+)$/i;
-const TIP = 'Send from your regular Gmail, with everyone in Bcc, in groups of about 25.';
+const TIP = 'Send from Gmail with everyone in Bcc, in groups of about 25.';
 const longDate = d => d.toLocaleDateString('en-US', {month: 'long', day: 'numeric', year: 'numeric'});
 
 // ---------- the sealed list and templates (Founder library) ----------
@@ -304,7 +304,7 @@ function view(){
   if (!isFounder() || !D()) return '';
   store();
   setTimeout(paintPreview, 0);
-  return `<div id="em-root"><div class="page-head" style="margin-bottom:12px"><div class="eyebrow">Grow With Grounded</div><h1>Email</h1><p>Prepare each email here, then send it from your regular Gmail. Everything stays on this device.</p></div>
+  return `<div id="em-root"><div class="page-head" style="margin-bottom:12px"><div class="eyebrow">Grow With Grounded</div><h1>Email</h1><p>Prepare each email here, then send it from Gmail. Everything stays on this device.</p></div>
   <div class="em-secs" role="group" aria-label="Sections">${SECS.map(([k, l]) => `<button type="button" class="chip" data-ema="sec" data-emv="${k}" aria-pressed="${S.sec === k}"${fk('sec|' + k)}>${esc(l)}</button>`).join('')}</div>
   <div id="em-in">${inner()}</div></div>`;
 }
