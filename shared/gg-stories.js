@@ -574,8 +574,9 @@
   // shared/books/stories/<slug>.webp (1200 by 800, cut from the square book painting on its people), found by the story's
   // slug, so a book story posted later from the Vault finds its painting too. Please Help My Dad Die is Free to Go in the
   // book. The older story paintings stay in shared/heroes/p (PIC), and stories/img stays the last fallback.
-  var BOOKPIC_AS = { 'please-help-my-dad-die': 'free-to-go' }, SLUGOF = {};
-  function bookPic(sl) { return sl && IN_BOOK.indexOf(sl) >= 0 ? ROOT + '/shared/books/stories/' + (BOOKPIC_AS[sl] || sl) + '.webp' : ''; }
+  // BLD 1139: a painting replaced in place carries its build's ?v= here, so browsers fetch the new file (The Part That Laughs, New 1).
+  var BOOKPIC_AS = { 'please-help-my-dad-die': 'free-to-go' }, BOOKPIC_V = { 'the-part-that-laughs': 'c269' }, SLUGOF = {};
+  function bookPic(sl) { if (!sl || IN_BOOK.indexOf(sl) < 0) return ''; var f = BOOKPIC_AS[sl] || sl; return ROOT + '/shared/books/stories/' + f + '.webp' + (BOOKPIC_V[f] ? '?v=' + BOOKPIC_V[f] : ''); }
   function slugOfId(id) {
     if (SLUGOF[id]) return SLUGOF[id];
     var d = root.GG_STORIES, L = d && Array.isArray(d.list) ? d.list : [];
