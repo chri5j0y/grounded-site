@@ -6616,7 +6616,8 @@
     if (r.kind === 'own') note = 'In Your Account';
     else if (r.kind === 'other') note = 'In ' + esc(r.name) + '’s Account';
     else if (r.kind === 'kidDone') note = 'In ' + esc(r.name) + '’s Kid Account';
-    else if (r.kind === 'kid') acts = b('kid', 'Give ' + r.name + ' a Kid Account');
+    // BLD 1153: a kid's tree can be removed too (a test tree, or one no longer needed), with the same typed name and 30 day undo.
+    else if (r.kind === 'kid') acts = b('kid', 'Give ' + r.name + ' a Kid Account') + b('remove', 'Remove It', 1);
     else if (r.kind === 'teen') acts = b('adopt', 'Make ' + r.name + '’s Account') + b('remove', 'Remove It', 1);
     else if (r.kind === 'adult' || r.kind === 'loved') acts = b('adopt', 'Make ' + r.name + '’s Account') + b('invite', 'Send ' + r.name + ' an Invite', 1) + b('remove', 'Remove It', 1);
     else if (r.kind === 'extra') acts = b('merge', 'Bring Its Check-ins Into My Tree') + b('remove', 'Remove It', 1);
