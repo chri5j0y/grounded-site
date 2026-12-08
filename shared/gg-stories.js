@@ -431,6 +431,26 @@
   function paras(id) { if (isV(id)) return OV.s.paras || []; var s = story(id); if (!s) return []; if (sampled(s)) return sampler(s); if (wholeFor(s)) return s.full; if (OPENED && OPENED[s.id]) return OPENED[s.id]; return s.preview || []; }
   function keyObj() { if (OV && OV.vault) return OV.vaultKey || null; var d = data(); if (!KEY || !d) return null; var k = d.k || {}; return { v: k.v || 1, round: k.round || 's1', folder: k.folder || 't', key: KEY }; }
 
+  /* Storybooks (BLD 1169, Chris, December 8, 2026: "the storybook style, meaning the image changes when the scene changes, is
+     awesome"): a story's paintings, one per scene of the story (painted in BLD 1167), show behind its pages and change as the
+     paragraph where each scene starts begins to be read. SB = {story id: [folder, 'key key ...']}: the paintings are
+     /shared/stories/sb/<folder>/01.webp, 02.webp, ... in order, and each key names the paragraph where that painting begins:
+     the paragraph's first four words (lowercase letters and digits, apostrophes dropped), FNV-1a 32 bit, base 36 (sbKey).
+     Only the keys are public, never the story's words. Keys match in order, so a painting waits for its own paragraph; a
+     story with no entry (or a paragraph that no longer matches) simply keeps the painting it has. The Story Behind the Story
+     and the Monthly Letter keep their plain pages. Made by patches/bld1169/map1169.py and sbmap1169.py in grounded-workshop. */
+  var SB = {
+    s007: ['grounded-in-coffee', '122jq0r l9w3kg 1qa16ey i3npr4 a9r3zf']
+  };
+  function sbKey(p) {
+    var w = String(p || '').toLowerCase().replace(/[\u2019']/g, '').match(/[a-z0-9]+/g) || [], s = w.slice(0, 4).join(' '), h = 0x811c9dc5;
+    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+    return h.toString(36);
+  }
+  function sbOf(s) {
+    var e = s && SB[s.id]; if (!e) return null;
+    return String(e[1]).split(' ').map(function (k, i) { return [k, ROOT + '/shared/stories/sb/' + e[0] + '/' + (i < 9 ? '0' : '') + (i + 1) + '.webp']; });
+  }
   // A lesson for the shared player: the title scene speaks the opening line, then the story a page at a time.
   // Each paragraph's sentences are the beats; short paragraphs share a page, a long one spans pages (always whole sentences).
   // o (BLD 787) plays another piece the same way: {paras, opening, eyebrow, id, sub} for the Story Behind the Story and the Monthly Letter.
@@ -439,26 +459,37 @@
     var P = o.paras || (mode === 'preview' ? (sampled(s) ? sampler(s) : s.preview || []) : paras(s.id)), scenes = [], cur = [], size = 0, eb = o.eyebrow || 'Grounded Stories';
     scenes.push({ k: 'title', hero: 'page-stories', heroNarrow: 'page-stories-narrow', eyebrow: eb, h: s.title, sub: o.sub != null ? o.sub : (s.sub || ''), beats: [o.opening || LINES.opening], hold: 1 });
     var PZ = o.paras ? null : pausesOf(s.pz || s.pause), curZ = [];
+    // BLD 1169: the painting on screen as each page opens (sbOn), and the one each paragraph on the page starts (curB)
+    var SBM = o.paras ? null : sbOf(s), sbN = 0, sbOn = '', curB = [];
+    function sbAt(p) { if (SBM && sbN < SBM.length && sbKey(p) === SBM[sbN][0]) return SBM[sbN++][1]; return ''; }
     function flush() {
       if (!cur.length) return;
-      var beats = [], at = [], cp = {}, anyP = false;
-      cur.forEach(function (p, j) { p.forEach(function (x) { at.push(beats.length); beats.push(x); }); if (curZ[j]) { cp[beats.length - 1] = curZ[j]; anyP = true; } });
+      var beats = [], at = [], cp = {}, anyP = false, sb = [];
+      cur.forEach(function (p, j) {
+        if (curB[j]) { if (beats.length) sb.push({ b: beats.length, src: curB[j] }); else sbOn = curB[j]; }
+        var first = sbOn; p.forEach(function (x) { at.push(beats.length); beats.push(x); }); if (curZ[j]) { cp[beats.length - 1] = curZ[j]; anyP = true; }
+        if (!j) sb.unshift({ b: 0, src: first });
+      });
+      if (sb.length) sbOn = sb[sb.length - 1].src;
       var cue = { at: at }; if (anyP) cue.p = cp;
-      scenes.push({ k: 'tale', eyebrow: eb, title: s.title, paras: cur, beats: beats, cue: cue });
-      cur = []; curZ = []; size = 0;
+      var tale = { k: 'tale', eyebrow: eb, title: s.title, paras: cur, beats: beats, cue: cue };
+      sb = sb.filter(function (x) { return !!x.src; }); if (sb.length) tale.sb = sb;
+      scenes.push(tale);
+      cur = []; curZ = []; curB = []; size = 0;
     }
     P.forEach(function (p, pi) {
       var S = sentences(p), len = String(p).length, z = PZ && PZ[pi] || 0;
       if (!S.length) return;
+      var pb = sbAt(p);
       if (len > 640) {
         flush();
         var piece = [], pl = 0;
-        S.forEach(function (x) { if (piece.length && pl + x.length > 560) { cur = [piece]; flush(); piece = []; pl = 0; } piece.push(x); pl += x.length + 1; });
-        if (piece.length) { cur = [piece]; curZ = [z]; flush(); }
+        S.forEach(function (x) { if (piece.length && pl + x.length > 560) { cur = [piece]; curB = [pb]; pb = ''; flush(); piece = []; pl = 0; } piece.push(x); pl += x.length + 1; });
+        if (piece.length) { cur = [piece]; curZ = [z]; curB = [pb]; flush(); }
         return;
       }
       if (cur.length && size + len > 520) flush();
-      cur.push(S); curZ.push(z); size += len + 1;
+      cur.push(S); curZ.push(z); curB.push(pb); size += len + 1;
     });
     flush();
     return { id: o.id || 'story-' + s.id, n: '', title: s.title, mins: o.paras ? mins(P) : s.mins, blurb: s.sub || '', scenes: scenes, srcHtml: o.id && /^letter-/.test(o.id) ? '' : creditHtml(s) };
@@ -531,7 +562,7 @@
   var BOOK = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg>';
   var SHARE = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="M8 8l4-4 4 4"/><path d="M5 12v6.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V12"/></svg>';
   var ROOT = (function () { try { var s = root.document && document.currentScript && document.currentScript.src; if (s) return new URL('..', s).href.replace(/\/$/, ''); } catch (e) {} return root.location ? location.origin : ''; })();
-  var READ_JS = '/read.js?v=c030', LEARN_JS = '/shared/gg-learn.js?v=c272';
+  var READ_JS = '/read.js?v=c030', LEARN_JS = '/shared/gg-learn.js?v=c273';
   function need(src, test) { return new Promise(function (ok) { if (test()) return ok(); var s = document.createElement('script'); s.src = ROOT + src; s.onload = s.onerror = function () { ok(); }; document.head.appendChild(s); }); }
   function css() { if (document.getElementById('gs-css')) return; var s = document.createElement('style'); s.id = 'gs-css'; s.textContent = CSS; document.head.appendChild(s); }
   var $ = function (s, r) { return (r || document).querySelector(s); };
