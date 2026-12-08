@@ -50,14 +50,17 @@
   function ctx() {
     if (S.c) return S.c;
     var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
-    try { S.c = new AC(); } catch (e) { return null; }
     // The phone's ringer switch treats this sound like the voice (Safari 17 and up).
-    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+    // BLD 1164 (Chris, December 8, 2026: "everything is quiet"): set before the context is made, so the context starts in
+    // the playback session, and again in every unlock (a tap), so the session is asked back after another app took it.
+    session();
+    try { S.c = new AC(); } catch (e) { return null; }
     S.bus = S.c.createGain(); S.bus.gain.value = 1; S.bus.connect(S.c.destination);
     return S.c;
   }
   function bus() { return ctx() ? S.bus : null; }
-  function unlock() { var c = ctx(); if (c && c.state !== 'running' && c.resume) { try { var p = c.resume(); if (p && p.catch) p.catch(function () {}); } catch (e) {} } }
+  function session() { try { if (navigator.audioSession && navigator.audioSession.type !== 'playback') navigator.audioSession.type = 'playback'; } catch (e) {} }
+  function unlock() { session(); var c = ctx(); if (c && c.state !== 'running' && c.resume) { try { var p = c.resume(); if (p && p.catch) p.catch(function () {}); } catch (e) {} } }
   function gainOf(db) { return Math.pow(10, db / 20); }
   function ramp(param, to, sec) {
     var c = S.c; if (!c) return;
@@ -148,6 +151,10 @@
     return { ctx: S.c ? S.c.state : '', nature: natureOn(), duck: S.bus ? Math.round(S.bus.gain.value * 1000) / 1000 : 1, decoded: Object.keys(S.dec),
       bed: b ? { file: b.file, lvl: Math.round(b.lvl * 1000) / 1000, gain: b.g ? Math.round(b.g.gain.value * 1000) / 1000 : null, paused: b.paused, loop: b.src ? [b.src.loopStart, b.src.loopEnd] : null } : null, cues: S.live.length };
   }
+  // BLD 1164: when the page comes back (shown again, back from another app, focused), the context is asked to run again. A
+  // player that is paused plays nothing, so this only readies the sound; the workout itself waits for its Resume tap.
+  function wake() { var c = S.c; if (!c || c.state === 'running' || c.state === 'closed' || !c.resume || document.visibilityState === 'hidden') return; try { var p = c.resume(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+  try { document.addEventListener('visibilitychange', wake); window.addEventListener('pageshow', wake); window.addEventListener('focus', wake); } catch (e) {}
   window.GGSound = { version: V, ctx: ctx, bus: bus, unlock: unlock, ready: ready, natureOn: natureOn, setNature: setNature, at: at, has: has, reading: reading,
     bed: bed, bedOff: bedOff, bedPause: bedPause, bedResume: bedResume, preload: preload, load: load, duck: duck, duckFor: duckFor, cue: cue, cueNow: cueNow, cueReady: cueReady, state: state };
   ready();

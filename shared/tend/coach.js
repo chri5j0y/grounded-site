@@ -14,12 +14,12 @@
 const BASE = 'https://audio.growwithgrounded.com/';
 let KEY = null, HK = null, AK = null, keyRaw = '';
 const cache = new Map();
-let el = null, cur = null, musicEl = null;
+let el = null, cur = null, musicEl = null, cntEl = null;
 // BLD 991 Sound and Music: shared/gg-sound.js gives one AudioContext for the voice's counts, the music, and the cues, and a
 // bus that dips the music under Ava's lines (4 dB, 3 under her counts). Workout music plays as a playlist of its group
 // (shared/tend/health.js musicFor), crossfading over 4 seconds, through a Web Audio gain (phones ignore an audio volume).
 // BLD 1020: a root address, so this file works from any folder (it lives in shared/tend/).
-const SND_JS = '/shared/gg-sound.js?v=c186';
+const SND_JS = '/shared/gg-sound.js?v=c271';
 let sndP = null;
 function needSnd(){ if (window.GGSound) return Promise.resolve(window.GGSound); if (sndP) return sndP; sndP = new Promise(ok => { const s = document.createElement('script'); s.src = SND_JS; s.onload = () => ok(window.GGSound || null); s.onerror = () => { sndP = null; ok(null); }; document.head.appendChild(s); }); return sndP; }
 const G = () => window.GGSound || null;
@@ -129,10 +129,22 @@ function decoded(voice, text){
       const c = V._c, url = await fetchClip(voice, text); if (!url || !c || !c.decodeAudioData) return;
       const ab = await (await fetch(url)).arrayBuffer(), buf = await new Promise((ok, no) => { const p = c.decodeAudioData(ab, ok, no); if (p && p.then) p.then(ok, no); });
       const d = buf.getChannelData(0), n = d.length; let i = 0; while (i < n && Math.abs(d[i]) < 0.01) i++;
-      e.v = {buf, lead: Math.max(0, i / buf.sampleRate - 0.01)};
+      e.v = {buf, lead: Math.max(0, i / buf.sampleRate - 0.01)}; e.u = url;
     } catch(x){} finally { e.done = true; if (!e.v){ BUF.delete(k); if (BUF.size > 80) for (const o of BUF.keys()) if (!PIN.has(o)){ BUF.delete(o); break; } } }
   })();
   return e;
+}
+// BLD 1164 (Chris, December 8, 2026, mid Member workout on his phone: "the voice counts reps is not working. I've tried to
+// turn it off and on. I've tried to restart the workout. It just won't go. See, it's just quiet."): when another app, a call,
+// Siri, an alarm, or Bluetooth takes the phone's sound, the AudioContext sits 'interrupted' or 'suspended' (the counts go
+// quiet) and an iPhone can hold Ava's next line forever (play() neither starts nor fails). The player never heard about it, so
+// the workout ran on in silence. Now a line whose sound has not begun HANG ms after play(), and the context leaving 'running'
+// during a workout, both pause the player with its Tap Resume note (V.onlost), and the tap brings the sound back.
+const HANG = 2500;
+function ctxDown(c){ return !!(c && (c.state === 'interrupted' || c.state === 'suspended')); }
+function watchCtx(c){
+  if (!c || c.__gg1164 || !c.addEventListener) return; c.__gg1164 = true;
+  c.addEventListener('statechange', () => { if (!ctxDown(c) || V._held || !V.onlost) return; try { V.onlost(); } catch(e){} });
 }
 // onstart runs when the device voice really starts the line (a breath circle starts with it, November 12, 2026). The
 // device voice is cancelled only while it is speaking: on an iPhone, cancelling an idle one can take the sound away.
@@ -156,18 +168,21 @@ const V = window.GGVoice = {
   musicOn: () => pref('music', true), setMusic(v){ setPref('music', v); if (!v) V.music(null); },
   chimeOn: () => pref('chime', true), setChime(v){ setPref('chime', v); },
   nameOf: async (voice, text) => (await keys()) ? nameOf(voice, text) : null,
-  unlock(){ V._held = false; if (!el){ el = new Audio(); el.preload = 'auto'; } try { el.src = silent(); const p = el.play(); if (p) p.catch(() => {}); } catch(e){} try { const A = window.AudioContext || window.webkitAudioContext; V._c = V._c || (G() && G().ctx()) || new A(); V._c.resume && V._c.resume(); } catch(e){}
+  unlock(){ V._held = false; if (!el){ el = new Audio(); el.preload = 'auto'; } try { el.src = silent(); const p = el.play(); if (p) p.catch(() => {}); } catch(e){} try { const A = window.AudioContext || window.webkitAudioContext; V._c = V._c || (G() && G().ctx()) || new A(); watchCtx(V._c); V._c.resume && V._c.resume(); } catch(e){}
+    // BLD 1164: a silent, empty line for the device voice inside this tap, so an iPhone lets the device voice speak later
+    // (the fallback when a clip is missing). Once only, and only when it is idle; an idle one is never cancelled.
+    try { const s = window.speechSynthesis; if (s && !V._sp && !s.speaking && !s.pending){ V._sp = true; const u = new SpeechSynthesisUtterance(' '); u.volume = 0; s.speak(u); } } catch(e){}
     needSnd().then(S => { if (!S) return; S.unlock(); CUE_FILES.forEach(f => S.load(f).catch(() => {})); }); },
   prefetch(voice, text){ if (V.on() && text) fetchClip(voice, text); },
   stop(){ if (SCH.length){ SCH.forEach(x => { try { x.stop(); } catch(e){} }); SCH.length = 0; } if (cur){ const c = cur; cur = null; c.stop(); } },
   // Pause and Resume (and a pause the phone made): _held tells a line's pause apart from one the player asked for.
-  pause(){ V._held = true; if (SCH.length){ SCH.forEach(x => { try { x.stop(); } catch(e){} }); SCH.length = 0; } plPause(); if (G()) G().duck(false); try { el && el.pause(); musicEl && musicEl.pause(); const s = window.speechSynthesis; if (s && s.speaking) s.pause(); } catch(e){} },
+  pause(){ V._held = true; if (SCH.length){ SCH.forEach(x => { try { x.stop(); } catch(e){} }); SCH.length = 0; } plPause(); if (G()) G().duck(false); try { el && el.pause(); cntEl && cntEl.pause(); musicEl && musicEl.pause(); const s = window.speechSynthesis; if (s && s.speaking) s.pause(); } catch(e){} },
   // BLD 1018 (Chris's iPad froze after a long pause near the end of a workout): a long pause can lose the line's sound for
   // good (the page hidden, the screen asleep, the browser letting the audio go). A line held by the pause had no guard, so
   // a play that never started again held the workout forever. Now Resume re-arms the line's guard (what is left of the line
   // plus a few seconds), and a play the browser refuses for any reason other than needing a tap ends the line, so the
   // workout always moves on.
-  resume(){ V._held = false; try { if (cur && cur.clip && cur.rearm) cur.rearm(); if (el && el.src && !el.ended && (el.currentTime > 0 || (cur && cur.clip))) el.play().catch(e => { if (e && e.name === 'NotAllowedError' && cur && cur.clip && V.onlost){ try { V.onlost(); } catch(x){} } else if (cur && cur.clip) cur.stop(); }); if (V._c && V._c.state !== 'running' && V._c.resume) V._c.resume(); musicEl && V.musicOn() && musicEl.play().catch(() => {}); V.musicOn() && plResume(); const s = window.speechSynthesis; if (s && s.paused) s.resume(); } catch(e){} },
+  resume(){ V._held = false; try { if (cur && cur.clip && cur.rearm) cur.rearm(); if (el && el.src && !el.ended && (el.currentTime > 0 || (cur && cur.clip))){ el.play().catch(e => { if (e && e.name === 'NotAllowedError' && cur && cur.clip && V.onlost){ try { V.onlost(); } catch(x){} } else if (cur && cur.clip) cur.stop(); }); if (cur && cur.watch) cur.watch(); } if (V._c && V._c.state !== 'running' && V._c.resume) V._c.resume(); musicEl && V.musicOn() && musicEl.play().catch(() => {}); V.musicOn() && plResume(); const s = window.speechSynthesis; if (s && s.paused) s.resume(); } catch(e){} },
   // Speak one line; resolves when it ends (or right away with Voice Off). o.onstart runs when the line's sound really starts
   // (the recording plays, or the device voice begins), so the breath circle can start with the voice (November 12, 2026).
   // Sound and pictures keep one clock: when the phone stops the sound mid line (an outside pause, or a refused play), the line
@@ -184,19 +199,22 @@ const V = window.GGVoice = {
     let me = null;
     if (G()) G().duck(true, -4);
     await new Promise(res => {
-      let done = false, began = false, g = 0;
-      const fin = () => { if (done) return; done = true; clearTimeout(g); el.onplaying = el.onpause = el.onloadedmetadata = null; res(); };
+      let done = false, began = false, g = 0, hang = 0;
+      const fin = () => { if (done) return; done = true; clearTimeout(g); clearTimeout(hang); el.onplaying = el.onpause = el.onloadedmetadata = null; res(); };
       const arm = ms => { clearTimeout(g); g = setTimeout(fin, ms); };
-      const lost = () => { if (done) return; clearTimeout(g); if (V._held) return; me.lost = true; let held = false; try { held = !!(V.onlost && V.onlost()); } catch(e){} if (!held) fin(); };
+      const lost = () => { if (done) return; clearTimeout(g); clearTimeout(hang); if (V._held) return; me.lost = true; let held = false; try { held = !!(V.onlost && V.onlost()); } catch(e){} if (!held) fin(); };
       me = cur = {clip: true, lost: false, stop(){ el.onpause = null; try { el.pause(); } catch(e){} fin(); },
+        // BLD 1164: a play that has not sounded HANG ms after it was asked for is a line the phone is holding: lost.
+        watch(){ clearTimeout(hang); me.on = false; hang = setTimeout(() => { if (!done && !me.on && !V._held && !el.ended) lost(); }, HANG); },
         rearm(){ const left = isFinite(el.duration) && el.duration > 0 ? Math.max(0, el.duration - el.currentTime) * 1000 / (el.playbackRate || 1) : 6000; arm(left + 4000); }};
       el.onended = fin; el.onerror = fin; el.src = url;
       arm(30000);
-      el.onplaying = () => { me.lost = false; if (!began){ began = true; if (onstart) try { onstart(); } catch(e){} }
+      el.onplaying = () => { me.lost = false; me.on = true; clearTimeout(hang); if (!began){ began = true; if (onstart) try { onstart(); } catch(e){} }
         if (isFinite(el.duration) && el.duration > 0) arm(Math.max(0, el.duration - el.currentTime) * 1000 / (el.playbackRate || 1) + 3000); };
       // A pause the player did not ask for (the end of the line also fires one) holds the line and its guard.
       el.onpause = () => { if (done || el.ended || (isFinite(el.duration) && el.currentTime >= el.duration - 0.1)) return; lost(); };
-      const p = el.play(); if (p) p.catch(e => { if (done) return; if (e && (e.name === 'NotAllowedError' || (e.name === 'AbortError' && !el.ended))) return lost(); fin(); });
+      // BLD 1164: a refused play while the phone has the sound (the context 'interrupted') is lost too, never a quiet skip.
+      const p = el.play(); me.watch(); if (p) p.catch(e => { if (done) return; if (e && (e.name === 'NotAllowedError' || (e.name === 'AbortError' && !el.ended) || (V._c && V._c.state === 'interrupted'))) return lost(); fin(); });
       el.onloadedmetadata = () => { if (!began) arm((el.duration || 20) * 1000 + 3000); };
     });
     if (cur === me) cur = null;
@@ -206,7 +224,7 @@ const V = window.GGVoice = {
   // silence each recording carries before the voice (about 0.08 to 0.14 seconds). at(voice, text, when) then starts the
   // line so its first word sounds at `when` (a Date.now() time): Web Audio starts it at that instant, past its lead in.
   // A line still on its way is left out (a late count would pull the rep off the beat); a line with no recording is
-  // spoken by the device voice at the beat. Returns how it went: 'clip', 'device', 'drop', or 'off'.
+  // spoken by the device voice at the beat. Returns how it went: 'clip', 'device', 'drop', or 'off' ('el' since BLD 1164).
   prime(voice, texts){ if (!V.on()) return; (texts || []).forEach(t => { if (t){ PIN.add(voice + '|' + t); decoded(voice, t); } }); },
   // BLD 931 (Chris's workout notes, November 6, 2026: the Break counts down, then instructions play before the clock): how long
   // a line plays, in seconds (its decoded recording, start to end), so the player can start the next move's instructions that
@@ -224,6 +242,13 @@ const V = window.GGVoice = {
       try { const s = c.createBufferSource(); s.buffer = b.v.buf; s.connect(c.destination); const at = c.currentTime + wait / 1000;
         if (SCH.length){ SCH.forEach(x => { try { x.stop(at); } catch(e){} }); SCH.length = 0; }
         s.start(at, b.v.lead); SCH.push(s); if (G()) setTimeout(() => G() && G().duckFor(Math.max(0.3, b.v.buf.duration - b.v.lead), -3), wait); if (V.trace) V.trace.push({text, when: +when, how: 'clip', lead: b.v.lead}); return 'clip'; } catch(e){}
+    }
+    // BLD 1164: a decoded count while the context is not running asks it to come back and plays this one count through its
+    // own short lived audio element, so Ava's line on el keeps going (never V.stop()).
+    if (b && b.v && b.u && c && c.state !== 'running'){
+      try { if (c.resume){ const r = c.resume(); if (r && r.catch) r.catch(() => {}); } } catch(e){}
+      setTimeout(() => { if (!V.on() || V._held) return; try { if (cntEl) cntEl.pause(); cntEl = new Audio(b.u); const q = cntEl.play(); if (q && q.catch) q.catch(() => {}); } catch(e){} }, Math.max(0, wait - b.v.lead * 1000));
+      if (V.trace) V.trace.push({text, when: +when, how: 'el'}); return 'el';
     }
     if (b && !b.done && V._c){ decoded(voice, text); if (V.trace) V.trace.push({text, when: +when, how: 'drop'}); return 'drop'; }
     setTimeout(() => { if (V.on()) self.say(voice, text); }, wait);
