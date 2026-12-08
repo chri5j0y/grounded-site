@@ -57,7 +57,7 @@
   var FILES = [
     ['/shared/tending-public.js?v=c261', 'GGTendPublic'],
     ['/shared/tend/stage.js?v=c246', 'GGStage'],
-    ['/shared/tend/coach.js?v=c207', 'GGVoice'],
+    ['/shared/tend/coach.js?v=c271', 'GGVoice'],
     ['/shared/gg-scale.js?v=c261', 'GGScale'],
     ['/shared/gg-holidays.js?v=c261', 'GGHolidays'],
     ['/shared/gg-bulk.js?v=c138', 'GGBulk'],
