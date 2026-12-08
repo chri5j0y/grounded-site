@@ -440,7 +440,36 @@
      story with no entry (or a paragraph that no longer matches) simply keeps the painting it has. The Story Behind the Story
      and the Monthly Letter keep their plain pages. Made by patches/bld1169/map1169.py and sbmap1169.py in grounded-workshop. */
   var SB = {
-    s007: ['grounded-in-coffee', '122jq0r l9w3kg 1qa16ey i3npr4 a9r3zf']
+    s002: ['birth-plan', '1oxq0lo ygh8cu 1ww9iyg 1ng13iu 1hotxhg iwdu5q m3gz2j fx2xwc l9ws7k'],
+    s004: ['drift-away', 'fdrwys 1fcsvhb 1xxqbcy 62x4r2 zyg4da 47cs0e'],
+    s005: ['enlightenment', '1kdxuz3 1lzdmt5 rfo2lz 1am22wj lai3yx kwmuug kpiiei'],
+    s006: ['grief-debt', '1fjm71e 1a5rr5d doyyg1'],
+    s007: ['grounded-in-coffee', '122jq0r l9w3kg 1qa16ey i3npr4 a9r3zf'],
+    s008: ['he-came-to-collect', 'du2tgc 6tb9kf 6coihu h1guup 2dewn7 11as65x'],
+    s009: ['he-deserves-that', 'saq0r5 fwzk4f n51hbo vjy1w0 cyjqgr 1a1tbhh 1va5wra'],
+    s010: ['he-was-praying-too', '1653dzy 19juabb 1nrq8ai 1i5akt9 1d6xdso 1cncrbj hwfpmm k3x5fr 16abzl7'],
+    s011: ['in-the-beginning', 'w9zbmc 7u2inu 12avwq3 x36952 lforna'],
+    s012: ['if-she-is-still-here', '16unme 1f2asxu 160wmze ix08pg 12xln63 17qwa3r'],
+    s013: ['love', 'gfimui uv42og 1qpex3b dl76sm glggeh 118knww'],
+    s014: ['my-boundaries-have-gates', '1gzonbu dzthu3 1ryp0i8 f4f9ld 1gk4hyb 19dj2t9'],
+    s015: ['free-to-go', 'gdefig 1sshkvq 1s4j2ar 1a9e1yx 9kd6i4 1yh44uo 1uv1pkr'],
+    s016: ['prayer', 'p1f5vt rvax04 ztr3r9 n6k7rf 7vek9b f9yvqg if2syq wg7thw 18vomvo'],
+    s017: ['the-atypical-atheist', 'kqoy2a 12ifur2 1wtrjqq 9sd3l1'],
+    s019: ['the-impossible-dance-of-particles', '1cq025o 11pxomf agezlr 17qwa3r'],
+    s020: ['the-recovery', 'xznc83 1b670sp hzaoqr 71lf9b 13mrz2x f3mbfn 5inekg 1lasvu5 8w0ove 1h0p8ni'],
+    s021: ['jane', 'x3qbbh 1cq025o z4yarp j6952p 1u3e6p3'],
+    s022: ['welcome-home', '1j5uu7x 1hs8n3j 1l8jwcj 1pz5zjn 19b1168 1kf22t3'],
+    s081: ['sarah', '13bh5b5 1uu0o65 1jizsh3 bfew7c'],
+    s082: ['earl-and-dorothy', '1ibpvxc cuhisl 11ym28b'],
+    s083: ['marcus', 'eawv4b 1a0bka8 1w71s4u 1ao9kxv'],
+    s084: ['walter', 'kexxu7 1w71s4u q2xwvn 17yoi67'],
+    s085: ['off-duty', '1uol8qm 1j4gqyv olnh47 14med4r d6vy0m 56nj31 pzrae5'],
+    s129: ['david', '9tlszj 1jfm75d 1mwygsd 1up7xul ena4wy rx8ywk'],
+    s130: ['time-of-your-life', '1peb16t 8mp11x 6c2v04 448grl 1p7ro1j 1dd1hj4 v5ft6w 1xvaeip iorna4'],
+    s131: ['beyond-six-months', '1lflv7r w7usn9 xq8jv0 1bwbmzb 1eudqmb 5ixjzi ihati6 xycz35'],
+    s132: ['i-can-use-both', '16q6hae 15on0lf 1r6t7w1 1ya9u8o wznnfo d8khmt l0rfm5'],
+    s133: ['tell-them-i-love-them', 'y98r2s u5uy3b 1q7b4ad usvdpb 1jnjzdr 1giwowp y558v ipploq h9930u'],
+    s134: ['what-do-you-have-left', 't5mobt na9we0 yl6dce t9e718 c7mmvz 11madoj 11dx4z6 z320mz cbvt70 1qau1fq']
   };
   function sbKey(p) {
     var w = String(p || '').toLowerCase().replace(/[\u2019']/g, '').match(/[a-z0-9]+/g) || [], s = w.slice(0, 4).join(' '), h = 0x811c9dc5;
