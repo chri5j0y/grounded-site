@@ -14,6 +14,11 @@
                 story with each sentence showing as it is read (shared/gg-stories.js builds these). Stories also use
                 cfg.voice (the public voice, outside the trees), cfg.ending (the caller's own closing card, with
                 cfg.onEnd(id, ctl) for its buttons), and lesson.srcHtml (a ready Sources line).
+                Storybooks (BLD 1169): a tale may carry sb: [{b, src}, ...], the story's paintings; each shows from sentence b
+                of the page (b 0 is the painting the page opens on) and fades into the next as its sentence starts. The
+                painting fills the stage and the words sit on a soft cream card along the bottom: while it plays, the paragraph
+                being read (on a phone, the sentence being read); stepped by hand, the whole page. A tale with no sb keeps its
+                plain cream page.
      Any scene can carry hold (extra seconds on screen before the next one).
    - Support videos: a track with kind: 'support' shows under its own heading (support.title in the app's
      Learn data, shown first when supportFirst is true). Support videos have no quiz, no certificate, and
@@ -241,6 +246,7 @@
     else if (gs && gs.g !== 'ring') o._gfx = gs;
     o._bd = !!img && k !== 'title' && k !== 'demo' && k !== 'paint' && k !== 'candle' && k !== 'figure' && k !== 'still' && k !== 'end' && k !== 'tale' && k !== 'screen' && k !== 'tabs';
     if (o._bd && sc.bg) o.bg = ''; // the painting behind takes the place of an older blurred bg
+    if (k === 'tale' && Array.isArray(sc.sb) && sc.sb.length) o._sb = true; // BLD 1169: a story page with its storybook paintings
     return Object.assign({}, sc, o);
   }
   /* BLD 970: still scenes. figMoves(move) is true for a movement the 3D figure shows (any move of shared/fig3d and
@@ -249,6 +255,12 @@
      praying by a sunlit window; any other prayer, faith, Grounded Spirit, or gratitude session the man in quiet prayer on
      a meadow bench; every other session (breathing, meditation, calm, rest, relationships) the woman breathing with her
      hands on her chest and belly. STILL places the words on the open side of each painting (s) in a panel w wide. */
+  // BLD 1169 Storybooks: the paintings behind a story page, each once, the page's first one showing (sbShow moves it on).
+  function sbLayer(sc) {
+    var seen = {}, out = '';
+    sc.sb.forEach(function (x, j) { if (!x.src || seen[x.src]) return; seen[x.src] = 1; out += '<img src="' + esc(x.src) + '" alt="" data-sb="' + esc(x.src) + '"' + (j ? '' : ' class="on"') + '>'; });
+    return '<div class="ln-sb" aria-hidden="true">' + out + '</div><div class="ln-sb-sh"></div>';
+  }
   var FIG_REST = { breath: 1, 'stand-breath': 1, seat: 1, 'cross-seat': 1, lie: 1, standing: 1, kneel: 1 };
   function figMoves(m) { m = String(m || ''); return !!m && !FIG_REST[m] && !/(^|-)breath$/.test(m); }
   var STILL = { 'p/spirit-breath-prayer': { s: 'r', w: 330 }, 'p/spirit-prayer': { s: 'l', w: 400 }, 'p/breathe-guided': { s: 'l', w: 290 } };
@@ -365,7 +377,10 @@
         var tn = 0; (sc.paras || []).forEach(function (p) { p.forEach(function (x) { tn += String(x).length + 1; }); });
         var tf = tn > 800 ? 18 : tn > 520 ? 21 : tn > 380 ? 23 : tn > 240 ? 26 : tn > 120 ? 30 : 34;
         return '<div class="ln-tale" style="--k:' + acc + ';--tf:' + tf + 'px"><div' + A(.15, 'ln-eb', 'color:' + acc) + '>' + h(sc.eyebrow || 'Grounded Stories') + '</div>' + (sc.title ? '<h3' + A(.25) + '>' + h(sc.title) + '</h3>' : '')
-          + '<div class="ln-tl">' + (sc.paras || []).map(function (p) { return p.map(function (x) { return '<span' + A(.4, 'ln-tl-s') + '>' + h(x) + '</span>'; }).join(' '); }).join('<b class="ln-tl-br"></b>') + '</div></div>';
+          + '<div class="ln-tl">' + (sc._sb ? (sc.paras || []).map(function (p) { // BLD 1169: a storybook page keeps each paragraph whole, sized to itself
+            var n = 0; p.forEach(function (x) { n += String(x).length + 1; });
+            return '<span class="ln-tl-p" style="--tp:' + (n > 520 ? 22 : n > 380 ? 24 : n > 240 ? 26 : n > 120 ? 28 : 30) + 'px">' + p.map(function (x) { return '<span' + A(.4, 'ln-tl-s') + '>' + h(x) + '</span>'; }).join(' ') + '</span>';
+          }).join('') : (sc.paras || []).map(function (p) { return p.map(function (x) { return '<span' + A(.4, 'ln-tl-s') + '>' + h(x) + '</span>'; }).join(' '); }).join('<b class="ln-tl-br"></b>')) + '</div></div>';
       }
       case 'story': return '<div class="ln-story" style="--k:' + acc + '"><div' + A(.2, 'ln-eb', 'color:' + acc) + '>' + h(sc.eyebrow || 'From the Bedside') + '</div><h3' + A(.5) + '>' + h(sc.title) + '</h3><div class="ln-st-b">' + (sc.lines || []).map(function (x, j) { return '<p' + A(1.1 + j * (sc.gap || 1.6)) + '>' + h(x) + '</p>'; }).join('') + '</div>' + (sc.lesson ? '<div' + A(1.4 + (sc.lines || []).length * (sc.gap || 1.6), 'ln-st-l') + '>' + h(sc.lesson) + '</div>' : '') + (sc.note ? '<small' + A(2, 'ln-st-n') + '>' + h(sc.note) + '</small>' : '') + '</div>';
       case 'breathe': return '<div class="ln-br" style="--k:' + acc + '"><h3' + A(.2) + '>' + h(sc.h || 'Breathe with me') + '</h3><div class="ln-brw"><div class="ln-brc"></div>' + brRing(sc, 'c' + (sc._brx ? ' h' : ''), sc._bd ? 'dark' : 'light') + '</div><div class="ln-brt">' + brWords(sc) + '</div>' + (sc.sub ? '<small' + A(.8) + '>' + h(sc.sub) + '</small>' : '') + '</div>';
@@ -523,6 +538,15 @@
       '.ln-tl{font-family:\'Cormorant Garamond\',Georgia,serif;font-size:var(--tf,24px);line-height:1.42;color:#2C1810;}.ln-tl-br{display:block;height:.55em;}',
       '.ggl-small .ln-tale{padding:40px 50px;}.ggl-small .ln-tale .ln-eb{font-size:30px;}.ggl-small .ln-tale h3{font-size:44px;}.ggl-small .ln-tl{font-size:52px;line-height:1.25;}.ggl-small .ln-tl-br{display:none;}',
       '.ggl-small .ln-tl-s.hold{display:none;}', '.ggl-small .ln-tl-s:has(~ .ln-tl-s:not(.hold)){display:none;}',
+      /* Storybooks (BLD 1169): the painting fills the stage and fades to the next as its paragraph starts; the page sits on a soft
+         cream card along the bottom, so the words read the same in light and dark. On a phone the sentence being read sits under
+         the painting. */
+      '.ln-sb{position:absolute;inset:0;overflow:hidden;z-index:-1;background:#2E2118;}.ln-sb img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.6s ease;}.ln-sb img.on{opacity:1;}',
+      '.go .ln-sb img.on{animation:lnDrS 60s ease-out both;}.ln-sb-sh{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(20,13,7,.16) 0%,rgba(20,13,7,0) 18%,rgba(20,13,7,0) 46%,rgba(20,13,7,.34) 100%);}',
+      '.ln-sbon .ln-tale{inset:auto 56px 26px;max-height:calc(100% - 52px);background:rgba(255,252,246,.92);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-color:rgba(221,208,184,.85);box-shadow:0 10px 34px rgba(20,13,7,.32);padding:16px 34px 20px;}',
+      '.ln-sbon .ln-tale h3{display:none;}.ln-sbon .ln-tale .ln-eb{margin-bottom:6px;}.ln-sbon .ln-tl-p{display:block;}.ln-sbon .ln-tl-p+.ln-tl-p{margin-top:.55em;}',
+      '.ln-sbp .ln-tl-p{display:none;}.ln-sbp .ln-tl-p.cur{display:block;margin-top:0;font-size:var(--tp,26px);line-height:1.38;}',
+      '.ggl-small .ln-sbon .ln-tale{inset:auto 22px 18px;max-height:calc(100% - 36px);padding:18px 30px 20px;border-top-width:6px;}.ggl-small .ln-sbon .ln-tale .ln-eb{display:none;}.ggl-small .ln-sbon .ln-tl,.ggl-small .ln-sbp .ln-tl-p.cur{font-size:42px;line-height:1.22;}',
       '.ln-st-n{position:absolute;right:30px;bottom:16px;font-size:16px;color:#6B5A4D;}',
       '.ln-br{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding-top:40px;text-align:center;}',
       '.ln-br h3{font-family:\'Cormorant Garamond\',serif;font-weight:600;font-size:44px;margin:0;}.ln-br small{font-size:22px;color:#6B5A4D;margin-top:14px;max-width:700px;}',
@@ -624,7 +648,7 @@
       '.ggl-small .ln-pn h3{font-size:62px;}.ggl-small .ln-pn>p{font-size:32px;}.ggl-small .ln-pn-l,.ggl-small .ln-pn-r{width:470px;}.ggl-small .ln-cd .ln-cd-l{font-size:42px;}.ggl-small .ln-cd-many .ln-cd-l{font-size:34px;}.ggl-small .ln-cd-long h3{font-size:46px;}.ggl-small .ln-cd-long .ln-cd-l{font-size:28px;margin-top:6px;}.ggl-small .ln-cd-long>p.ln-cd-s{font-size:26px;margin-top:8px;}.ggl-small .ln-fg-brt{font-size:52px;height:62px;}.ggl-small .ln-pn-b h3{font-size:58px;}',
       // BLD 994: on a phone the headline is larger and climbs higher, so the bottom shade is taller and a little darker.
       '.ggl-small .ln-ps-b{background:linear-gradient(0deg,rgba(20,13,7,.86) 0%,rgba(20,13,7,.64) 32%,rgba(20,13,7,.3) 52%,rgba(20,13,7,0) 72%);}',
-      '@media (prefers-reduced-motion:reduce){.go .ln-bd img,.ln-cd-glow,.ln-cd-all{animation:none !important;}.ln-fig3{transition:none;}}',
+      '@media (prefers-reduced-motion:reduce){.go .ln-sb img.on,.go .ln-bd img,.ln-cd-glow,.ln-cd-all{animation:none !important;}.ln-fig3{transition:none;}}',
       // BLD 989 Video Graphics: the graphic's panel on the open side, and the words narrowed beside it
       '.ln-gfx{position:absolute;top:56px;width:270px;height:400px;z-index:2;pointer-events:none;box-sizing:border-box;opacity:0;transition:opacity .9s ease .25s;}.go .ln-gfx{opacity:1;}',
       '.ln-gfx-r{right:34px;}.ln-gfx-l{left:34px;}.ln-gfx-fl{left:56px;top:292px;width:230px;height:210px;}.ln-gfx-fr{right:56px;top:292px;width:230px;height:210px;}',
@@ -1173,7 +1197,8 @@
     var AHEAD = {};
     function artAhead(i) {
       for (var j = i; j < Math.min(N - 1, i + 3); j++) {
-        try { var s2 = stdScene(l.scenes[j], j, l, cfg.app); if (!s2 || !s2.img) continue; var u = ART(s2.img, cfg.app); if (!u || AHEAD[u]) continue;
+        try { var s2 = stdScene(l.scenes[j], j, l, cfg.app); if (s2 && s2._sb) s2.sb.forEach(function (x) { if (x.src && !AHEAD[x.src]) { var im2 = new Image(); im2.decoding = 'async'; im2.src = x.src; AHEAD[x.src] = im2; } }); // BLD 1169
+          if (!s2 || !s2.img) continue; var u = ART(s2.img, cfg.app); if (!u || AHEAD[u]) continue;
           var im = new Image(); im.decoding = 'async'; im.src = u; AHEAD[u] = im; if (im.decode) im.decode().catch(function () {}); } catch (e) {}
       }
     }
@@ -1196,12 +1221,12 @@
       // breath carries on across the change of scene (a hold or a rest is never cut short).
       var carry = P.playing && P.brLock && isBr(P.sc) && isBr(sc) && P.i === P.brAt + 1 && brKey(P.sc) === brKey(sc) ? P.brT0 : 0;
       // BLD 908: a painting behind the scene (the content standard), blurred a little under a warm shade, words in light ink.
-      cv.innerHTML = (sc._bd ? '<div class="ln-bd ln-bd-soft" data-d="' + sc._d + '"><img src="' + ART(sc.img, cfg.app) + '" alt=""></div><div class="ln-bd-sh"></div>' : '') + scene(sc, acc);
-      cv.className = 'ln-canvas ln-k-' + sc.k + (sc._bd ? ' ln-bdon' : '');
+      cv.innerHTML = (sc._bd ? '<div class="ln-bd ln-bd-soft" data-d="' + sc._d + '"><img src="' + ART(sc.img, cfg.app) + '" alt=""></div><div class="ln-bd-sh"></div>' : '') + (sc._sb ? sbLayer(sc) : '') + scene(sc, acc);
+      cv.className = 'ln-canvas ln-k-' + sc.k + (sc._bd ? ' ln-bdon' : '') + (sc._sb ? ' ln-sbon' : '');
       cv.style.removeProperty('--gc'); gfxPlace(sc); b3Set(sc);   // BLD 998: the body scan figure, or the outline graphic
       brPace(sc); figScene(sc);
       artAhead(P.i);
-      st.classList.toggle('ln-on-cover', sc.k === 'title' || sc.k === 'parts' || sc.k === 'demo' || sc.k === 'paint' || sc.k === 'candle' || sc.k === 'figure' || sc.k === 'still' || !!sc._bd || (sc.k === 'big' && !!sc.bg)); st.classList.toggle('ln-on-demo', sc.k === 'demo'); st.classList.toggle('ln-on-end', last);
+      st.classList.toggle('ln-on-cover', sc.k === 'title' || sc.k === 'parts' || sc.k === 'demo' || sc.k === 'paint' || sc.k === 'candle' || sc.k === 'figure' || sc.k === 'still' || !!sc._bd || !!sc._sb || (sc.k === 'big' && !!sc.bg)); st.classList.toggle('ln-on-demo', sc.k === 'demo'); st.classList.toggle('ln-on-end', last);
       bar.classList.remove('on', 'over'); bar.innerHTML = ''; if (bar.parentNode !== st) st.appendChild(bar);
       if (last) endButtons(sc._e);
       var ctl = $('.ln-ctl', host); if (ctl) ctl.classList.toggle('ln-ctl-end', last);   // BLD 929 (L5): no Play or Next on the closing screen
@@ -1229,6 +1254,7 @@
       requestAnimationFrame(function () { requestAnimationFrame(function () { st.classList.add('go'); if (carry && P.brT0 === carry) brAnim(cv, ((Date.now() - carry) % BR_CYC + BR_CYC) % BR_CYC); else P.brT0 = Date.now(); }); });
       // The closing scene always speaks once, even when the lesson was stepped through by hand.
       if (!P.playing && !last) return;
+      sbShow(0);
       run(t);
     }
     // The demo camera follows the newest item that has a move, ring, or screen (GWG BLD 824).
@@ -1267,6 +1293,15 @@
     function reveal(i) {
       (P.items || []).forEach(function (el, j) { if (P.map[j] <= i && el.classList.contains('hold')) { if (P.sc && P.sc.k === 'demo') demoGo(el); el.style.transitionDelay = '0s'; el.classList.remove('hold'); var pv = el.previousElementSibling; if (pv && pv.classList.contains('ln-arr')) { pv.style.transitionDelay = '0s'; pv.classList.remove('hold'); } } });
     }
+    // BLD 1169: the storybook painting for sentence i of the page (the newest one whose sentence has started)
+    function sbShow(i) {
+      var sc = P.sc, on = '', n = 0, pj = 0; if (!sc || !sc._sb) return;
+      sc.sb.forEach(function (x) { if (x.b <= i && x.src) on = x.src; });
+      if (on) Array.prototype.forEach.call(cv.querySelectorAll('.ln-sb img'), function (im) { im.classList.toggle('on', im.getAttribute('data-sb') === on); });
+      (sc.paras || []).forEach(function (p, j) { if (i >= n) pj = j; n += p.length; });   // the paragraph sentence i belongs to
+      cv.classList.add('ln-sbp');
+      Array.prototype.forEach.call(cv.querySelectorAll('.ln-tl-p'), function (el, j) { el.classList.toggle('cur', j === pj); });
+    }
     function capOn(i) { host.querySelectorAll('.ln-cap .w').forEach(function (w, j) { w.classList.toggle('on', j === i); }); }
     function ringOff() { var r = $('.ln-wait', st); if (r) r.remove(); }
     // A pause-and-do: a soft countdown ring, so people know it's their turn. BLD 1046a: in a breath scene the breath ring (or
@@ -1299,7 +1334,7 @@
         var i = P.b;
         if (i >= B.length) return done();
         var bw = brWait(i); if (bw > 0) { P.nx = setTimeout(function () { if (t === P.tok) step(); }, bw); return; }
-        reveal(i); capOn(i); gfxAt(i); P.ph = 'say';
+        reveal(i); capOn(i); gfxAt(i); sbShow(i); P.ph = 'say';
         var b = B[i], ended = false, began = Date.now(), seen = false;
         var fin = function () { if (ended || t !== P.tok) return; ended = true; clearInterval(P.tick); if (window.GGSound) GGSound.duck(false); after(i); };
         if (window.GGSound) GGSound.duck(true, -4); // BLD 991: music and bed dip 4 dB under each sentence
@@ -2315,7 +2350,7 @@
   // Early Days: 30 Days (GWG BLD 837, shared/sober-30.js): a Learn track in Birch, Oak, and Sequoia, listed for anyone who chose
   // Living Sober (lowkey 'sober30'). It still opens by a lesson id, so the Living Sober card can start any day.
   var DECLARED = ['birch', 'oak', 'sequoia'];
-  function need30(app) { return DECLARED.indexOf(app) >= 0 ? script(url('/shared/sober-30.js?v=c272'), function () { return !!window.GGSober30; }) : Promise.resolve(); }
+  function need30(app) { return DECLARED.indexOf(app) >= 0 ? script(url('/shared/sober-30.js?v=c273'), function () { return !!window.GGSober30; }) : Promise.resolve(); }
   function sober30(app) {
     var S = window.GGSober30; if (DECLARED.indexOf(app) < 0 || !S || !S.track || !Array.isArray(S.track.lessons) || !S.track.lessons.length) return [];
     return [Object.assign({}, S.track, { lowkey: 'sober30' })];
