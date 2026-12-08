@@ -4465,13 +4465,19 @@ G.define('skater', {name: 'Skater Steps', tempo: 1.3, base: 'stand', mirror: tru
       la: [10, 18], ra: [10, 18], ao: 12, hR: 'relax', hL: 'relax', e: .5}
   ]});
 
-// Lateral shuffle: a low athletic stance, feet about shoulder width, chest up, hands loose and ready in front. Two quick
-// shuffles to the right and two back. BLD 1057 (Chris, November 24, 2026: "Lateral shuffle looks goofy, try to smooth
-// out"): a narrower stance (no lunge), each foot skims just off the floor (no hop), the feet never cross or touch, and the
-// hips glide at one steady speed at one low height while the feet step under them: the lead foot reaches out, then the
-// trail foot follows in.
+// Lateral shuffle: a low athletic stance, feet about shoulder width, chest up. Two quick shuffles to the right and two
+// back. BLD 1057 (Chris, November 24, 2026: "Lateral shuffle looks goofy, try to smooth out"): a narrower stance (no
+// lunge), each foot skims just off the floor (no hop), the feet never cross or touch, and the hips glide at one low
+// height while the feet step under them: the lead foot reaches out, then the trail foot follows in.
+// BLD 1166 (Chris, December 8, 2026: "lateral shuffle ... just needs to be smoothed out. The arms aren't moving at all. It
+// looks really robotic"): every key is a via key, so the body flows through each step on one smooth curve and never
+// stops between them; the feet skim about 5 cm off the floor; the hips dip a little as the feet land wide and rise as
+// they close; and the arms pump light and easy, elbows bent near 90 degrees with the hands in front between the hips
+// and the chest, the lead arm forward as the lead foot reaches and back as the trail foot follows, the other arm the
+// opposite way, with a small turn of the chest.
 function shuffle(){
-  var C = [0, -.18, -.36, -.18], ks = [], half = .2, gain = .18, arm = {ra: [24, 72], la: [24, 72], hR: 'relax', hL: 'relax', ao: 10};
+  var C = [0, -.18, -.36, -.18], ks = [], half = .2, gain = .18;
+  var A = {fwd: [30, 112], mid: [16, 100], back: [2, 88]}, H = [.797, .786, .793, .8];
   for (var j = 0; j < 4; j++){
     var c = C[j], dir = j < 2 ? -1 : 1, nc = c + gain * dir, lead = dir < 0 ? 'R' : 'L';
     var r0 = c - half, l0 = c + half, r1 = nc - half, l1 = nc + half;
@@ -4479,9 +4485,13 @@ function shuffle(){
     var S = lead === 'R' ? [[r1 + .07, l0, 'R'], [r1, l0, ''], [r1, l1 - .07, 'L'], [r1, l1, '']] : [[r0, l1 - .07, 'L'], [r0, l1, ''], [r1 + .07, l1, 'R'], [r1, l1, '']];
     for (var i = 0; i < 4; i++){
       var q = S[i], fr = q[2] === 'R' ? lift(-q[0], .02) : step(-q[0], .02), fl = q[2] === 'L' ? lift(q[1], .02) : step(q[1], .02);
-      if (q[2] === 'R') fr.y = .1; if (q[2] === 'L') fl.y = .1;
+      if (q[2] === 'R') fr.y = .095; if (q[2] === 'L') fl.y = .095;
       fr.pole = fl.pole = [.5, 0, 1];
-      ks.push(k(Object.assign({br: j < 2 ? 'in' : 'out', via: i % 2 === 0, on: q[2] === 'R' ? 'fL' : q[2] === 'L' ? 'fR' : 'fR fL', p: [.8, -.12], px: c + dir * gain * (i + 1) / 4 + .18, t: [160, 163], n: 170, rl: fr, ll: fl, e: .5}, arm)));
+      // The arms: the lead side swings forward while the lead foot is in the air, back while the trail foot is.
+      var lf = i === 0 ? 'fwd' : i === 2 ? 'back' : 'mid', tf = i === 0 ? 'back' : i === 2 ? 'fwd' : 'mid';
+      var ra = A[lead === 'R' ? lf : tf], la = A[lead === 'R' ? tf : lf];
+      ks.push(k({br: j < 2 ? 'in' : 'out', via: true, on: q[2] === 'R' ? 'fL' : q[2] === 'L' ? 'fR' : 'fR fL', p: [H[i], -.12], px: c + dir * gain * (i + 1) / 4 + .18, t: [160, 163], n: 170,
+        tw: (ra[0] - la[0]) * -.1, lb: i === 1 ? -dir * 1.5 : 0, rl: fr, ll: fl, lift: .04, e: .5, ra: ra.slice(), la: la.slice(), hR: 'relax', hL: 'relax', ao: 12}));
     }
   }
   // Start on a planted stance: rotate so key 0 has both feet down.
