@@ -65,7 +65,7 @@ function fk(p, front, nm){
     const g = k === 'r' ? 1 : -1, m = a => front && !nm && k === 'l' ? -a : a;
     const A = p[k + 'a'], G = p[k + 'l'];
     J[k + 'S'] = [J.sh[0] + pu[0] * p.sw * g, J.sh[1] + pu[1] * p.sw * g];
-    J[k + 'E'] = add(J[k + 'S'], m(A[0]), L.ua); J[k + 'H'] = add(J[k + 'E'], m(A[1]), L.fa);
+    J[k + 'E'] = add(J[k + 'S'], m(A[0]), L.ua); J[k + 'H'] = add(J[k + 'E'], m(A[1]), L.fa * (p.az ? p.az[k === 'r' ? 0 : 1] : 1));
     J[k + 'P'] = [J.hip[0] + pl[0] * p.hw * g, J.hip[1] + pl[1] * p.hw * g];
     const z = p.kz ? p.kz.slice(k === 'r' ? 0 : 2) : [1, 1];
     J[k + 'K'] = add(J[k + 'P'], m(G[0]), L.th * z[0]); J[k + 'A'] = add(J[k + 'K'], m(G[1]), L.sh * z[1]);
@@ -391,6 +391,36 @@ const woPlank = y => ({ax: 113, ay: y, t: [113, 113], h: 106, at: {rA: [40, 198,
 // Front view travel helpers: hip x, then right and left ankle x, at a hip height y.
 const ft = (hx, y, rx, lx, ry, ly, rf, lf) => ({ax: hx, ay: y, at: {rA: [rx, ry || 206, 1, rf == null ? 90 : rf], lA: [lx, ly || 206, -1, lf == null ? -90 : lf]}});
 const READY = {ra: [24, 4], la: [-24, -4]};
+// BLD 1166 (Chris, December 8, 2026: "lateral shuffle ... just needs to be smoothed out. The arms aren't moving at all. It looks
+// really robotic"): the Lateral Shuffle drawn from one smooth loop, 24 keys played straight through (no stop at any key).
+// One counted trip: a shuffle to the left of the stage, two to the right, one back to the middle, as the 3D figure does.
+// Each shuffle: the lead foot skims out just off the floor and lands wide, then the trail foot follows in to shoulder
+// width (the feet never cross). The hips glide on a rounded path, dip a little when the feet are wide, and rise as they
+// close. The arms pump light and easy, elbows bent with the hands in front of the body (az draws the forearm shorter,
+// as it points toward the viewer): the lead hand lifts as the lead foot reaches, then the other hand as the trail foot follows.
+function SHUF(){
+  const N = 24, g = 16, nw = 20, wd = 29, C = [120, 104, 120, 136], D = [-1, 1, 1, -1];
+  const sm = x => x <= 0 ? 0 : x >= 1 ? 1 : 0.5 - 0.5 * Math.cos(Math.PI * x);
+  const tri = u => { u = ((u % 1) + 1) % 1; return u < 0.25 ? 120 - 64 * u : u < 0.75 ? 104 + 64 * (u - 0.25) : 136 - 64 * (u - 0.75); };
+  // the hips: the step path, rounded by a short moving average so the turns ease and the glide never stops
+  const hip = u => { let a = 0; for (let i = -8; i <= 8; i++) a += tri(u + i * 0.006); return a / 17; };
+  const out = [];
+  for (let i = 0; i < N; i++){
+    const u = i / N, st = Math.floor(u * 4), v = u * 4 - st, c = C[st], d = D[st];
+    const a = sm(v / 0.42), b = sm((v - 0.5) / 0.42), lift = w => w > 0 && w < 1 ? Math.sin(Math.PI * w) * 6 : 0;
+    // lead foot: from c + d * nw out to c + d * (g + wd - nw + nw)... it lands g + (wd - nw) further out; trail follows by g.
+    const lead = c + d * nw + d * (g + wd - nw) * a, trail = c - d * nw + d * g * b;
+    const ly = 206 - lift(v / 0.42), ty = 206 - lift((v - 0.5) / 0.42), wide = Math.abs(lead - trail) - 2 * nw;
+    const hx = r1(hip(u)), hy = r1(137 + wide / (wd - nw) * 2.4);
+    const [rx, ry, lx, ly2] = d > 0 ? [lead, ly, trail, ty] : [trail, ty, lead, ly];
+    // the arm pump: p runs 1 (lead hand up) to -1 (trail hand up) over each shuffle
+    const p = Math.cos(2 * Math.PI * v), lp = d > 0 ? p : -p;
+    const arm = q => [r1(22 + 6 * q), r1(-132 - 14 * q)], az = q => r1(0.6 + 0.12 * q);
+    const ra = arm(lp), la = arm(-lp).map(x => -x);
+    out.push(Object.assign(ft(hx, hy, r1(rx), r1(lx), r1(ry), r1(ly2), 90, -90), {s: 0.95, h: 180, ra, la, az: [az(lp), az(-lp)]}));
+  }
+  return out;
+}
 const skA = {ax: 140, ay: 140, t: [178, 172], h: 170, ra: [64, 36], at: {rA: [152, 206, 1, 90], lA: [168, 202, -1, 10], lH: [150, 176, 1]}};
 const gv = [ft(92, 128, 100, 84), ft(104, 128, 124, 84), ft(116, 129, 122, 134, 206, 202, 90, -20), ft(132, 128, 148, 130, 206, 204)];
 const GVA = [{ra: [14, 8], la: [-26, -16]}, {ra: [26, 16], la: [-14, -8]}];
@@ -414,8 +444,7 @@ Object.assign(P, {
     k: [Object.assign({ra: [4, 8], la: [-4, 4]}, woStand), woSquat, woOne('r', 'l'), woPlank(166), woPlank(165), woOne('l', 'r'), woSquat, Object.assign({ra: [176, 180], la: [172, 178]}, woStand)]},
   bike: {v: 's', an: ['hip', 100, 124], bg: G.bike, e: 'lin', d: 1.8, sp: 0, pin: {rH: [164, 101, -1], lH: [164, 101, -1]},
     k: [0, 45, 90, 135, 180, 225, 270, 315].map(a => ({t: [150, 146], h: 140, at: {rA: pedal(a).concat(1, 104), lA: pedal(a + 180).concat(1, 104)}}))},
-  shuffle: {v: 'f', nm: true, an: ['hip', 120, 144], d: 1.6, sp: 1,
-    k: [ft(104, 144, 128, 80), ft(120, 144, 154, 80), ft(136, 144, 154, 116), ft(120, 144, 154, 80)].map(k => Object.assign(k, {s: 0.95, h: 180}, READY))},
+  shuffle: {v: 'f', nm: true, an: ['hip', 120, 137], d: 3.2, sp: 0, e: 'lin', k: SHUF()},
   grapevine: {v: 'f', nm: true, an: ['hip', 120, 128], d: 4, sp: 2,
     k: gv.concat([mir(gv[0])], gv.slice(1).map(mir)).map((k, i) => Object.assign(k, GVA[i % 2]))},
   'box-step': {v: 's', an: ['hip', 104, 126], d: 3.2, sp: 2,

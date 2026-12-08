@@ -27,7 +27,7 @@
 (function(){
 'use strict';
 if (window.GGFig3D) return;
-const V = 'c256';   // BLD 1117: fig3d.js bands (one band to a handle, two bands side by side, an anchor post), hands on the mat
+const V = 'c272';   // BLD 1117: fig3d.js bands (one band to a handle, two bands side by side, an anchor post), hands on the mat; BLD 1166 c272: a smooth Lateral Shuffle with the arms pumping
 const BASE = (() => { try { const s = document.currentScript && document.currentScript.src; return s ? new URL('./', s).href : '/shared/fig3d/'; } catch(e){ return '/shared/fig3d/'; } })();
 const ls = {get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }, set(k, v){ try { localStorage.setItem(k, v); } catch(e){} }};
 const mm = q => { try { return !!(window.matchMedia && matchMedia(q).matches); } catch(e){ return false; } };
