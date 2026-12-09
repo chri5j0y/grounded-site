@@ -1,6 +1,7 @@
 /* Grounded Books (GWG BLD 1031): the one place for how to get In the End.
    Paste each link between the quotes when it is ready. While a value is empty, its button stays hidden:
    BOOK_PREORDER_URL  the Stripe Payment Link for a signed hardcover from Chris
+   BOOK_SIGNED_PB_URL the Stripe Payment Link for a signed 6 x 9 paperback ($19.99 plus $5 shipping)
    BOOK_MEMBER_CODE   the Stripe promotion code for the Member price on signed copies (BLD 1033), letters, numbers, or _
                       only. It shows only inside an open Membership (shared/gg-member.js, the Membership card on /home/),
                       never on the Books page. Anyone who reads this file can see it, like any checkout code.
@@ -24,6 +25,9 @@ window.GG_BOOKS = {
   COOKBOOK_BN_URL: '',
   BOOK_PREORDER_URL: 'https://buy.stripe.com/5kQ9ASeUk8Uc2WYbPg7kc05',   // signed hardcover gift edition, pre-orders open December 8, 2026
   BOOK_PRICE: '$44.99',   // BLD 1087 (Chris, November 29, 2026: "1"): the signed hardcover follows the $44.99 hardcover
+  // Chris, December 9, 2026: a signed 6 x 9 paperback from our website ($19.99 plus $5 Media Mail). The block in the Everyday Editions card stays hidden until this link is set.
+  BOOK_SIGNED_PB_URL: '',
+  BOOK_SIGNED_PB_PRICE: '$19.99',
   BOOK_MEMBER_CODE: '',
   BOOKSHOP_URL: '',
   AMAZON_URL: '',
@@ -44,6 +48,14 @@ window.GG_BOOKS = {
     Array.prototype.forEach.call(document.querySelectorAll('[data-gg-book="preorder-card"]'), function (el) { show(el, pre); });
     Array.prototype.forEach.call(document.querySelectorAll('[data-gg-book="arrives"]'), function (el) { show(el, !pre); });
     Array.prototype.forEach.call(document.querySelectorAll('[data-gg-book="price"]'), function (el) { if (C.BOOK_PRICE) el.textContent = C.BOOK_PRICE; });
+    // Chris, December 9, 2026: the signed 6 x 9 paperback block shows once BOOK_SIGNED_PB_URL is set.
+    var spb = ok(C.BOOK_SIGNED_PB_URL);
+    Array.prototype.forEach.call(document.querySelectorAll('[data-gg-book="signed-pb"]'), function (a) {
+      if (spb) { a.href = C.BOOK_SIGNED_PB_URL.trim(); a.target = '_blank'; a.rel = 'noopener'; }
+      show(a, spb);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-gg-book="signed-pb-card"]'), function (el) { show(el, spb); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-gg-book="signed-pb-price"]'), function (el) { if (C.BOOK_SIGNED_PB_PRICE) el.textContent = C.BOOK_SIGNED_PB_PRICE; });
     var any = false;
     [['bookshop', 'BOOKSHOP_URL'], ['amazon', 'AMAZON_URL'], ['bn', 'BN_URL']].forEach(function (s) {
       var on = ok(C[s[1]]); if (on) any = true;
