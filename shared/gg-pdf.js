@@ -474,7 +474,7 @@
      ggReflectionPdf(o, art) returns a PDF Blob: one Letter page to cut in half. The top half is the front: the Grounded
      Stories painting across the top (art.strip, from ggPdfImage), the line from the story, "From the story <title>, by
      Chris Joy", and the month. The bottom half is the back: the practice, why it helps, its steps, the Adapted from line,
-     and growwithgrounded.com/stories. o is the model from GGPrint.reflectionModel. Modeled on ggTakeHomePdf. */
+     and growwithgrounded.com/books (BLD 1170). o is the model from GGPrint.reflectionModel. Modeled on ggTakeHomePdf. */
   function ggReflectionPdf(o, art) {
     art = art || {};
     var PW = 612, PH = 792, MID = 396, X0 = 54, TW = PW - 2 * X0, STRIP = 132;
@@ -509,7 +509,7 @@
       });
       if (o.adapted) { y -= 8; wrap(text(o.adapted), 8 * z, false, TW).forEach(function (l) { y -= 8 * z * 1.35; T(l, X0, y, 'F3', 8 * z, SOFT); }); }
       if (y < 52) fits = false;
-      T(o.site || 'growwithgrounded.com/stories', X0, 30, 'F2', 9, GOLD);
+      T(o.site || 'growwithgrounded.com/books', X0, 30, 'F2', 9, GOLD);
       T(text(o.foot || ''), PW - X0 - width(text(o.foot || ''), 7.5, false), 30, 'F1', 7.5, SOFT);
       return { ops: ops, fits: fits };
     }

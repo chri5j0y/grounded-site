@@ -659,7 +659,7 @@ body.cd-noscroll{overflow:hidden;}
   <p class="lock-notice"><a class="lock-home" href="../index.html">Back to Grow With Grounded</a> &nbsp; <a class="lock-home" href="../privacy.html">Privacy</a> <a class="lock-home" href="../terms.html">Terms</a> <a class="lock-home" href="../accessibility.html">Accessibility</a><br>&copy; 2026 Grow With Grounded LLC. Grow With Grounded&trade; is a trademark of Grow With Grounded LLC. Proprietary and confidential. For Grounded Guides, Staff, and Founders only.</p>
 </section>
 <div id="app" class="hide">
-<nav class="gg-sitenav" aria-label="Grow With Grounded"><a href="../index.html">Home</a><a href="../services.html">Services</a><a href="../tools.html">Resources</a><a href="../stories.html">Stories</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../accessibility.html">Accessibility</a><button type="button" class="gg-lock" data-act="lock">Lock now</button></nav>
+<nav class="gg-sitenav" aria-label="Grow With Grounded"><a href="../index.html">Home</a><a href="../services.html">Services</a><a href="../tools.html">Resources</a><a href="../books.html">Books</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../accessibility.html">Accessibility</a><button type="button" class="gg-lock" data-act="lock">Lock now</button></nav>
   <header class="bar"><div class="bar-in">
     <a class="brand" href="#" data-tab="home" aria-label="Field Guide home"><img class="b-tree b-mark" src="../shared/marks/fieldguide.svg" alt="" width="40" height="40"><span class="b-gwg">Grow With Grounded<span class="tm" aria-hidden="true">&trade;</span></span><span class="b-sep">/</span><span class="b-name">Field Guide<sup>&trade;</sup></span></a>
     <button class="bar-btn fg-theme" type="button" aria-label="Switch to dark mode"></button>
@@ -674,18 +674,18 @@ body.cd-noscroll{overflow:hidden;}
 <script src="../shared/gg-app.js?v=c257"></script>
 <script src="../shared/gg-backup.js?v=c140"></script>
 <script src="../shared/gg-filelock.js?v=b766"></script>
-<script src="../shared/gg-pdf.js?v=c242"></script>
+<script src="../shared/gg-pdf.js?v=c278"></script>
 <script src="../shared/gg-bridge.js?v=b782"></script>
 <script src="../read.js?v=c030"></script>
-<script src="../shared/gg-sources.js?v=c258"></script>
-<script src="../shared/gg-learn.js?v=c274"></script>
+<script src="../shared/gg-sources.js?v=c278"></script>
+<script src="../shared/gg-learn.js?v=c278"></script>
 <script src="../shared/gg-parts.js?v=c212"></script>
-<script src="../shared/gg-print.js?v=c242"></script>
+<script src="../shared/gg-print.js?v=c278"></script>
 <script src="../shared/grove-scene.js?v=b929"></script>
 <script src="../shared/gg-grove-row.js?v=b907"></script>
 <script src="qr.js?v=b862"></script>
 <script src="share.js?v=c242"></script>
-<script src="share-studio.js?v=c211"></script>
+<script src="share-studio.js?v=c278"></script>
 <script src="../shared/gg-listen.js?v=b817"></script>
 <script src="../shared/gg-readings.js?v=c271"></script>
 <script src="ceremonies.js?v=b890"></script>
@@ -702,8 +702,8 @@ body.cd-noscroll{overflow:hidden;}
 <script src="member-acct.js?v=b950"></script>
 <script src="../shared/gg-live.js?v=c184"></script>
 <script src="live-fg.js?v=c184"></script>
-<script src="../shared/gg-stories.js?v=c274"></script>
-<script src="vault.js?v=c258"></script>
+<script src="../shared/gg-stories.js?v=c278"></script>
+<script src="vault.js?v=c278"></script>
 <script src="offline.js?v=b798"></script>
 <script>
 // Load the code and library files fresh every time, so an upload from the Access manager is picked up right away.
@@ -812,13 +812,9 @@ async function openLevels(tier, keys){
 function useLevels(o){ KEYS = o.keys; LIB = o.staff; FLD = o.guide; FDR = o.founderLib; fgStoriesKey(); }
 // Grounded Stories opens in full on a device where a Guide, Staff, or Founder code is in use (BLD 784).
 function fgStoriesKey(){ try { const k = (FDR && FDR.storyVault && FDR.storyVault.key && FDR.storyVault.key.key) || (FLD && FLD.storiesKey && FLD.storiesKey.key); if (k && window.GGStories && GGStories.remember) GGStories.remember(k); } catch (e) {} }
-// Open Grounded Stories (BLD 786): on iPhone a Home Screen Field Guide keeps its own storage, apart from Safari. The button
-// opens stories.html in the browser with the stories key in the URL fragment only (#k=, base64url), which never reaches a
-// server; the stories page keeps the key on that browser and clears the fragment at once. The key goes into the link only
-// at the tap, and the link goes back to plain right after.
-function fgStoriesHref(){ try { const k = (FDR && FDR.storyVault && FDR.storyVault.key && FDR.storyVault.key.key) || (FLD && FLD.storiesKey && FLD.storiesKey.key); return '../stories.html' + (k ? '#k=' + String(k).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '') : ''); } catch (e) { return '../stories.html'; } }
-function fgStoriesCard(){ return `<div class="card spread fg-stories" style="border-left:4px solid var(--gold)"><div><b>Grounded Stories</b> <span class="muted">Every story open to you in full. They open in your browser and stay open there.</span></div><a class="btn btn-gold btn-sm" href="../stories.html" target="_blank" rel="noopener" data-fgstories="1">Open Grounded Stories</a></div>`; }
-document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[data-fgstories]'); if (!a) return; a.href = fgStoriesHref(); setTimeout(() => { a.href = '../stories.html'; }, 0); }, true);
+// BLD 1170: Grounded Stories is retired (the public stories live on the Books page), so the Field Guide no longer shows
+// an Open Grounded Stories card. Every story stays in the Story Vault (Founder tab), which plays each one whole.
+function fgStoriesCard(){ return ''; }
 function codeEnded(){
   if (!CODEID || CODEID === 'legacy') return false;
   const e = CODES.codes.find(x => x.id === CODEID);
@@ -1031,7 +1027,7 @@ async function handleLock(mode){
     }
   } catch(e){
     // A Supporter code opens Grounded Stories only (BLD 785): say so kindly and point the way.
-    if ((mode === 'access' || mode === 'renew') && !(e && e.message === 'ended') && await fgStoriesCode(($('#l1') || {}).value || '')){ m.innerHTML = 'That code opens Grounded Stories. <a href="../stories.html">Open Grounded Stories</a> and enter it there.'; return; }
+    if ((mode === 'access' || mode === 'renew') && !(e && e.message === 'ended') && await fgStoriesCode(($('#l1') || {}).value || '')){ m.innerHTML = 'That code opens In the End, the Audiobook. <a href="../in-the-end-listen.html">Open the Audiobook</a> and enter it there.'; return; }
     m.textContent = e && e.message === 'ended' ? 'That access code has ended. Reach out for a new one.' : (mode !== 'create') ? "That access code didn't work. Check with a Founder." : 'Something went wrong. Please try again.';
   }
 }
@@ -1268,7 +1264,7 @@ if (window.GGCli) GGCli.init({data: () => DATA, lib: () => LIB, tier: () => TIER
 // holds (DATA.health) in its own locked store, untouched; nothing is deleted. Bring Your Tending Over (Settings) carries them
 // over once: it loads the engine (/shared/tend/health.js) for that moment only and runs the same tested Move My Plan merge
 // (newest entry wins, removed entries stay removed), with the keys to this device's libraries for the plan's own refresh.
-const TEND_JS = '/shared/tend/health.js?v=c272';
+const TEND_JS = '/shared/tend/health.js?v=c278';
 const TC = {busy: false};
 function fgLoadJs(src){ return new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = src; sc.onload = () => res(); sc.onerror = () => rej(new Error(src)); document.head.appendChild(sc); }); }
 async function fgTendEngine(){
@@ -2151,7 +2147,7 @@ async function accAddStories(id){
   if (!sv || !e || !FDR || !accKey()) return;
   const w = await accWrap(sv.code); if (!w) return;
   accStore().codes.push(Object.assign({id, level: fgTier(e.tier), label: sv.label || e.label || '', made: e.made || today()}, e.ends ? {ends: e.ends} : {}, w));
-  await persist(); await fdrKeep(); render(); toast('It opens Grounded Stories once data.js is uploaded.');
+  await persist(); await fdrKeep(); render(); toast('Saved. Its wrap rides in the next data.js.');
 }
 // Make Codes for an Organization: one personal code for each person, a few at a time.
 async function accMakeOrg(){
@@ -2213,8 +2209,8 @@ function accOrgLines(o){
 const accOrgSteps = o => (o.level === 'member' || o.level === 'household')
   ? ['Each person has their own code. Keep it private, just for you.', 'Enter your code once in The Grounded Way: growwithgrounded.com/home, then Me, then Membership, then I Have a Code. Membership opens on that device for every profile on it.'].concat(o.seats ? ['Guide seats: enter the Guide code once on the Field Guide (growwithgrounded.com/field-guide), then make your own passcode.'] : [])
   : o.level === 'supporter'
-  ? ['Each person has their own code. Keep it private, just for you.', 'Enter your code once on Grounded Stories: growwithgrounded.com/stories. Every story opens on that device.']
-  : ['Each person has their own code. Keep it private, just for you.', 'Enter your code once on the Field Guide (growwithgrounded.com/field-guide) or on Grounded Stories (growwithgrounded.com/stories).', 'On the Field Guide, you then make your own passcode, and that device is ready for you.'];
+  ? ['Each person has their own code. Keep it private, just for you.', 'Enter your code once on In the End, the Audiobook: growwithgrounded.com/in-the-end-listen.html. The book opens on that device.']
+  : ['Each person has their own code. Keep it private, just for you.', 'Enter your code once on the Field Guide (growwithgrounded.com/field-guide).', 'On the Field Guide, you then make your own passcode, and that device is ready for you.'];
 function accOrgText(o){
   const L = accOrgLines(o);
   return [o.name, LEVEL_NAME[o.level] + ' codes, made ' + nice(o.made), ''].concat(L.map(x => x.name + ': ' + (x.code || 'shown on the device that made it')), [''], accOrgSteps(o)).join('\n');
@@ -2259,7 +2255,7 @@ function accView(){
   const orgShowH = oShow ? (() => { const L = accOrgLines(oShow), miss = L.filter(x => !x.code).length;
     return `<div class="card" id="acc-orgshow" style="border-left:4px solid var(--gold)"><div class="eyebrow">${esc(LEVEL_NAME[oShow.level])} codes</div><h3>${esc(oShow.name)}</h3>
     <div style="margin-top:8px">${L.map(x => `<div class="list-row"><div class="lr-main"><b>${esc(x.name)}</b></div><span class="acc-code">${esc(x.code || 'On the device that made it')}</span></div>`).join('')}</div>
-    <p class="muted" style="margin-top:10px">${miss ? 'Codes made on another Founder device show there. ' : ''}Share the list privately with the organization. ${oShow.level === 'supporter' ? 'Each person enters their code once on Grounded Stories.' : 'Each person enters their code once on the Field Guide or on Grounded Stories.'} The codes open once the files in Ready to Upload are on the site.</p>
+    <p class="muted" style="margin-top:10px">${miss ? 'Codes made on another Founder device show there. ' : ''}Share the list privately with the organization. ${oShow.level === 'supporter' ? 'Each person enters their code once on In the End, the Audiobook.' : 'Each person enters their code once on the Field Guide.'} The codes open once the files in Ready to Upload are on the site.</p>
     <div class="row" style="margin-top:10px"><button class="btn btn-gold btn-sm" data-act="acc-org-copy" data-v="${esc(oShow.id)}">${icon('copy')} Copy the List</button><button class="btn btn-line btn-sm" data-act="acc-org-print" data-v="${esc(oShow.id)}">Print the List</button><button class="btn btn-line btn-sm" data-act="acc-org-hide">Done</button></div></div>`; })() : '';
   const legacyLive = BOX.staff && BOX.staff.salt && !(DATA.founder.draft && DATA.founder.draft.libs.staff);
   const due = accStoriesDue();
@@ -2358,7 +2354,7 @@ function vFounder(){
     + (hwUp ? `<div class="list-row"><div class="lr-main"><b>lib-heartwood.js</b><br><small class="muted">Into the heartwood folder. Sealed ${esc(nice(hwUp.made))} in Seal Heartwood; it waits here while this page stays open.</small></div><button class="btn btn-line btn-sm" data-act="fdr-hwdl">Download</button></div>` : '');
   const head = `<div class="page-head"><div class="eyebrow">Founder &middot; Chris and Kayti only</div><h1>Access and the business side</h1><p>Make and end access codes, and keep the private side of Grounded in one place.</p></div>`;
   const shownH = `  ${shown ? `<div class="card" style="border-left:4px solid var(--gold)"><div class="eyebrow">${esc(LEVEL_NAME[shown.kind] || '')} code</div><h3>${esc(shown.label)}</h3><p class="codeshow">${esc(shown.code)}</p>
-    <p class="muted">Share it privately. It's kept in this device's encrypted records, so you can find it again here. ${shown.tier === 'supporter' ? 'It opens Grounded Stories once data.js is uploaded into the stories folder.' : (live.has(shown.id) ? 'It opens the Field Guide now' : 'It opens the Field Guide once codes.js is uploaded') + (accKey() ? ', and Grounded Stories once data.js is uploaded into the stories folder.' : '.')}</p>
+    <p class="muted">Share it privately. It's kept in this device's encrypted records, so you can find it again here. ${shown.tier === 'supporter' ? 'It opens In the End, the Audiobook, once data.js is uploaded into the stories folder.' : (live.has(shown.id) ? 'It opens the Field Guide now' : 'It opens the Field Guide once codes.js is uploaded') + '.'}</p>
     <div class="row" style="margin-top:10px"><button class="btn btn-gold btn-sm" data-act="copy" data-v="${esc(shown.code)}">${icon('copy')} Copy code</button><button class="btn btn-line btn-sm" data-act="fdr-hide">Done</button></div></div>` : ''}`;
   const setupH = `  ${!k.staff ? `<div class="card" style="border-left:4px solid var(--danger)"><h3>Open Staff on this device</h3><p class="muted">Type the Staff code once (the Field Guide code from before levels). Then tap Finish Setup, so every Founder device opens everything from now on.</p>
     <label class="f" for="fdr-sc">Staff code</label><input type="password" id="fdr-sc" autocomplete="off" autocapitalize="none" spellcheck="false" style="max-width:320px">
@@ -3024,7 +3020,7 @@ function certAct(a, v){
   return false;
 }
 // Certificates, guide posters, and flyers (shared/gg-print.js), loaded the first time one is asked for.
-function fgPrint(){ return new Promise(ok => { if (window.GGPrint) return ok(); const s = document.createElement('script'); s.src = '../shared/gg-print.js?v=c242'; s.onload = s.onerror = () => ok(); document.head.appendChild(s); }); }
+function fgPrint(){ return new Promise(ok => { if (window.GGPrint) return ok(); const s = document.createElement('script'); s.src = '../shared/gg-print.js?v=c278'; s.onload = s.onerror = () => ok(); document.head.appendChild(s); }); }
 // The certificate and two posters for a finished Guide training. tree: maple, aspen, pine, birch, oak, sequoia, willow.
 // GWG BLD 797: printed through the Certificates list, in the Certified Grounded Guide wording.
 function fgGuideCert(tree, st, signed, M, guide){

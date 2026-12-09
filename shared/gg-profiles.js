@@ -1661,7 +1661,6 @@
       if (p.age !== 'maple' && p.age !== 'aspen') html += link('/home/#grow', 'My Growth Plan');
       if (v.willow && v.willow.started) html += link('/willow/', 'My tree in Willow');
       helping().map(getP).filter(Boolean).forEach(function (q) { var sq = seqHelp(q.id), bh = birchHelp(q.id), oh = oakHelp(q.id); if (sq || bh || oh) html += link('/home/', 'Helping ' + esc(q.name)); if ((!sq && !bh && !oh) || (open[q.id].data.willow && open[q.id].data.willow.started)) html += link('/willow/#for=' + q.id, (q.shared && q.shared.remembered ? 'Remembering ' : 'Caring for ') + esc(q.name) + ' in Willow'); });
-      html += link('/stories.html#saved', 'Saved Stories' + (nSaved ? ' (' + nSaved + ')' : ''));
       html += item('manage', isAcct(p) ? 'Your Tree' : 'Manage My Profile');   // BLD 1075: an account's tree is part of My Account
       var kids = Object.keys(open).filter(function (k) { return k !== p.id; }).map(getP).filter(function (k) { return k && k.age !== 'adult'; });
       if (kids.length) { html += '<div class="ggp-h">Kids you care for</div>' + kids.map(function (k) { return item('as', av(k.avatar, k.name, 28) + '<span>Switch to ' + esc(k.name) + '</span>', ' data-id="' + k.id + '"'); }).join(''); }
@@ -1784,7 +1783,7 @@
     else { chips.push(['/home/#checkin', 'Take ' + (/^[AEIOU]/.test(ta.tool) ? 'an ' : 'a ') + ta.tool + ' check-in']); }
     if (v.willow && v.willow.started) chips.push(['/willow/', 'My tree in Willow']);
     helping().map(getP).filter(Boolean).forEach(function (q) { if (seqHelp(q.id) || birchHelp(q.id) || oakHelp(q.id)) chips.push(['/home/', 'Helping ' + q.name]); else chips.push(['/willow/#for=' + q.id, (q.shared && q.shared.remembered ? 'Remembering ' : 'Caring for ') + q.name]); });
-    var ns = Object.keys((v.stories || {}).saved || {}).length; if (ns) chips.push(['/stories.html#saved', ns + ' saved ' + (ns === 1 ? 'story' : 'stories')]);
+    var ns = Object.keys((v.stories || {}).saved || {}).length; /* BLD 1170: Grounded Stories is retired, so no Saved Stories chip */ void ns;
     var html = '<div><h2>Welcome back, ' + esc(p.name) + '.</h2><div class="ggp-chips">' + chips.map(function (c) { return '<a class="ggp-chip" href="' + HOME + c[0] + '">' + esc(c[1]) + '</a>'; }).join('') + '</div></div>';
     if (!box) { box = document.createElement('section'); box.id = 'ggp-welcome'; box.className = 'ggp-welcome'; box.setAttribute('aria-label', 'Welcome back'); document.querySelector('.hero').insertAdjacentElement('afterend', box); }
     box.innerHTML = html;

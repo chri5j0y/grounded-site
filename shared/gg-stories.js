@@ -82,6 +82,20 @@
    The book leads (BLD 1118): every In the End story on this page carries the book's title, subtitle, words, and painting.
    Love and Prayer keep their short slugs under their book titles (SLUG_KEEP); a story renamed for the book answers at
    its old address too (SLUG_AS: One Wish is David, Total Bliss is Jane, Please Help My Dad Die is Free to Go).
+   Grounded Stories is retired (BLD 1170, Chris, December 8, 2026: "the only stories we should have up are Grounded in
+   Coffee and The Atypical Atheist", then "1"): stories.html and stories/ only send visitors on to the Books page, where
+   GGStories.mountBooks() draws the public stories (#stories on books.html, each card #story-<slug>) with Watch and Read.
+   PUBLIC is the allow list: only those stories, Posted and Open to Everyone, are ever sealed into data.js (whole, in plain
+   words), and the page shows nothing else even if an older data.js carries more. The book stories, In the Beginning, Early
+   Previews, the Story Behind the Story, letters, and cards stay in the Story Vault (Founder library) and on the saved branch
+   claude/bld1169-stories (their storybooks); a reseal can never post them again. data.js keeps the code wraps, because
+   In the End, the Audiobook (in-the-end-listen.html) opens with them.
+   FEATURED_STORIES (BLD 1170, Chris: "Maybe just share them here and there, just for a short time"): to post a saved story
+   on the Books page for a while, add {slug: 'drift-away', until: '2026-12-31'} (the last day it shows, the visitor's own
+   date; leave until out to keep it up). The seal then writes that story whole while it is listed and current, and the
+   Books page shows it after the two open stories until the day after until. A Claude build adds the story's plain words to
+   data.js and its storybook paintings (shared/stories/sb/<slug>/, SB below, from branch claude/bld1169-stories), and
+   takes them out again once the date has passed (grounded-handoff.md, BLD 1170).
    ===================================================================== */
 (function (root) {
   'use strict';
@@ -110,6 +124,13 @@
   // Everyone but outside TASTE (In the Beginning) shows its preview to visitors and stays whole for anyone with a code,
   // from its plain words and its public clips. A story in TASTE seals whole even with the Book Sampler mark.
   var TASTE = ['grounded-in-coffee', 'the-atypical-atheist'];
+  // BLD 1170: the only stories public on the site (the Books page), and the short-term ones (see the note at the top).
+  var PUBLIC = TASTE.slice();
+  var FEATURED_STORIES = []; // for example {slug: 'drift-away', until: '2026-12-31'}; empty means only PUBLIC shows
+  function today() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function featuredNow() { var t = today(); return FEATURED_STORIES.filter(function (f) { return f && f.slug && (!f.until || String(f.until) >= t); }).map(function (f) { return String(f.slug); }); }
+  function allowedSlug(sl) { return PUBLIC.indexOf(sl) >= 0 || featuredNow().indexOf(sl) >= 0; }
+  function allowed(s) { return !!s && (allowedSlug(s.slug || storySlug(s.title)) || allowedSlug(storySlug(s.title))); }
   // BLD 1118 (Chris, December 1, 2026: "The book leads the way now"): the book's titles. A long book title keeps the
   // story's short slug, so its address and painting stay; an old slug opens the story under its book title.
   var SLUG_KEEP = { 'love-a-connection-words-could-never-carry': 'love', 'prayer-a-language-dementia-cannot-touch': 'prayer' };
@@ -118,8 +139,8 @@
   var BOOK_URL = '/books.html', SAMPLE_WORDS = 250, SAMPLE_PARAS = 3;
   var BOOK_LINE = 'Read the rest in In the End.';
   function inBook(s) { return !!s && (!!s.book || IN_BOOK.indexOf(s.slug || storySlug(s.title)) >= 0); }
-  function sampled(s) { return inBook(s) && TASTE.indexOf(s.slug || storySlug(s.title)) < 0 && !isV(s.id); }
-  function taste(s) { return !!s && TASTE.indexOf(s.slug || storySlug(s.title)) >= 0; }
+  function sampled(s) { return inBook(s) && !taste(s) && !isV(s.id); }
+  function taste(s) { return allowed(s); }
   // BLD 1116: the plain words of an open story; whole for everyone when it is a taste, for a code holder otherwise.
   function plain(s) { return !!(s && s.open && s.full && s.full.length); }
   function wholeFor(s) { return plain(s) && (taste(s) || unlocked()); }
@@ -320,11 +341,13 @@
     var list = [], locked = {}, slugs = {}, n = 0;
     (stories || []).forEach(function (s) {
       if (!s || (s.status !== 'posted' && s.status !== 'early')) return;
+      // BLD 1170: only the public stories (PUBLIC, and FEATURED_STORIES while current), Posted and Open to Everyone, are sealed.
+      if (s.status !== 'posted' || !s.open || !allowedSlug(storySlug(s.title))) return;
       var paras = (s.paras || []).map(function (p) { return String(p).replace(/\s+/g, ' ').trim(); }).filter(Boolean);
       if (!paras.length) return;
       var open = !!s.open && s.status === 'posted', pv = previewCut(paras, s.preview);
       // BLD 1033: Book Sampler, only the opening is written (never open, nothing locked but the Story Behind the Story).
-      var bk = s.bookSampler === true && TASTE.indexOf(slug(s.title)) < 0, sn = Math.min(5, Math.max(1, Math.round(+s.samplerParas) || SAMPLE_PARAS));
+      var bk = s.bookSampler === true && !allowedSlug(storySlug(s.title)), sn = Math.min(5, Math.max(1, Math.round(+s.samplerParas) || SAMPLE_PARAS));
       if (bk) { open = false; pv = { paras: openingOf(pv.paras.length ? pv.paras : paras, sn), cut: pv.cut }; }
       var sl = storySlug(s.title); if (slugs[sl]) sl += '-' + s.id; slugs[sl] = 1;
       var e = { id: String(s.id), slug: sl, title: String(s.title || ''), sub: String(s.sub || ''), col: colName(s.col), status: s.status, open: open,
@@ -339,11 +362,11 @@
       if (bk) { /* the opening only, in preview */ } else if (open) e.full = paras; else { locked[e.id] = paras; n++; }
       // The Story Behind the Story (BLD 787): Chris's own note, sealed for members on every Posted and Early Preview story.
       var note = (Array.isArray(s.behind) ? s.behind : []).map(function (p) { return String(p).replace(/\s+/g, ' ').trim(); }).filter(Boolean);
-      if (note.length) { locked['b:' + e.id] = note; n++; }
+      // BLD 1170: the Story Behind the Story (note) stays in the Story Vault, never sealed into data.js.
       list.push(e);
     });
     // The Monthly Letter and Reflection Cards (BLD 787): titles for everyone, words for members. Only Posted ones ride.
-    var X = extras || null, letters = [], cards = [];
+    var X = null, letters = [], cards = []; // BLD 1170: letters and cards stay in the Story Vault (extras is ignored)
     if (X) {
       (X.letters || []).forEach(function (l) {
         if (!l || l.status !== 'posted' || !l.id) return;
@@ -373,13 +396,18 @@
       data.wraps = W;
       var json = JSON.stringify(data).replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
       return '/* Grounded Stories (stories/data.js), sealed ' + made + ' by the Story Vault. Made by shared/gg-stories.js GGStories.seal; upload as it is.\n'
-        + '   Stories past their preview are locked; a code from the Access list opens them. */\nwindow.GG_STORIES = ' + json + ';\n';
+        + '   BLD 1170: only the stories open on the Books page (PUBLIC, FEATURED_STORIES), whole; the code wraps open In the End, the Audiobook. */\nwindow.GG_STORIES = ' + json + ';\n';
     });
   }
 
   /* ---------------- the page runtime ---------------- */
   var KEY = null, OPENED = null; // the raw key (base64) and the unlocked paragraphs {id: [...]} on this device
-  function data() { var d = root.GG_STORIES; return d && Array.isArray(d.list) ? d : null; }
+  // BLD 1170: the page reads only the public stories, whatever an older data.js carries.
+  function data() {
+    var d = root.GG_STORIES; if (!d || !Array.isArray(d.list)) return null;
+    if (!d._pub) { d.list = d.list.filter(function (s) { return s && s.status === 'posted' && s.open && s.full && s.full.length && allowed(s); }); d._pub = 1; }
+    return d;
+  }
   function lsGet() { try { return root.localStorage.getItem(LS) || ''; } catch (e) { return ''; } }
   function lsSet(v) { try { if (v) root.localStorage.setItem(LS, v); else root.localStorage.removeItem(LS); } catch (e) {} }
   function openLock(rawB64) {
@@ -440,7 +468,8 @@
      story with no entry (or a paragraph that no longer matches) simply keeps the painting it has. The Story Behind the Story
      and the Monthly Letter keep their plain pages. Made by patches/bld1169/map1169.py and sbmap1169.py in grounded-workshop. */
   var SB = {
-    s007: ['grounded-in-coffee', '122jq0r l9w3kg 1qa16ey i3npr4 a9r3zf']
+    s007: ['grounded-in-coffee', '122jq0r l9w3kg 1qa16ey i3npr4 a9r3zf'],
+    s017: ['the-atypical-atheist', 'kqoy2a 12ifur2 1wtrjqq 9sd3l1'] // BLD 1170, from branch claude/bld1169-stories (the other storybooks stay saved there)
   };
   function sbKey(p) {
     var w = String(p || '').toLowerCase().replace(/[\u2019']/g, '').match(/[a-z0-9]+/g) || [], s = w.slice(0, 4).join(' '), h = 0x811c9dc5;
@@ -456,7 +485,7 @@
   // o (BLD 787) plays another piece the same way: {paras, opening, eyebrow, id, sub} for the Story Behind the Story and the Monthly Letter.
   function lesson(s, mode, o) {
     o = o || {};
-    var P = o.paras || (mode === 'preview' ? (sampled(s) ? sampler(s) : s.preview || []) : paras(s.id)), scenes = [], cur = [], size = 0, eb = o.eyebrow || 'Grounded Stories';
+    var P = o.paras || (mode === 'preview' ? (sampled(s) ? sampler(s) : s.preview || []) : paras(s.id)), scenes = [], cur = [], size = 0, eb = o.eyebrow || (BOOKS ? 'A True Story' : 'Grounded Stories');
     scenes.push({ k: 'title', hero: 'page-stories', heroNarrow: 'page-stories-narrow', eyebrow: eb, h: s.title, sub: o.sub != null ? o.sub : (s.sub || ''), beats: [o.opening || LINES.opening], hold: 1 });
     var PZ = o.paras ? null : pausesOf(s.pz || s.pause), curZ = [];
     // BLD 1169: the painting on screen as each page opens (sbOn), and the one each paragraph on the page starts (curB)
@@ -562,7 +591,8 @@
   var BOOK = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg>';
   var SHARE = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="M8 8l4-4 4 4"/><path d="M5 12v6.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V12"/></svg>';
   var ROOT = (function () { try { var s = root.document && document.currentScript && document.currentScript.src; if (s) return new URL('..', s).href.replace(/\/$/, ''); } catch (e) {} return root.location ? location.origin : ''; })();
-  var READ_JS = '/read.js?v=c030', LEARN_JS = '/shared/gg-learn.js?v=c274';
+  var READ_JS = '/read.js?v=c030', LEARN_JS = '/shared/gg-learn.js?v=c278';
+  var BOOKS = false; // BLD 1170: true on the Books page (mountBooks)
   function need(src, test) { return new Promise(function (ok) { if (test()) return ok(); var s = document.createElement('script'); s.src = ROOT + src; s.onload = s.onerror = function () { ok(); }; document.head.appendChild(s); }); }
   function css() { if (document.getElementById('gs-css')) return; var s = document.createElement('style'); s.id = 'gs-css'; s.textContent = CSS; document.head.appendChild(s); }
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -742,7 +772,7 @@
       } else cEl.innerHTML = invite('A printable card each month for members', 'A line from a Grounded Story and a practice to carry it into your week. Become a Member to receive your member code.', Cs.map(function (c) { return monthLabel(c.month) + ': ' + c.title; }));
     }
   }
-  var PRINT_JS = '/shared/gg-print.js?v=c242', SOURCES_JS = '/shared/gg-sources.js?v=c258';
+  var PRINT_JS = '/shared/gg-print.js?v=c278', SOURCES_JS = '/shared/gg-sources.js?v=c278';
   function warmPrint() { return need(SOURCES_JS, function () { return !!root.GGSources; }).then(function () { return need(PRINT_JS, function () { return !!root.GGPrint; }); }); }
   function cardModel(id) { var c = cardOf(id), t = ((data() || {}).cards || []).filter(function (x) { return x.id === id; })[0]; if (!c || !t) return null; return { month: t.month, line: c.line, story: c.story, practice: c.practice }; }
   function cardAct(g, id, btn) {
@@ -758,7 +788,7 @@
     if (root.GGPrint) go(); else warmPrint().then(go);
   }
   // BLD 832: share a story by its own address (stories/<slug>.html, which carries the story's own preview picture).
-  function shareUrl(s) { return 'https://growwithgrounded.com/stories/' + s.slug + '.html'; }
+  function shareUrl(s) { return 'https://growwithgrounded.com/books.html#story-' + s.slug; } // BLD 1170
   function shareStory(id, msg) {
     var s = (id && typeof id === 'object') ? id : story(id); if (!s || s.kind || !s.slug) return;
     var url = shareUrl(s), say = function (h) { if (msg) msg.innerHTML = h; };
@@ -812,7 +842,7 @@
     // A member on a story with a note: the closing card leads with the Story Behind the Story.
     var note = whole && noteOf(s.id);
     if (whole) return { eyebrow: 'Thank You for Listening', h: s.title, sub: 'A story by Chris Joy.', say: LINES.thanks, ok: true,
-      buttons: [].concat(note ? [['note', 'The Story Behind the Story', 'pri']] : [], [], [['read', 'Read the Story', note ? '' : 'pri'], ['again', 'Watch Again', ''], ['home', 'Back to Stories', 'quiet']]) };
+      buttons: [].concat(note ? [['note', 'The Story Behind the Story', 'pri']] : [], [], [['read', 'Read the Story', note ? '' : 'pri'], ['again', 'Watch Again', ''], ['home', BOOKS && !(OV && OV.vault) ? 'Back to Books' : 'Back to Stories', 'quiet']]) };
     if (sampled(s)) return { eyebrow: 'From the Book', h: BOOK_LINE, sub: 'This story is one of forty in our book.', say: LINES.thanks, ok: true,
       buttons: [['book', 'Read the Rest in In the End', 'pri', BOOK_URL], ['read', 'Read the Opening', ''], ['again', 'Watch Again', ''], ['home', 'Back to Stories', 'quiet']] };
     return { eyebrow: 'Grounded Stories', h: LINES.members, sub: 'Enter your member code to keep listening.', say: LINES.members, ok: false,
@@ -826,7 +856,7 @@
     if (OV.ctl) try { OV.ctl.stop(); } catch (e) {}
     var host = $('.gs-watch', OV.root);
     var cfg = { app: 'site', lesson: L, track: { id: 'grounded-stories', kind: 'support', title: 'Grounded Stories', lessons: [L] }, done: {}, at: at || 0, accent: '#8B5E1A',
-      mark: { name: 'Grounded Stories' }, mood: 'calm', ending: endingFor(s, whole),
+      mark: { name: BOOKS && !OV.vault ? 'Grow With Grounded' : 'Grounded Stories' }, mood: 'calm', ending: endingFor(s, whole),
       onAt: function (i) { if (OV) OV.at = i; },
       onEnd: function (id) {
         if (id === 'home') close();
@@ -910,10 +940,10 @@
       var el = document.createElement('div');
       el.className = 'ggl ggl-app gs-ov'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Grounded Stories: ' + s.title);
       el.style.setProperty('--ggl-acc', '#8B5E1A'); el.style.setProperty('--ggl-bar', '#2E2118'); el.style.setProperty('--ggl-lite', '#E8C98E');
-      el.innerHTML = '<div class="ggl-top"><img src="' + ROOT + '/favicon.svg" alt=""><b>Grounded Stories</b><button type="button" class="ggl-x" data-gs="close">' + (vk ? 'Back to the Story Vault' : 'Back to Stories') + '</button></div>'
-        + '<div class="ggl-in"><div class="gs-ban' + (imgTag(s, 'gs-ban-pic') ? ' gs-ban-img' : '') + '">' + imgTag(s, 'gs-ban-pic') + '<div class="gs-ban-t"><div class="ggl-eb">' + (s.kind === 'letter' ? 'The Monthly Letter' : s.status === 'early' ? 'Early Preview' : 'Grounded Stories') + '</div><h2 class="gs-rh" tabindex="-1">' + esc(s.title) + '</h2></div></div>'
+      el.innerHTML = '<div class="ggl-top"><img src="' + ROOT + '/favicon.svg" alt=""><b>' + (BOOKS && !vk ? 'Stories' : 'Grounded Stories') + '</b><button type="button" class="ggl-x" data-gs="close">' + (vk ? 'Back to the Story Vault' : BOOKS ? 'Back to Books' : 'Back to Stories') + '</button></div>'
+        + '<div class="ggl-in"><div class="gs-ban' + (imgTag(s, 'gs-ban-pic') ? ' gs-ban-img' : '') + '">' + imgTag(s, 'gs-ban-pic') + '<div class="gs-ban-t"><div class="ggl-eb">' + (s.kind === 'letter' ? 'The Monthly Letter' : s.status === 'early' ? 'Early Preview' : BOOKS && !vk ? 'A True Story' : 'Grounded Stories') + '</div><h2 class="gs-rh" tabindex="-1">' + esc(s.title) + '</h2></div></div>'
         + '<p class="ggl-muted">' + (s.sub ? esc(s.sub) + (/[.!?]["'\u201d\u2019)]*$/.test(s.sub) ? ' ' : '. ') : '') + 'About ' + esc(String(s.mins)) + (s.mins === 1 ? ' minute' : ' minutes') + (s.kind || full(s.id) ? '.' : ' in full.') + '</p>'
-        + '<div class="gs-tabs" role="group" aria-label="Watch or read"><button type="button" data-v="watch" aria-pressed="true">Watch</button><button type="button" data-v="read" aria-pressed="false">Read</button>' + (s.kind || vk ? '' : '<button type="button" class="gs-sharebtn" data-gs="share">' + SHARE + 'Share</button>') + '</div><p class="gs-smsg" role="status" aria-live="polite"></p>'
+        + '<div class="gs-tabs" role="group" aria-label="Watch or read"><button type="button" data-v="watch" aria-pressed="true">Watch</button><button type="button" data-v="read" aria-pressed="false">Read</button>' + (s.kind || vk || BOOKS ? '' : '<button type="button" class="gs-sharebtn" data-gs="share">' + SHARE + 'Share</button>') + '</div><p class="gs-smsg" role="status" aria-live="polite"></p>'
         + '<div class="gs-watch"></div><div class="gs-rdv" hidden></div><div class="gs-codewrap" hidden></div>'
         + '' + '</div>';
       document.body.appendChild(el);
@@ -968,7 +998,43 @@
     restore().then(function () { render(); fromHash(); });
   }
 
+  // BLD 1170: the Books page (books.html #stories): the public stories as cards with Watch and Read, nothing else.
+  // The host is #gs-books; its section hides itself when no story is there. A card is #story-<slug>, so
+  // books.html#story-grounded-in-coffee scrolls to it, books.html#grounded-in-coffee plays it, #read=<slug> reads it.
+  function bookCard(s) {
+    var L = LOOK[s.slug] || LOOK[storySlug(s.title)] || ['', ''];
+    return '<article class="card gs-card gs-bcard" id="story-' + esc(s.slug) + '">' + imgTag(s, 'gs-img')
+      + '<div class="gs-meta"><span class="gs-tag">A True Story</span><span>' + esc(String(s.mins)) + ' min</span></div>'
+      + '<h3>' + esc(s.title) + '</h3>' + (s.sub ? '<p class="story-sub">' + esc(s.sub) + '</p>' : '')
+      + (L[1] && slug(L[1]) !== slug(s.sub) ? '<p class="story-quote">&ldquo;' + esc(L[1]) + '&rdquo;</p>' : '')
+      + '<div class="card-actions"><button type="button" class="btn btn-primary" data-gs="watch" data-id="' + esc(s.id) + '" aria-label="Watch ' + esc(s.title) + '">' + PLAY + 'Watch</button>'
+      + '<button type="button" class="btn btn-secondary" data-gs="read" data-id="' + esc(s.id) + '" aria-label="Read ' + esc(s.title) + '">' + BOOK + 'Read</button></div></article>';
+  }
+  function booksList() {
+    var d = data(); if (!d) return [];
+    var order = PUBLIC.concat(featuredNow()), at = function (s) { var i = order.indexOf(s.slug); return i < 0 ? 99 : i; };
+    return d.list.slice().sort(function (a, b) { return at(a) - at(b); });
+  }
+  function mountBooks() {
+    if (!root.document) return;
+    BOOKS = true; css();
+    var host = document.getElementById('gs-books'), sec = host && host.closest('section'), L = booksList();
+    if (!host) return;
+    host.innerHTML = L.map(bookCard).join('');
+    if (sec) sec.hidden = !L.length;
+    if (!L.length) return;
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-gs]'); if (!b || (OV && OV.root.contains(b))) return;
+      var g = b.getAttribute('data-gs');
+      if (g === 'watch' || g === 'read') { e.preventDefault(); open(b.getAttribute('data-id'), g, b); }
+    });
+    root.addEventListener('popstate', function (e) { if (OV && !(e.state && e.state.ggStory === OV.s.slug)) close(true); });
+    root.addEventListener('hashchange', fromHash);
+    fromHash();
+  }
+
   root.GGStories = {
+    mountBooks: mountBooks, featured: function () { return featuredNow(); }, publicStories: PUBLIC.slice(), // BLD 1170
     version: 'c125', series: SERIES, pausesOf: pausesOf, lines: LINES, words: WORDS, look: LOOK, topics: TOPICS, themesOf: themesOf,
     seal: seal, previewCut: previewCut, makeWrap: makeWrap, newSalt: newSalt, check: check, makeCode: makeCode, normCode: normCode, sentences: sentences, spoken: spoken, slug: storySlug, mins: mins, creditHtml: creditHtml,
     mount: mount, unlock: unlock, forget: forget, unlocked: unlocked, restore: restore, paras: paras, full: full, keyObj: keyObj, story: story, lesson: lesson, open: open, listen: listen, remember: remember, close: function () { close(); },
