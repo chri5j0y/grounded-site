@@ -12,7 +12,7 @@
    - Books on Chris's shelf link to their card in the Library (the card carries the Amazon link).
      Off-shelf books and studies link to their own home page or DOI.
    - Stories: published, "Story: Chris Joy, <title>", the title linked to its own page on Grounded Stories
-     (/stories.html#slug). Never a Substack link (Chris, firm, November 26, 2026: keep people on the website).
+     (/books.html). Never a Substack link (Chris, firm, November 26, 2026: keep people on the website).
      Unpublished, "Story: Chris Joy, from my notebook. Names and details changed."
 
    For tools
@@ -1529,39 +1529,41 @@
     // end BLD 739
   };
 
-  // Chris's stories. Published: the story's own page on Grounded Stories ('' while it is still to come). Anything not listed is from the notebook.
+  // Chris's stories. Published: its place on the Books page (BLD 1170, Grounded Stories retired): /books.html#story-<slug> for
+  // the two stories open there, /books.html (In the End) for a story in the book, '' for a story with no page on the site.
+  // Anything not listed is from the notebook.
   var PUB = {
-    'he was praying too': '/stories.html#he-was-praying-too',
-    'the atypical atheist': '/stories.html#the-atypical-atheist',
-    'he came to collect': '/stories.html#he-came-to-collect',
-    'jane': '/stories.html#jane',
-    'the recovery': '/stories.html#the-recovery',
-    'drift away': '/stories.html#drift-away',
-    'welcome home': '/stories.html#welcome-home',
-    'free to go': '/stories.html#free-to-go',
-    'david': '/stories.html#david',
-    'if she is still here': '/stories.html#if-she-is-still-here',
-    'grief debt': '/stories.html#grief-debt',
-    'birth plan': '/stories.html#birth-plan',
-    'my boundaries have gates': '/stories.html#my-boundaries-have-gates',
-    'grounded in coffee': '/stories.html#grounded-in-coffee',
-    'prayer: a language dementia cannot touch': '/stories.html#prayer',
-    'enlightenment': '/stories.html#enlightenment',
-    'love: a connection words could never carry': '/stories.html#love',
-    'the impossible dance of particles': '/stories.html#the-impossible-dance-of-particles',
-    'he deserves that': '/stories.html#he-deserves-that',
+    'he was praying too': '/books.html',
+    'the atypical atheist': '/books.html#story-the-atypical-atheist',
+    'he came to collect': '/books.html',
+    'jane': '/books.html',
+    'the recovery': '/books.html',
+    'drift away': '/books.html',
+    'welcome home': '/books.html',
+    'free to go': '/books.html',
+    'david': '/books.html',
+    'if she is still here': '/books.html',
+    'grief debt': '/books.html',
+    'birth plan': '/books.html',
+    'my boundaries have gates': '/books.html',
+    'grounded in coffee': '/books.html#story-grounded-in-coffee',
+    'prayer: a language dementia cannot touch': '/books.html',
+    'enlightenment': '/books.html',
+    'love: a connection words could never carry': '/books.html',
+    'the impossible dance of particles': '/books.html',
+    'he deserves that': '/books.html',
     // BLD 1121: the other stories posted on Grounded Stories credit their title too.
-    'sarah': '/stories.html#sarah',
-    'earl and dorothy': '/stories.html#earl-and-dorothy',
-    'marcus': '/stories.html#marcus',
-    'walter': '/stories.html#walter',
-    'beyond six months': '/stories.html#beyond-six-months',
-    'tell them i love them': '/stories.html#tell-them-i-love-them',
-    'what do you have left?': '/stories.html#what-do-you-have-left',
-    'i can use both': '/stories.html#i-can-use-both',
-    'time of your life': '/stories.html#time-of-your-life',
-    'off duty': '/stories.html#off-duty',
-    'in the beginning': '/stories.html#in-the-beginning'
+    'sarah': '/books.html',
+    'earl and dorothy': '/books.html',
+    'marcus': '/books.html',
+    'walter': '/books.html',
+    'beyond six months': '/books.html',
+    'tell them i love them': '/books.html',
+    'what do you have left?': '/books.html',
+    'i can use both': '/books.html',
+    'time of your life': '/books.html',
+    'off duty': '/books.html',
+    'in the beginning': '' // BLD 1170: off the site; the credit keeps its title with no link
     // Drafts, not yet published (credited as from the notebook until they go live on Grounded Stories; then add the link here):
     // Why Is God Doing This to Me?, A Presence That Cannot Be Boxed, The Beautiful Hodgepodge, Divine Sign,
     // I Know That One, Silly.

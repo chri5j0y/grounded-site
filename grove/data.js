@@ -447,7 +447,7 @@ const SEASON_ORDER = ['planting','rooting','blooming'];
 // Moved here from index.html in session 11 so the Grove Guide in the Grounded
 // Field Guide reads the same words. Each week: theme, intro, reflection
 // question, and a story from Grounded.
-const GROVE_STORY = slug => "/stories.html#" + slug; // Chris, November 26, 2026: stories open on Grounded Stories, never on Substack
+const GROVE_STORY = slug => (slug === 'grounded-in-coffee' || slug === 'the-atypical-atheist') ? '/books.html#story-' + slug : '/books.html'; // BLD 1170: two stories open on the Books page; the rest are in In the End
 const ANCHORS = {
  morning:{t:"Arrive",b:"Before coffee, before your phone, sit for one minute. Just arrive in your body and the day. This one habit changes everything after it.",s:"Before anything else, one full breath where you are."},
  evening:{t:"Close the day",b:"Three specific graces from today. One thing you won't carry into sleep. One word for tomorrow. See the Guide for the full evening examen.",s:"One thing you're grateful for. One thing you're setting down."}

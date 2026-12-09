@@ -9,7 +9,7 @@
      Guides       maple/guides.js, aspen/guides.js, pine/guides.js, birch/guides.js, oak/guides.js, sequoia/guides.js, willow/guides.js,
                   grove/guides.js (When Life Changes Together, for families and groups, GWG BLD 774)
      Practices    grove/data.js and grove/library.js
-     Stories      stories/data.js (Grounded Stories: the posted stories and their open previews, BLD 784)
+     Stories      stories/data.js (BLD 1170: the stories open on the Books page, whole; Grounded Stories is retired)
      Tools        TOOLS below
 
    EVERYDAY WORDS (below) teaches search the words people really type,
@@ -106,9 +106,8 @@
     { title: 'Why We Built The Grounded Way', sub: 'A life giving company: how our family lives, gathered into one app for yours', href: '/about.html#the-grounded-way', keys: 'the grounded way why about chris kayti founders healthy living whole person family' },
     { title: 'Rates', sub: 'What it costs, plainly', href: '/rates.html', keys: 'rates price prices cost costs fee fees how much pay payment deposit' },
     { title: 'About', sub: 'A life giving company: who we are and how we work', href: '/about.html', keys: 'about who chris kayti joy founders our story life giving company' },
-    { title: 'Resources', sub: 'Grounded Recipes, the Book Library, the Readings Library, Get Grounded Now, Grounded Stories, Heartwood, Willow, and helpers for a farewell', href: '/tools.html', keys: 'resources resource tools tool recipes books library readings stories companion apps heartwood willow farewell obituary eulogy' },
+    { title: 'Resources', sub: 'Grounded Recipes, the Book Library, the Readings Library, Get Grounded Now, Heartwood, Willow, and helpers for a farewell', href: '/tools.html', keys: 'resources resource tools tool recipes books library readings stories companion apps heartwood willow farewell obituary eulogy' },
     { title: 'In the End', sub: 'The first book from Grow With Grounded: forty true stories from the bedside, December 21, 2026', href: '/books.html', keys: 'book books in the end chris joy hardcover signed copy pre-order preorder buy dying living bedside paintings author' },
-    { title: 'Grounded Stories', sub: 'Real stories, narrated or to read', href: '/stories.html', keys: 'stories story grounded stories chaplain hospice bedside narrated watch read member members code substack early preview' },
     { title: 'Contact', sub: 'Reach out, we reply within two days', href: '/contact.html', keys: 'contact email call reach out question' },
     { title: 'Book Library', sub: 'The books behind Grounded, twenty years of study', href: '/library/', keys: 'library books reading bookshelf shelf reading list resources authors' },
     { title: 'The Grounded Response Plan', sub: 'How every Guide, Staff member, and Founder responds when harm comes up on its own', href: '/privacy.html#response-plan', keys: 'grounded response plan response plan mandatory reporter mandatory reporting report a concern guide visit safety open questions' },
@@ -209,7 +208,7 @@
   // has its own copies loaded (searching from inside Maple, Aspen, Oak, or The Grove).
   var GPART = null;
   function loadGrove() {
-    return Promise.all(['/grove/data.js?v=c258', '/grove/library.js?v=c220'].map(function (u) {
+    return Promise.all(['/grove/data.js?v=c278', '/grove/library.js?v=c278'].map(function (u) {
       return fetch(u).then(function (r) { return r.ok ? r.text() : ''; }).catch(function () { return ''; });
     })).then(function (t) {
       try {
@@ -319,17 +318,18 @@
         add({ type: 'book', title: b.title, sub: b.author + (b.sec ? '. ' + b.sec : ''), keys: b.tags + ' ' + b.author + ' ' + b.sec + ' ' + b.parts + ' book books reading library', lead: [b.summary], href: '/library/#book=' + b.no });
       });
 
-      // Grounded Stories (BLD 784): the posted stories and their previews, from the sealed stories file (only its open part is read).
+      // The stories open on the Books page (BLD 1170; Grounded Stories is retired), from the sealed stories file (its open part).
       return (window.GG_STORIES ? Promise.resolve(window.GG_STORIES) : fetch('/stories/data.js?t=' + Math.floor(Date.now() / 6e5)).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
         var at = t.indexOf('window.GG_STORIES = '); if (at < 0) return null;
         return JSON.parse(t.slice(at + 20).trim().replace(/;\s*$/, ''));
       })).then(function (D) {
         if (!D || !Array.isArray(D.list)) return;
+        var ON_BOOKS = ['grounded-in-coffee', 'the-atypical-atheist']; // BLD 1170: the allow list (gg-stories.js PUBLIC)
         D.list.forEach(function (s) {
-          if (s.status !== 'posted') return;
+          if (s.status !== 'posted' || !s.open || !s.full || ON_BOOKS.indexOf(s.slug) < 0) return;
           var body = (s.full || s.preview || []).join(' ');
-          add({ type: 'story', title: s.title, sub: s.sub || 'Grounded Stories', keys: 'story stories grounded stories ' + (s.open ? 'full ' : '') + (s.col || ''),
-            lead: [s.sub || ''], body: body, href: '/stories.html#' + (s.slug || s.id) });
+          add({ type: 'story', title: s.title, sub: s.sub || 'A true story', keys: 'story stories true story chris joy books in the end',
+            lead: [s.sub || ''], body: body, href: '/books.html#story-' + s.slug });
         });
       }).catch(function () {});
     }).then(function () { WAIT.forEach(function (el) { if (/ready/.test(el.textContent)) el.textContent = ''; }); });
@@ -422,7 +422,7 @@
   }
 
   /* ---------- showing results ---------- */
-  var NAMES = { talk: 'When Life Changes', practice: 'Practices', book: 'Books', page: 'Pages', tool: 'Resources', story: 'Grounded Stories' };
+  var NAMES = { talk: 'When Life Changes', practice: 'Practices', book: 'Books', page: 'Pages', tool: 'Resources', story: 'Stories' };
   var AGES = { teen: 'Teens and up', teenOnly: 'Teens only' };
   var APPNAME = { maple: 'Maple', aspen: 'Aspen', pine: 'Pine', birch: 'Birch', oak: 'Oak', sequoia: 'Sequoia', willow: 'Willow', grove: 'The Grove' };
   var SHOW = 5, uid = 0;

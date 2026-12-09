@@ -30,7 +30,7 @@
 (function () {
   if (window.GGLibrary) return;
   var LIB = null, PARTS = null, waiting = null;
-  var FILES = ['/grove/data.js?v=c258', '/grove/library.js?v=c220'];
+  var FILES = ['/grove/data.js?v=c278', '/grove/library.js?v=c278'];
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
@@ -96,7 +96,7 @@
     var L = b.lesson || [];
     return '<p class="gg-bedside" style="border-left:4px solid #8B5E1A;padding:6px 0 6px 12px;margin:10px 0"><b>From the Bedside.</b> Born from the story ' + esc(b.story) + '.'
       + (L.length === 2 ? ' <button type="button" class="gg-bedside-go" style="font:inherit;font-weight:600;color:inherit;background:none;border:0;text-decoration:underline;cursor:pointer;padding:4px 2px" onclick="window.GGLearn ? GGLearn.open(\'' + esc(L[0]) + '\', \'' + esc(L[1]) + '\') : location.assign(\'' + esc(lessonHref(L[0], L[1])) + '\')">Watch the Video</button>' : '')
-      + (b.href ? ' <a href="' + esc(b.href) + '" target="_blank" rel="noopener">Read the Full Story</a>' : '') + '</p>';
+      + (b.href ? ' <a href="' + esc(b.href) + '" target="_blank" rel="noopener">' + (b.href === '/books.html' ? 'Read It in Our Book' : 'Read the Full Story') + '</a>' : '') + '</p>';
   }
   // From Chris's Shelf (GWG BLD 787): a practice with its own Learn video, watch: {app: lesson id}. The viewer's own app
   // plays it when it has one, otherwise the first app listed. Opens in Learn (waiting on Play), or on the app's page by link.

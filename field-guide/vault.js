@@ -155,7 +155,7 @@ function view(){
     <p>Every story you have written, in one quiet place. Mark each one Vault, Early Preview, or Posted, tend its words, and seal Grounded Stories for the site.</p></div>
   ${waits() ? '<p class="tipbox" style="border-left:3px solid var(--gold)">An update for the Founder library is waiting in Update a Library. Seal it or cancel it there, and the Story Vault is ready for changes again.</p>' : ''}
   <div class="card"><p><b>${V.stories.length}</b> stories: ${n.posted} Posted, ${n.early} Early Preview, ${n.vault} in the Vault. ${n.open} open to everyone. ${n.voice ? n.voice + (n.voice === 1 ? ' needs' : ' need') + ' a voice.' : 'Every voiced story is recorded.'}</p>
-   <div class="row" style="margin-top:10px"><button type="button" class="btn btn-gold btn-sm" data-sva="add"${lock}>Add a Story</button><a class="btn btn-line btn-sm" href="../stories.html" target="_blank" rel="noopener" data-fgstories="1">Open Grounded Stories</a></div>
+   <div class="row" style="margin-top:10px"><button type="button" class="btn btn-gold btn-sm" data-sva="add"${lock}>Add a Story</button><a class="btn btn-line btn-sm" href="../books.html#stories" target="_blank" rel="noopener">Open the Books Page</a></div>
    <p class="muted" id="sv-saved" style="font-size:14px;margin-top:8px">${savedLine()}</p></div>
   ${sealCard(V, n)}
   ${codesCard()}
@@ -360,7 +360,7 @@ function cardView(V, c){
   ${c.status !== 'posted' ? `<button class="linkbtn" data-sva="cdel"${lock}>Remove This Card</button><br>` : ''}
   <button class="linkbtn" data-sva="back">&larr; Back to the Story Vault</button></div>`;
 }
-function needLib(){ return new Promise(ok => { if (window.GGLibrary) return ok(); const sc = document.createElement('script'); sc.src = '../shared/gg-library.js?v=c258'; sc.onload = sc.onerror = () => ok(); document.head.appendChild(sc); }).then(() => window.GGLibrary ? GGLibrary.ready() : false); }
+function needLib(){ return new Promise(ok => { if (window.GGLibrary) return ok(); const sc = document.createElement('script'); sc.src = '../shared/gg-library.js?v=c278'; sc.onload = sc.onerror = () => ok(); document.head.appendChild(sc); }).then(() => window.GGLibrary ? GGLibrary.ready() : false); }
 function libSearch(){ const q = UI.cq.trim(); if (!q){ UI.lib = null; return Promise.resolve(); } return needLib().then(okl => { UI.lib = okl ? GGLibrary.search(q, 'oak') : []; }); }
 function voiceLine(s){
   if (s.voiced) return '<span class="pill sage">Recorded</span> The narrator\'s voice reads this story as written.';

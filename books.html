@@ -221,6 +221,7 @@
 .bks-kindle .btn{margin:0;}
 .bks-kindle-soon{font-style:italic;}
 .bks-details .bks-d2{grid-column:span 2;}
+.bks-st-grid{max-width:1000px;margin:26px auto 0;}.bks-st .gs-card h3{margin-top:6px;}
 @media (max-width:600px){.bks-kindle{border-radius:20px;padding:14px 18px;}.bks-kindle .btn{width:100%;text-align:center;}}
 </style>
 </head>
@@ -364,9 +365,9 @@
       <p>In that moment, I had to remind myself: You are a hospice chaplain on your way to care for patients and families. You cannot do this. I kept my eyes forward, left the window up, and let him speed away. But my whole body was shaking with adrenaline.</p>
       <p>I had only a few minutes before my first visit, and I needed to show up calm, present, and actually useful to the family I was about to meet. So I pulled over near a quiet field, took a deep breath, and used the 5-4-3-2-1 grounding technique right there in the driver’s seat.</p>
     </div>
-    <p class="bks-ex-more">The story continues in the book.</p>
+    <p class="bks-ex-more">The story continues in the book, and in full <a href="#story-grounded-in-coffee">below</a>.</p>
     <div class="bks-cta-row bks-cta-left"><a class="btn btn-primary" href="#get">Get the Book</a></div>
-    <p class="bks-src">Story: Chris Joy, <a href="/stories.html#grounded-in-coffee"><i>Grounded in Coffee</i></a></p>
+    <p class="bks-src">Story: Chris Joy, <a href="#story-grounded-in-coffee"><i>Grounded in Coffee</i></a></p>
   </div>
 </div></section>
 
@@ -425,6 +426,16 @@
     <div><dt>Author</dt><dd>Chris Joy</dd></div>
     <div class="bks-d2"><dt>Inside</dt><dd>Forty stories, with practices for the road</dd></div>
   </dl>
+</div></section>
+
+<!-- BLD 1170 (Chris, December 8, 2026: "we could have those two samples on the books page", then "1"): Grounded Stories is retired, and the two stories
+     open to everyone live here, after the buying area so the book still leads. shared/gg-stories.js GGStories.mountBooks() draws the cards from
+     stories/data.js, each with Watch (the storybook player) and Read; GGStories FEATURED_STORIES can add a saved story for a short time. -->
+<section id="stories" class="bks-sec bks-st" aria-labelledby="bks-st-h"><div class="wrap">
+  <div class="eyebrow">Stories from Chris</div>
+  <h2 id="bks-st-h">Two Stories to Start With</h2>
+  <p class="bks-lead bks-center">True stories by Chris Joy, in full. Watch one with its paintings, read aloud by a narrator, or read it at your own pace.</p>
+  <div id="gs-books" class="gs-grid bks-st-grid"><noscript><p>These stories play and read with JavaScript on.</p></noscript></div>
 </div></section>
 
 <!-- The last call -->
@@ -493,7 +504,7 @@
 
 <section class="bks-more" aria-labelledby="bks-more-h"><div class="wrap">
   <h2 id="bks-more-h">Already reading?</h2>
-  <p>The <a href="/book">reader page</a> holds the Practices for the Road, with short guided videos. And there are new stories along the way on <a href="/stories.html">Grounded Stories</a>.</p>
+  <p>The <a href="/book">reader page</a> holds the Practices for the Road, with short guided videos. Two stories play in full <a href="#stories">right here</a>, with their paintings.</p>
 </div></section>
 </main>
 <script>(function(){var L=new Date(2026,11,21),n=new Date();n=new Date(n.getFullYear(),n.getMonth(),n.getDate());var d=Math.round((L-n)/864e5),t=d>1?d+' days to launch':d===1?'Launch day is tomorrow':d===0?'Out today':'';if(!t)return;Array.prototype.forEach.call(document.querySelectorAll('[data-bks-count]'),function(e){e.textContent=t;e.removeAttribute('hidden');});})();</script>
@@ -502,13 +513,18 @@
   <a class="foot-brand" href="/index.html" aria-label="Grow With Grounded home"><svg class="foot-tree" aria-hidden="true" focusable="false" viewBox="0 0 4664 3536" preserveAspectRatio="xMidYMid meet"><use href="/shared/marks/grounded-logo.svg?v=b788#tree"/></svg> <span class="foot-name">Grow With Grounded<span class="tm" aria-hidden="true">&trade;</span></span> </a>
   <p class="foot-tag">Whole people and whole families, living well in every season of life.</p>
   <nav class="foot-links" aria-label="Footer">
-    <a class="text-link" style="font-weight:700" href="/the-grounded-way.html">The Grounded Way</a><a class="text-link" href="/home/">Begin The Grounded Way</a><a class="text-link" href="/grove/">The Grove</a><a class="text-link" href="/living-sober.html">Living Sober</a><a class="text-link" href="/recipes/">Grounded Recipes</a><span class="foot-break" aria-hidden="true" style="flex-basis:100%;height:0"></span><a class="text-link" href="/index.html">Home</a><a class="text-link" href="/services.html">Services</a><a class="text-link" href="/stories.html">Stories</a><a class="text-link" href="/library/">Library</a><a class="text-link" href="/rates.html">Rates</a><a class="text-link" href="/about.html">About</a><a class="text-link" href="/contact.html">Contact</a><a class="text-link" href="/tools.html">Resources</a><a class="text-link" href="/planning-a-farewell.html">Planning a Farewell</a><a class="text-link" href="/obituary-helper.html">Obituary Helper</a><a class="text-link" href="/eulogy-helper.html">Eulogy Helper</a><a class="text-link" href="https://growwithgrounded.com/the-grounded-way.html#ways">Membership</a><a class="text-link" href="/privacy.html">Privacy</a><a class="text-link" href="/terms.html">Terms</a><a class="text-link" href="/accessibility.html">Accessibility</a><a class="text-link foot-team" href="/the-field-guide.html" style="font-size:14px;opacity:.85">For Our Team</a>
+    <a class="text-link" style="font-weight:700" href="/the-grounded-way.html">The Grounded Way</a><a class="text-link" href="/home/">Begin The Grounded Way</a><a class="text-link" href="/grove/">The Grove</a><a class="text-link" href="/living-sober.html">Living Sober</a><a class="text-link" href="/recipes/">Grounded Recipes</a><span class="foot-break" aria-hidden="true" style="flex-basis:100%;height:0"></span><a class="text-link" href="/index.html">Home</a><a class="text-link" href="/services.html">Services</a><a class="text-link" href="/books.html">Books</a><a class="text-link" href="/library/">Library</a><a class="text-link" href="/rates.html">Rates</a><a class="text-link" href="/about.html">About</a><a class="text-link" href="/contact.html">Contact</a><a class="text-link" href="/tools.html">Resources</a><a class="text-link" href="/planning-a-farewell.html">Planning a Farewell</a><a class="text-link" href="/obituary-helper.html">Obituary Helper</a><a class="text-link" href="/eulogy-helper.html">Eulogy Helper</a><a class="text-link" href="https://growwithgrounded.com/the-grounded-way.html#ways">Membership</a><a class="text-link" href="/privacy.html">Privacy</a><a class="text-link" href="/terms.html">Terms</a><a class="text-link" href="/accessibility.html">Accessibility</a><a class="text-link foot-team" href="/the-field-guide.html" style="font-size:14px;opacity:.85">For Our Team</a>
   </nav>
   <p class="foot-local">Grow With Grounded is based in St. Cloud, Minnesota, and travels for ceremonies and talks.<br><span class="foot-contact"><a class="text-link email-link" data-user="hello" href="/contact.html"><span data-fill>hello [at] growwithgrounded [dot] com</span></a><span class="foot-sep" aria-hidden="true"> &middot; </span><a class="text-link" href="tel:+13202917393">320-291-7393</a></span></p>
   <p class="copyright">&copy; <span class="year"></span> Grow With Grounded LLC. All rights reserved. Grow With Grounded&trade; is a trademark of Grow With Grounded LLC.</p>
 </div></footer>
 <script src="/site.js?v=b934"></script>
-<script src="/nav.js?v=c262" defer></script>
+<script src="/nav.js?v=c278" defer></script>
 <script src="/shared/gg-books.js?v=c277"></script>
+<script src="/shared/gg-stories.js?v=c278"></script>
+<script>
+// BLD 1170: the stories on this page (#stories). The stories file is sealed from the Story Vault, so it loads fresh every ten minutes.
+(function () { var s = document.createElement('script'); s.src = '/stories/data.js?t=' + Math.floor(Date.now() / 6e5); s.onload = s.onerror = function () { if (window.GGStories) GGStories.mountBooks(); }; document.head.appendChild(s); })();
+</script>
 </body>
 </html>

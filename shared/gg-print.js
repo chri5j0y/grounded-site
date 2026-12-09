@@ -578,7 +578,7 @@
   function needPdf() {
     return new Promise(function (ok) {
       if (window.ggTakeHomePdf) return ok();
-      var s = document.createElement('script'); s.src = A('/shared/gg-pdf.js?v=c242'); s.onload = s.onerror = function () { ok(); }; document.head.appendChild(s);
+      var s = document.createElement('script'); s.src = A('/shared/gg-pdf.js?v=c278'); s.onload = s.onerror = function () { ok(); }; document.head.appendChild(s);
     });
   }
   function loadImg(u) { return new Promise(function (ok) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = function () { ok(null); }; i.src = u; }); }
@@ -634,7 +634,7 @@
      A Supporter perk on Grounded Stories: one Letter page to cut in half. The front carries a line from a Grounded Story
      (exactly as written), "From the story <title>, by Chris Joy", and the month, under a strip of the Grounded Stories
      painting; the back carries a practice to carry it into the week: its name, why it helps, three to five steps, the
-     Adapted from line, and growwithgrounded.com/stories. Made on this device; nothing is sent anywhere.
+     Adapted from line, and growwithgrounded.com/books (BLD 1170). Made on this device; nothing is sent anywhere.
      GGPrint.reflectionCard(o)          opens the print page (Print, Save as PDF, Send by Email, Send by Text)
      GGPrint.reflectionPdf(o)           a Promise of the one-page PDF Blob (needs gg-pdf.js, ggReflectionPdf)
      GGPrint.sendReflection(o, how)     how 'save', 'email', or 'text', as sendTakeHome
@@ -651,7 +651,7 @@
   function rcModel(o) {
     var p = o.practice || {}, st = o.story || {}, ml = monthLabel(o.month);
     return { title: (o.test ? 'Test Card: ' : '') + 'Reflection Card' + (ml ? ', ' + ml : ''), line: String(o.line || ''), from: 'From the story ' + (st.title || '') + ', by Chris Joy',
-      monthLabel: ml, name: p.name || '', why: p.why || '', steps: (p.steps || []).slice(0, 5), adapted: rcAdapted(o), site: 'growwithgrounded.com/stories', test: !!o.test,
+      monthLabel: ml, name: p.name || '', why: p.why || '', steps: (p.steps || []).slice(0, 5), adapted: rcAdapted(o), site: 'growwithgrounded.com/books', test: !!o.test,
       foot: 'Grow With Grounded™. A Supporter perk of Grounded Stories.', file: 'reflection-card-' + (o.month || 'card') + '.pdf',
       subject: 'A Reflection Card from Grounded Stories' + (ml ? ', ' + ml : ''),
       body: 'Hello,\n\nHere is this month\'s Reflection Card from Grounded Stories: a line from a story, and a practice to carry it into the week.\n\nWith gratitude,\nGrow With Grounded',

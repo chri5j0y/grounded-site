@@ -2,7 +2,7 @@
 (function () {
   if (window.GGP || document.querySelector('script[src*="gg-profiles.js"]')) return;
   var home = /(^|\.)growwithgrounded\.com$|^localhost$|^127\.0\.0\.1$/.test(location.hostname) ? '' : 'https://growwithgrounded.com';
-  var s = document.createElement('script'); s.src = home + '/shared/gg-profiles.js?v=c262'; s.defer = true;
+  var s = document.createElement('script'); s.src = home + '/shared/gg-profiles.js?v=c278'; s.defer = true;
   (document.head || document.documentElement).appendChild(s);
 })();
 
@@ -53,7 +53,6 @@
       { id: 'library', title: 'Book Library', desc: 'The books behind Grounded, twenty years of study', href: HOME + '/library/', icon: pic('/shared/heroes/p/site-menu-tile-book-library-tile.webp'), bg: '#F1E6CC' },
       { id: 'readings', title: 'Readings Library', desc: 'Prayers, poems, blessings, songs, and stories for all faith traditions and everything in-between, with Listen', href: HOME + '/readings.html', icon: pic('/shared/heroes/p/site-menu-tile-readings-library-tile.webp'), bg: '#F1E6CC' },
       { id: 'ggn', title: 'Get Grounded Now', desc: 'Short guided videos to calm your body and come back to now', href: HOME + '/get-grounded-now.html', icon: pic('/shared/heroes/p/site-menu-tile-get-grounded-now-tile.webp'), bg: '#E3EFD6' },
-      { id: 'stories', title: 'Grounded Stories', desc: 'Real stories, narrated or to read', href: HOME + '/stories.html', icon: pic('/shared/heroes/p/site-menu-tile-grounded-stories-tile.webp'), bg: '#F1E6CC' },
       { id: 'books', title: 'Books', desc: 'In the End, our first book: forty stories from the bedside', href: HOME + '/books.html', icon: pic('/shared/books/in-the-end-cover-600.webp'), bg: '#E6E3EE' } // BLD 1031
     ] },
     { name: 'Companion Apps', items: [
@@ -92,7 +91,6 @@
     if (p.indexOf('/home/') === 0 || p === '/home') return 'home';
     if (p.indexOf('/try-one-practice') === 0) return 'try'; // BLD 907
     if (p.indexOf('/get-grounded-now') === 0) return 'ggn'; // BLD 933
-    if (p.indexOf('/stories') === 0) return 'stories'; // BLD 933
     return '';
   }
 
@@ -350,7 +348,7 @@
     var about = links.filter(function (a) { return /^\s*about\s*$/i.test(a.textContent); })[0];
     var contact = links.filter(function (a) { return /^\s*contact\s*$/i.test(a.textContent); })[0];
     var st = document.createElement('style'); st.textContent = css + themed(GN_DARK); document.head.appendChild(st);
-    // BLD 1035 (Chris, November 21, 2026, "1"): Books takes Stories' place in the top bar; Grounded Stories lives in Resources.
+    // BLD 1035 (Chris, November 21, 2026, "1"): Books takes Stories' place in the top bar. BLD 1170: Grounded Stories is retired.
     // Every page's own menu already says Books; this also fixes any page still carrying the older Stories link.
     links.forEach(function (a) {
       if (/^\s*stories\s*$/i.test(a.textContent) && /stories(\.html)?$/.test(a.getAttribute('href') || '')) {
@@ -359,7 +357,6 @@
       }
       if (/^\s*books\s*$/i.test(a.textContent) && /^\/(books?)(\.html)?$|^\/book\/$/.test(location.pathname)) { a.classList.add('current'); a.setAttribute('aria-current', 'page'); }
     });
-    if (link && here() === 'stories') { link.classList.add('current'); link.setAttribute('aria-current', 'page'); }
     // BLD 909: The Grounded Way gets its own menu, just before Tools
     var way = null;
     if (link) {
@@ -496,7 +493,7 @@
     if (window.GGSearch && window.GGSearch.attach) return Promise.resolve(window.GGSearch);
     if (loading) return loading;
     loading = new Promise(function (ok) {
-      var s = document.createElement('script'); s.src = base + '/search.js?v=c258';
+      var s = document.createElement('script'); s.src = base + '/search.js?v=c278';
       s.onload = function () { ok(window.GGSearch); }; s.onerror = function () { loading = null; ok(null); };
       document.body.appendChild(s);
     });

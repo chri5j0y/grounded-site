@@ -1909,8 +1909,8 @@ window.GG_LEARN_GUIDES.maple = {
 "lesson": "What you make with love can be in the room.",
 "note": "From a Grounded story by Chris Joy",
 "link": {
-"href": "/stories.html#drift-away",
-"label": "Read the Full Story: Drift Away"
+"href": "/books.html",
+"label": "Read It in Our Book"
 },
 "hold": 2,
 "say": "Let me tell you about Suzan. Her walls were covered with her grandkids' crayon drawings and school photos. She had not talked in three days. One afternoon, a song called Drift Away came on. Her toes began to move, right on the beat. Then she smiled the biggest smile I have ever seen. Her grandkids' drawings were there in the room with her."
@@ -2053,8 +2053,8 @@ window.GG_LEARN_GUIDES.maple = {
 "lesson": "What kids make is part of the goodbye.",
 "note": "From a Grounded story by Chris Joy",
 "link": {
-"href": "/stories.html#drift-away",
-"label": "Read the Full Story: Drift Away"
+"href": "/books.html",
+"label": "Read It in Our Book"
 },
 "hold": 2,
 "say": "I once sat with a grandmother named Suzan. Her walls were covered in crayon drawings and school photos, the gloriously unhinged art that only grandchildren make. She had not spoken in three days. Then a song called Drift Away came on. Her toes began to move, right on the beat. I sang along and held her hand, and she smiled the widest smile I have ever seen. Her grandchildren will never know she danced that afternoon. But their drawings were there in the room when she did."

@@ -392,8 +392,8 @@ window.GG_LEARN_GUIDES.aspen = {
 "lesson": "What you make with love is part of the goodbye.",
 "note": "From a Grounded story by Chris Joy",
 "link": {
-"href": "/stories.html#drift-away",
-"label": "Read the Full Story: Drift Away"
+"href": "/books.html",
+"label": "Read It in Our Book"
 },
 "hold": 2,
 "say": "Let me tell you about Suzan. Her walls were covered in crayon drawings and school photos from her grandchildren. More love than skill. Near the end of her life, she hadn't spoken in three days. Then a song called Drift Away came on. Under the sheet, her toes began to move, right on the beat. I sang along and held her hand, and she smiled the widest smile I have ever seen. Her grandchildren's drawings were there in the room with her."
@@ -509,8 +509,8 @@ window.GG_LEARN_GUIDES.aspen = {
 "lesson": "What kids make and give is part of the goodbye.",
 "note": "From a Grounded story by Chris Joy",
 "link": {
-"href": "/stories.html#drift-away",
-"label": "Read the Full Story: Drift Away"
+"href": "/books.html",
+"label": "Read It in Our Book"
 },
 "hold": 2,
 "say": "I once sat with a woman named Suzan. She hadn't spoken in three days. Her walls were covered in crayon drawings and school photos, the gloriously unhinged art that only grandchildren make. When a song called Drift Away came on, her toes began to move, right on the beat. I sang along and held her hand. She lifted her chin and smiled the widest smile I have ever seen. Her grandchildren will never know she danced that afternoon. But their drawings were there in the room when she did."

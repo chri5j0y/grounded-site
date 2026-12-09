@@ -56,23 +56,23 @@ const PART_WORDS = {
 
 /* ---------- Grounded stories ---------- */
 const STORY = {
-  'He Was Praying Too': '/stories.html#he-was-praying-too',
-  'The Atypical Atheist': '/stories.html#the-atypical-atheist',
-  'He Came to Collect': '/stories.html#he-came-to-collect',
-  'Jane': '/stories.html#jane',
-  'The Recovery': '/stories.html#the-recovery',
-  'Drift Away': '/stories.html#drift-away',
-  'Welcome Home': '/stories.html#welcome-home',
-  'Free to Go': '/stories.html#free-to-go',
-  'If She Is Still Here': '/stories.html#if-she-is-still-here',
-  'Grief Debt': '/stories.html#grief-debt',
-  'Birth Plan': '/stories.html#birth-plan',
-  'My Boundaries Have Gates': '/stories.html#my-boundaries-have-gates',
-  'Grounded in Coffee': '/stories.html#grounded-in-coffee',
-  'Prayer: A Language Dementia Cannot Touch': '/stories.html#prayer',
-  'Enlightenment': '/stories.html#enlightenment'
+  'He Was Praying Too': '/books.html',
+  'The Atypical Atheist': '/books.html#story-the-atypical-atheist',
+  'He Came to Collect': '/books.html',
+  'Jane': '/books.html',
+  'The Recovery': '/books.html',
+  'Drift Away': '/books.html',
+  'Welcome Home': '/books.html',
+  'Free to Go': '/books.html',
+  'If She Is Still Here': '/books.html',
+  'Grief Debt': '/books.html',
+  'Birth Plan': '/books.html',
+  'My Boundaries Have Gates': '/books.html',
+  'Grounded in Coffee': '/books.html#story-grounded-in-coffee',
+  'Prayer: A Language Dementia Cannot Touch': '/books.html',
+  'Enlightenment': '/books.html'
 };
-const storyUrl = t => STORY[t] || 'https://growwithgrounded.com/stories.html';
+const storyUrl = t => STORY[t] || '/books.html'; // BLD 1170: Grounded Stories is retired; stories live on the Books page
 // One story per part on results (two touches max: this and the footer).
 const PART_STORY = {
   roots: ['He Was Praying Too', 'When you were praying for me, I was praying too.'],

@@ -1047,7 +1047,7 @@ window.GG_LEARN_GUIDES.oak = {
 "lesson": "Cool the body before you use your words.",
 "note": "From a Grounded story by Chris Joy",
 "link": {
-"href": "/stories.html#grounded-in-coffee",
+"href": "/books.html#story-grounded-in-coffee",
 "label": "Read the Full Story: Grounded in Coffee"
 },
 "hold": 2,
@@ -2190,8 +2190,8 @@ window.GG_LEARN_GUIDES.oak = {
 "lesson": "Love keeps its own shape.",
 "note": "From a Grounded story by Chris Joy",
 "link": {
-"href": "/stories.html#jane",
-"label": "Read the Full Story: Jane"
+"href": "/books.html",
+"label": "Read It in Our Book"
 },
 "hold": 2,
 "say": "I once sat with a woman named Jane, a few days before she died. She had been a young widow, left to raise two children alone. I asked if she ever remarried. No, she said. I have never stopped loving my Gary. He has a place in my heart forever. Then she smiled. I made a promise til death, and I have not died yet."
@@ -5343,8 +5343,8 @@ window.GG_LEARN_GUIDES.oak = {
 "note": "From a Grounded story by Chris Joy",
 "hold": 2,
 "link": {
-"href": "/stories.html#drift-away",
-"label": "Read the Full Story: Drift Away"
+"href": "/books.html",
+"label": "Read It in Our Book"
 },
 "say": "I once sat with Suzan, in her last days. She hadn't opened her eyes or answered me in days. A song played softly on a small speaker: Drift Away. Under the sheet, her toes began to move with the beat. I held her hand and sang along. She lifted her chin and smiled a big open smile, and her shoulders danced, right on the beat. She never woke again."
 },
@@ -6317,8 +6317,8 @@ window.GG_LEARN_GUIDES.oak = {
 "lesson": "Listen for the one real word.",
 "note": "From a Grounded story by Chris Joy",
 "link": {
-"href": "/stories.html#love",
-"label": "Read the Full Story"
+"href": "/books.html",
+"label": "Read It in Our Book"
 },
 "hold": 2,
 "say": "I've been visiting a woman named Kathy for over a year. Her dementia has taken most of her words. What's left, the charts call word salad. I've never liked that term. Most people would hear nonsense. I listen for the one real word hiding inside the scatter. When I catch it, I say it back to her. She knows she's been heard."
@@ -11694,8 +11694,8 @@ window.GG_LEARN_GUIDES.oak = {
 "lesson": "The sacred may come through a new door.",
 "note": "From a Grounded story by Chris Joy",
 "link": {
-"href": "/stories.html#the-impossible-dance-of-particles",
-"label": "Read the Full Story: The Impossible Dance of Particles"
+"href": "/books.html",
+"label": "Read It in Our Book"
 },
 "hold": 2,
 "say": "A physicist in a nursing home had waved off the chaplain at first. Not religious, she said. When we met, she told me, I believe in God actually. Just not the church version. The church she grew up in had left scars, and science became her refuge. Then one ordinary day, peering through a microscope at the impossible dance of particles, she found God again, not in stained glass but in the mystery of creation. She began to pray in her own quiet way. For her, the sacred came through a new door."
@@ -12476,7 +12476,7 @@ window.GG_LEARN_GUIDES.oak = {
 "lesson": "The hurt came from people. It deserved to be heard.",
 "note": "From a Grounded story by Chris Joy",
 "link": {
-"href": "/stories.html#the-atypical-atheist",
+"href": "/books.html#story-the-atypical-atheist",
 "label": "Read the Full Story: The Atypical Atheist"
 },
 "hold": 2,
