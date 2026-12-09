@@ -22,7 +22,7 @@ window.GG_BOOKS = {
   COOKBOOK_AMAZON_URL: 'https://a.co/d/05uI8v65',   // paperback, live December 5, 2026
   COOKBOOK_BOOKSHOP_URL: '',
   COOKBOOK_BN_URL: '',
-  BOOK_PREORDER_URL: '',
+  BOOK_PREORDER_URL: 'https://buy.stripe.com/5kQ9ASeUk8Uc2WYbPg7kc05',   // signed hardcover gift edition, pre-orders open December 8, 2026
   BOOK_PRICE: '$44.99',   // BLD 1087 (Chris, November 29, 2026: "1"): the signed hardcover follows the $44.99 hardcover
   BOOK_MEMBER_CODE: '',
   BOOKSHOP_URL: '',
