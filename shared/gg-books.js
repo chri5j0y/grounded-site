@@ -17,8 +17,8 @@ window.GG_BOOKS = {
   COOKBOOK_BUY_URL: 'https://buy.stripe.com/fZucN427y8Uc1SU7z07kc04',
   COOKBOOK_PRICE: '$19.99',
   // BLD 1059: The Grounded Cookbook on the Books page. Each button and card stays hidden while its link is empty.
-  COOKBOOK_SIGNED_URL: '',
-  COOKBOOK_SIGNED_PRICE: '$44.99',
+  COOKBOOK_SIGNED_URL: 'https://buy.stripe.com/3cIcN49A00nGgNOg5w7kc06',   // signed hardcover, orders open December 9, 2026
+  COOKBOOK_SIGNED_PRICE: '$49.99',   // Chris, December 9, 2026: "1": the signed copy follows the $49.99 hardcover
   COOKBOOK_AMAZON_URL: 'https://a.co/d/05uI8v65',   // paperback, live December 5, 2026
   COOKBOOK_BOOKSHOP_URL: '',
   COOKBOOK_BN_URL: '',
