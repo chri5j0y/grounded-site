@@ -220,6 +220,7 @@
 .bks-kindle b{font:700 22px/1.2 'Cormorant Garamond',Georgia,serif;color:var(--ink);}
 .bks-kindle .btn{margin:0;}
 .bks-kindle-soon{font-style:italic;}
+.bks-signed-pb{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:14px;}.bks-signed-pb p{margin-top:0;}.bks-signed-pb .btn{margin:4px 0 0;}
 .bks-details .bks-d2{grid-column:span 2;}
 .bks-st-grid{max-width:1000px;margin:26px auto 0;}.bks-st .gs-card h3{margin-top:6px;}
 @media (max-width:600px){.bks-kindle{border-radius:20px;padding:14px 18px;}.bks-kindle .btn{width:100%;text-align:center;}}
@@ -336,6 +337,10 @@
     <article class="bks-way">
       <div class="bks-tag bks-tag-soft">Everyday Editions</div>
       <h3>Paperback from <span class="bks-nw">$19.99</span></h3>
+      <div class="bks-signed-pb" data-gg-book="signed-pb-card" hidden>
+        <p><b>Signed by Chris, from our website:</b> the 6 x 9 paperback, <span class="bks-nw"><span data-gg-book="signed-pb-price">$19.99</span> plus $5</span> USPS Media Mail shipping, in the United States. Chris signs each copy and mails it, usually within one to two weeks.</p>
+        <a class="btn btn-secondary" data-gg-book="signed-pb" href="#get" hidden>Order a Signed Paperback</a>
+      </div>
       <p>From your favorite bookstore, in paperback and hardcover.</p>
       <div class="bks-stores">
         <a class="btn btn-secondary" data-gg-store="amazon" href="#get" hidden>Amazon</a>
@@ -484,7 +489,7 @@
       <div class="bks-tag">Signed Hardcover</div>
       <h3>A copy signed by Chris.</h3>
       <p class="bks-price"><span data-gg-cook="signed-price">$49.99</span> <small>plus $7 USPS Media Mail shipping, in the United States</small></p>
-      <p>Chris signs each copy and mails it as soon as the first printing reaches us. A warm gift for a family kitchen.</p>
+      <p>Chris signs each copy and mails it, usually within one to two weeks. A warm gift for a family kitchen.</p>
       <a class="btn btn-primary" data-gg-cook="signed" href="#cookbook" hidden>Pre-order a Signed Copy</a>
     </article>
     <article class="bks-way">
@@ -520,7 +525,7 @@
 </div></footer>
 <script src="/site.js?v=b934"></script>
 <script src="/nav.js?v=c278" defer></script>
-<script src="/shared/gg-books.js?v=c279"></script>
+<script src="/shared/gg-books.js?v=c281"></script>
 <script src="/shared/gg-stories.js?v=c278"></script>
 <script>
 // BLD 1170: the stories on this page (#stories). The stories file is sealed from the Story Vault, so it loads fresh every ten minutes.
