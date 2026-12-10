@@ -26,7 +26,7 @@ window.GG_BOOKS = {
   BOOK_PREORDER_URL: 'https://buy.stripe.com/5kQ9ASeUk8Uc2WYbPg7kc05',   // signed hardcover gift edition, pre-orders open December 8, 2026
   BOOK_PRICE: '$44.99',   // BLD 1087 (Chris, November 29, 2026: "1"): the signed hardcover follows the $44.99 hardcover
   // Chris, December 9, 2026: a signed 6 x 9 paperback from our website ($19.99 plus $5 Media Mail). The block in the Everyday Editions card stays hidden until this link is set.
-  BOOK_SIGNED_PB_URL: '',
+  BOOK_SIGNED_PB_URL: 'https://buy.stripe.com/9B63cu6nO8UcapqdXo7kc07',   // Chris, December 10, 2026
   BOOK_SIGNED_PB_PRICE: '$19.99',
   BOOK_MEMBER_CODE: '',
   BOOKSHOP_URL: '',
