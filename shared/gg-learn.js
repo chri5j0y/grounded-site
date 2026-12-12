@@ -749,7 +749,10 @@
     h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507); h2 ^= Math.imul(h1 ^ (h1 >>> 13), 3266489909);
     return voice + '/' + (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
   }
-  function clipUrl(voice, text) { return REC.base + REC.round + '/' + clipName(voice, text) + '.mp3'; }
+  /* BLD 1182: a clip re-recorded under its same name (a pronunciation fix: the SAY table in the recorder) gets a new address
+     here, so the year long cache on audio.growwithgrounded.com hands out the new recording. {clip name: tag} */
+  var REDO = { 'brian/8x40dgj1ig': 'r1182' }; // Grounded in Coffee, "the 5-4-3-2-1 grounding technique": read as a count
+  function clipUrl(voice, text) { var n = clipName(voice, text); return REC.base + REC.round + '/' + n + '.mp3' + (REDO[n] ? '?' + REDO[n] : ''); }
   /* ---------------- locked clips for the sealed videos (BLD 781) ----------------
      Sealed videos (the Field Guide's For Guides videos, Guide trainings, and Learn, and Heartwood's Learn) play recorded
      clips that are locked: each one is encrypted (AES-GCM 256) with the audio key kept inside the sealed library the
@@ -2351,7 +2354,7 @@
   // Early Days: 30 Days (GWG BLD 837, shared/sober-30.js): a Learn track in Birch, Oak, and Sequoia, listed for anyone who chose
   // Living Sober (lowkey 'sober30'). It still opens by a lesson id, so the Living Sober card can start any day.
   var DECLARED = ['birch', 'oak', 'sequoia'];
-  function need30(app) { return DECLARED.indexOf(app) >= 0 ? script(url('/shared/sober-30.js?v=c278'), function () { return !!window.GGSober30; }) : Promise.resolve(); }
+  function need30(app) { return DECLARED.indexOf(app) >= 0 ? script(url('/shared/sober-30.js?v=c282'), function () { return !!window.GGSober30; }) : Promise.resolve(); }
   function sober30(app) {
     var S = window.GGSober30; if (DECLARED.indexOf(app) < 0 || !S || !S.track || !Array.isArray(S.track.lessons) || !S.track.lessons.length) return [];
     return [Object.assign({}, S.track, { lowkey: 'sober30' })];
