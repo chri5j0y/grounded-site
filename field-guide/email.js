@@ -9,6 +9,10 @@
 // library patch), so nothing private sits in this file. Drafts and your own templates live in DATA.email,
 // encrypted with the rest of this device's records and carried in the locked backup (merged by GGEmail.merge;
 // deletions recorded in DATA.deleted.email). Nothing leaves this device: copying puts words on the clipboard only.
+// Stay in Touch (GWG BLD 1183): the site's email list (growwithgrounded.com, confirmed by each reader) shows in The List
+// beside the supporter groups, read fresh from the Grounded server (GET /v1/founder/list, signed with this device's
+// Founder key, the same key as the Founder tab's Members view). Copy Addresses in batches of 25, a count, and Export
+// (CSV). The list is held in memory only while this tab is open; nothing of it is saved on this device.
 // Later: a sending service (Postmark, already used for account emails in the Worker) can plug in through
 // GGEmail.useSender(fn). compose() already builds {subject, preview, html, text} for it. No sending is built now.
 // Email markup, one block per paragraph (a blank line between blocks):
@@ -21,7 +25,9 @@
 'use strict';
 
 let C = {}; // GGEmail.init: data(), fdr(), tier(), save(), render(), go(), toast()
-const S = {sec: 'list', grp: 'all', draft: null, own: null, copied: {}};
+const S = {sec: 'list', grp: 'all', draft: null, own: null, copied: {}, stay: {data: null, busy: false, err: '', copied: {}}};
+const STAY = '__stay';
+const LEAVE = 'growwithgrounded.com/stay-in-touch.html#leave';
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const arr = x => Array.isArray(x) ? x : [];
@@ -206,6 +212,67 @@ async function copyRich(html, text){
   return copyText(text);
 }
 
+// ---------- Stay in Touch: the Founder view of the list (GWG BLD 1183) ----------
+// Signed with this device's Founder key (made in the Founder tab, kept in IndexedDB gg-founder as a non extractable key),
+// the same way field-guide/member-acct.js signs the Members view: "gg-founder|GET|<path>|<seconds>", good for 5 minutes.
+const API_BASE = window.GG_ACCOUNT_API || (/(^|\.)growwithgrounded\.com$/.test(location.hostname) ? 'https://api.growwithgrounded.com/v1' : '');
+const b64u = u8 => { let x = ''; u8 = new Uint8Array(u8); for (let i = 0; i < u8.length; i++) x += String.fromCharCode(u8[i]); return btoa(x).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+function founderKey(){
+  return new Promise(ok => {
+    try {
+      const r = indexedDB.open('gg-founder', 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('k');
+      r.onerror = () => ok(null);
+      r.onsuccess = () => { const d = r.result; try { const g = d.transaction('k', 'readonly').objectStore('k').get('sign'); g.onsuccess = () => { d.close(); ok(g.result || null); }; g.onerror = () => { d.close(); ok(null); }; } catch (e) { d.close(); ok(null); } };
+    } catch (e) { ok(null); }
+  });
+}
+async function signedGet(path){
+  const k = await founderKey(); if (!k || !k.priv) throw new Error('nokey');
+  const t = String(Math.floor(Date.now() / 1000));
+  const sig = await crypto.subtle.sign({name: 'ECDSA', hash: 'SHA-256'}, k.priv, new TextEncoder().encode('gg-founder|GET|' + path + '|' + t));
+  return fetch(API_BASE + path, {headers: {'X-GG-Client': '1', 'X-GG-Founder': t + '.' + b64u(sig)}, credentials: 'omit', cache: 'no-store'});
+}
+async function stayLoad(){
+  const T = S.stay;
+  if (!API_BASE){ T.err = 'The Grounded server address is missing on this page.'; rerender(true); return; }
+  T.busy = true; T.err = ''; rerender(true);
+  try {
+    const r = await signedGet('/founder/list'); const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.ok) throw new Error(j.why || 'server');
+    T.data = j; T.copied = {};
+  } catch (e) {
+    const w = e && e.message;
+    T.err = w === 'nokey' ? 'Make this device\'s Founder key first, in the Founder tab under Members.' : w === 'founder' ? 'The server is ready for this device\'s Founder key. Send it to Claude from the Founder tab, and Claude adds it.' : 'The server is out of reach right now. Try again in a little while.';
+  }
+  T.busy = false; rerender(true);
+}
+const stayPeople = () => arr(S.stay.data && S.stay.data.people);
+function stayBatches(){ const L = stayPeople(), out = []; for (let i = 0; i < L.length; i += BATCH) out.push(L.slice(i, i + BATCH)); return out; }
+const isoDay = ms => { const d = new Date(ms || 0); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+// CSV cells: quoted, and a cell that starts like a formula gets a leading apostrophe so a spreadsheet shows it as words.
+const csvCell = v => { let t = String(v == null ? '' : v); if (/^[=+\-@\t\r]/.test(t)) t = "'" + t; return '"' + t.replace(/"/g, '""') + '"'; };
+function stayCSV(){ return ['Email,First Name,Joined From,Confirmed'].concat(stayPeople().map(p => [p.email, p.first, p.source, isoDay(p.at)].map(csvCell).join(','))).join('\r\n') + '\r\n'; }
+function stayBlock(){
+  const T = S.stay, D0 = T.data, n = D0 ? D0.counts || {} : null;
+  let h = `<div class="row em-btns"><button type="button" class="btn ${D0 ? 'btn-line' : 'btn-gold'} btn-sm" data-ema="stay-load"${T.busy ? ' disabled' : ''}${fk('stay-load')}>${T.busy ? 'Reading the List' : D0 ? 'Refresh' : 'See the Stay in Touch List'}</button></div>`;
+  if (T.err) h += `<p class="em-note">${esc(T.err)}</p>`;
+  if (D0){
+    const B = stayBatches(), mine = new Set(people().filter(ready).map(p => String(p.email).toLowerCase()));
+    const both = stayPeople().filter(p => mine.has(String(p.email).toLowerCase()));
+    h += `<p class="em-count"><b>${n.confirmed || 0}</b> confirmed${n.pending ? `, and ${n.pending} waiting to confirm` : ''}.${D0.live === false ? ' Stay in Touch rests on the site until it goes live.' : ''}</p>`;
+    h += B.length ? `<div class="em-copy"><b>Stay in Touch</b><span class="em-n">${stayPeople().length} ready</span><div class="em-btns">${B.map((b, i) => { const done = T.copied[i];
+      return `<button type="button" class="btn ${done ? 'btn-line' : 'btn-gold'} btn-sm" data-ema="stay-addr" data-emv="${i}"${fk('stay-addr|' + i)}>${B.length > 1 ? `Copy Addresses, Batch ${i + 1} (${b.length})` : `Copy Addresses (${b.length})`}${done ? ': Copied' : ''}</button>`; }).join('')}</div></div>` : '<p class="em-sub">Confirmed readers show here.</p>';
+    if (both.length) h += `<p class="em-note">Also in your supporter groups: ${esc(both.map(p => p.email).join(', '))}. Copy one group or the other for an email that goes to both, so each person gets one copy.</p>`;
+    h += `<div class="row em-btns"><button type="button" class="btn btn-line btn-sm" data-ema="stay-csv"${stayPeople().length ? '' : ' disabled'}>Export (CSV)</button><button type="button" class="btn btn-line btn-sm" data-ema="stay-leave">Copy the Leave Line</button></div>`;
+    h += `<p class="em-tip">Every email to this list shows how to leave: tap Copy the Leave Line and paste it into the footer. The Export holds email, first name, the page they joined from, and the date they confirmed, for Founders only: keep it private, and delete it once used.</p>`;
+    h += `<details class="em-more"><summary>Everyone on Stay in Touch (${stayPeople().length})</summary><ul class="em-list">${stayPeople().map(p => `<li class="em-p"><div class="em-pn"><b>${p.first ? esc(p.first) : '<span class="em-soft">No first name given</span>'}</b></div><div class="em-pm"><span class="em-addr">${esc(p.email)}</span> <span class="em-soft">from ${esc(p.source || 'the site')}, confirmed ${esc(longDate(new Date(p.at)))}</span></div></li>`).join('') || '<li class="em-p em-soft">Confirmed readers show here.</li>'}</ul></details>`;
+    const L = arr(D0.left);
+    if (L.length) h += `<details class="em-more"><summary>Left in the Last 30 Days (${L.length})</summary><p class="em-sub">The server has already taken these off. Take them off any copy you keep, like a Gmail contact group.</p><ul class="em-ul">${L.map(x => `<li>${esc(x.email)} <span class="em-soft">${esc(longDate(new Date(x.at)))}</span></li>`).join('')}</ul></details>`;
+  }
+  return blk('Stay in Touch', h, 'Readers who joined on growwithgrounded.com and confirmed their email, read fresh from the Grounded server. Nothing of this list is saved on this device.', 'em-stay');
+}
+
 // ---------- views ----------
 const blk = (title, inner, sub, id) => `<section class="em-blk"${id ? ` id="${id}"` : ''}>${title ? `<h3>${esc(title)}</h3>` : ''}${sub ? `<p class="em-sub">${esc(sub)}</p>` : ''}${inner}</section>`;
 const SECS = [['list', 'The List'], ['templates', 'Templates'], ['prep', 'Prep']];
@@ -218,17 +285,20 @@ function copyRow(g){
     return `<button type="button" class="btn ${done ? 'btn-line' : 'btn-gold'} btn-sm" data-ema="addr" data-emv="${esc(k)}"${fk('addr|' + k)}>${B.length > 1 ? `Copy Addresses, Batch ${i + 1} (${b.length})` : `Copy Addresses (${b.length})`}${done ? ': Copied' : ''}</button>`; }).join('')}</div></div>`;
 }
 function vList(){
-  if (!lib()) return blk('The List', waiting(), 'Your supporters by group, ready for the Bcc line.');
+  const stayN = S.stay.data ? stayPeople().length : null;
+  const stayChip = `<button type="button" class="chip" data-ema="grp" data-emv="${STAY}" aria-pressed="${S.grp === STAY}"${fk('grp|' + STAY)}>Stay in Touch${stayN == null ? '' : ` (${stayN})`}</button>`;
+  if (!lib()) return `<div class="em-chips" role="group" aria-label="Groups">${stayChip}</div>` + stayBlock() + blk('The List', waiting(), 'Your supporters by group, ready for the Bcc line.');
+  if (S.grp === STAY) return `<div class="em-chips" role="group" aria-label="Groups"><button type="button" class="chip" data-ema="grp" data-emv="all" aria-pressed="false"${fk('grp|all')}>All (${people().length})</button>${groups().map(x => `<button type="button" class="chip" data-ema="grp" data-emv="${esc(x)}" aria-pressed="false"${fk('grp|' + x)}>${esc(x)} (${people().filter(p => p.group === x).length})</button>`).join('')}${stayChip}</div>` + stayBlock();
   const G = groups(), P = people(), g = S.grp === 'all' || G.includes(S.grp) ? S.grp : 'all';
   const shown = g === 'all' ? P : P.filter(p => p.group === g);
-  const chips = `<div class="em-chips" role="group" aria-label="Groups"><button type="button" class="chip" data-ema="grp" data-emv="all" aria-pressed="${g === 'all'}"${fk('grp|all')}>All (${P.length})</button>${G.map(x => `<button type="button" class="chip" data-ema="grp" data-emv="${esc(x)}" aria-pressed="${g === x}"${fk('grp|' + x)}>${esc(x)} (${P.filter(p => p.group === x).length})</button>`).join('')}</div>`;
+  const chips = `<div class="em-chips" role="group" aria-label="Groups"><button type="button" class="chip" data-ema="grp" data-emv="all" aria-pressed="${g === 'all'}"${fk('grp|all')}>All (${P.length})</button>${G.map(x => `<button type="button" class="chip" data-ema="grp" data-emv="${esc(x)}" aria-pressed="${g === x}"${fk('grp|' + x)}>${esc(x)} (${P.filter(p => p.group === x).length})</button>`).join('')}${stayChip}</div>`;
   const copy = blk('Copy Addresses', (g === 'all' ? G : [g]).map(copyRow).join(''), TIP + ' Each copy holds up to 25 addresses, ready to paste into Bcc.');
   const needs = shown.filter(p => !p.off && p.need);
   const notes = needs.length ? blk('Notes for Sending', `<ul class="em-ul">${[...new Set(needs.map(p => p.need))].map(n => `<li><b>${esc(n)}:</b> ${esc(needs.filter(p => p.need === n).map(p => p.name || p.email || 'Name to add').join(', '))}</li>`).join('')}</ul>`) : '';
   const rows = shown.map(p => `<li class="em-p${p.off ? ' off' : ''}"><div class="em-pn"><b>${p.name ? esc(p.name) : '<span class="em-soft">Name to add</span>'}</b>${p.role ? ` <span class="em-soft">${esc(p.role)}</span>` : ''}</div>
     <div class="em-pm"><span class="pill">${esc(p.group)}</span>${p.email ? ` <span class="em-addr">${esc(p.email)}</span>` : ''}</div>
     ${p.off ? `<div class="em-note">Left off mailings.</div>` : p.need ? `<div class="em-note">${esc(p.need)}.</div>` : ''}${p.notes ? `<div class="em-pnotes">${esc(p.notes)}</div>` : ''}</li>`).join('');
-  return chips + copy + notes + blk(g === 'all' ? 'Everyone' : g, `<ul class="em-list">${rows}</ul>`);
+  return chips + copy + (g === 'all' ? stayBlock() : '') + notes + blk(g === 'all' ? 'Everyone' : g, `<ul class="em-list">${rows}</ul>`);
 }
 function tplCard(t){
   return `<li class="em-t"><div class="em-tn"><b>${esc(t.name)}</b>${t.own ? ' <span class="pill">Your Own</span>' : ''}</div>
@@ -339,6 +409,19 @@ async function act(a, v){
       if (ok){ S.copied[v] = 1; toast('Copied ' + b.length + ' address' + (b.length === 1 ? '' : 'es') + '. Paste them into Bcc.'); rerender(true); }
       else toast('Copying needs a tap on this page. Try once more.');
       return; }
+    case 'stay-load': stayLoad(); return;
+    case 'stay-addr': {
+      const b = stayBatches()[+v]; if (!b) return;
+      const ok = await copyText(b.map(p => p.email).join(', '));
+      if (ok){ S.stay.copied[v] = 1; toast('Copied ' + b.length + ' address' + (b.length === 1 ? '' : 'es') + '. Paste them into Bcc.'); rerender(true); }
+      else toast('Copying needs a tap on this page. Try once more.');
+      return; }
+    case 'stay-csv': {
+      if (!stayPeople().length) return;
+      const blob = new Blob([stayCSV()], {type: 'text/csv;charset=utf-8'}), u = URL.createObjectURL(blob), a = document.createElement('a');
+      a.href = u; a.download = 'stay-in-touch-' + isoDay(Date.now()) + '.csv'; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(u), 4000); API.lastCSV = stayCSV(); toast('Exported ' + stayPeople().length + ' readers. Keep the file private.'); return; }
+    case 'stay-leave': toast(await copyText('[Leave Stay in Touch](https://' + LEAVE + ')') ? 'Leave Line copied. Paste it into the footer.' : 'Copying needs a tap on this page. Try once more.'); return;
     case 'use': startFrom(v); return;
     case 'open': S.draft = v; rerender(false); return;
     case 'close': S.draft = null; rerender(false); return;
@@ -397,7 +480,8 @@ const CSS = `
 .em-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;}.em-chips .chip{min-height:44px;}
 .em-blk .em-chips{margin:0;}
 .em-copy{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;border-top:1px solid var(--line);padding:10px 0;}.em-copy:first-of-type{border-top:0;}
-.em-copy .em-n{color:var(--ink-soft);font-size:14.5px;}.em-copy .em-btns{flex:1 1 100%;}
+.em-copy .em-n{color:var(--ink-soft);font-size:14.5px;}
+.em-count{margin:10px 0 4px;font-size:16px;}.em-copy .em-btns{flex:1 1 100%;}
 .em-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
 .em-ul{margin:0;padding-left:20px;}.em-ul li{margin:4px 0;overflow-wrap:anywhere;}
 .em-list,.em-tl,.em-dl{list-style:none;margin:0;padding:0;}
@@ -441,6 +525,6 @@ const API = window.GGEmail = {
   useSender(fn){ API.sender = typeof fn === 'function' ? fn : null; },
   sender: null,
   // For tests.
-  state: S, compose, docOf, blanksIn, fieldsOf, batchesOf, groups, people, last: null
+  state: S, compose, docOf, blanksIn, fieldsOf, batchesOf, groups, people, last: null, stayCSV, stayBatches, lastCSV: null
 };
 })();
