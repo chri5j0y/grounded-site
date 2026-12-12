@@ -468,7 +468,9 @@
      story with no entry (or a paragraph that no longer matches) simply keeps the painting it has. The Story Behind the Story
      and the Monthly Letter keep their plain pages. Made by patches/bld1169/map1169.py and sbmap1169.py in grounded-workshop. */
   var SB = {
-    s007: ['grounded-in-coffee', '122jq0r l9w3kg 1qa16ey i3npr4 a9r3zf'],
+    // BLD 1182: an optional third field names each painting's file, so a repainted scene gets a new name and caches refresh
+    // (scenes 1 and 2 repainted December 11, 2026: 01b, 02b; the old 01 and 02 stay on the site)
+    s007: ['grounded-in-coffee', '122jq0r l9w3kg 1qa16ey i3npr4 a9r3zf', '01b 02b 03 04 05'],
     s017: ['the-atypical-atheist', 'kqoy2a 12ifur2 1wtrjqq 9sd3l1'] // BLD 1170, from branch claude/bld1169-stories (the other storybooks stay saved there)
   };
   function sbKey(p) {
@@ -478,7 +480,8 @@
   }
   function sbOf(s) {
     var e = s && SB[s.id]; if (!e) return null;
-    return String(e[1]).split(' ').map(function (k, i) { return [k, ROOT + '/shared/stories/sb/' + e[0] + '/' + (i < 9 ? '0' : '') + (i + 1) + '.webp']; });
+    var F = e[2] ? String(e[2]).split(' ') : [];
+    return String(e[1]).split(' ').map(function (k, i) { return [k, ROOT + '/shared/stories/sb/' + e[0] + '/' + (F[i] || (i < 9 ? '0' : '') + (i + 1)) + '.webp']; });
   }
   // A lesson for the shared player: the title scene speaks the opening line, then the story a page at a time.
   // Each paragraph's sentences are the beats; short paragraphs share a page, a long one spans pages (always whole sentences).
@@ -591,7 +594,7 @@
   var BOOK = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg>';
   var SHARE = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="M8 8l4-4 4 4"/><path d="M5 12v6.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V12"/></svg>';
   var ROOT = (function () { try { var s = root.document && document.currentScript && document.currentScript.src; if (s) return new URL('..', s).href.replace(/\/$/, ''); } catch (e) {} return root.location ? location.origin : ''; })();
-  var READ_JS = '/read.js?v=c030', LEARN_JS = '/shared/gg-learn.js?v=c278';
+  var READ_JS = '/read.js?v=c030', LEARN_JS = '/shared/gg-learn.js?v=c282';
   var BOOKS = false; // BLD 1170: true on the Books page (mountBooks)
   function need(src, test) { return new Promise(function (ok) { if (test()) return ok(); var s = document.createElement('script'); s.src = ROOT + src; s.onload = s.onerror = function () { ok(); }; document.head.appendChild(s); }); }
   function css() { if (document.getElementById('gs-css')) return; var s = document.createElement('style'); s.id = 'gs-css'; s.textContent = CSS; document.head.appendChild(s); }
