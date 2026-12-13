@@ -15,7 +15,7 @@
 (function () {
   'use strict';
   if (window.GGList) return;
-  var LIST_LIVE = false;
+  var LIST_LIVE = true;
   var live = LIST_LIVE || window.GG_LIST_LIVE === true;
   var site = /(^|\.)growwithgrounded\.com$/.test(location.hostname);
   var API = window.GG_ACCOUNT_API || (site ? 'https://api.growwithgrounded.com/v1' : '');
