@@ -11,7 +11,7 @@
 (function () {
   if (window.GGList || document.querySelector('script[src*="gg-list.js"]')) return;
   var home = /(^|\.)growwithgrounded\.com$|^localhost$|^127\.0\.0\.1$/.test(location.hostname) ? '' : 'https://growwithgrounded.com';
-  var s = document.createElement('script'); s.src = home + '/shared/gg-list.js?v=c284'; s.defer = true;
+  var s = document.createElement('script'); s.src = home + '/shared/gg-list.js?v=c285'; s.defer = true;
   (document.head || document.documentElement).appendChild(s);
 })();
 
