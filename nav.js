@@ -15,7 +15,7 @@
   (document.head || document.documentElement).appendChild(s);
 })();
 
-/* Grounded shared menus (The Grounded Way, Resources, Services, About)
+/* Grounded shared menus (The Grounded Way, Resources, Speaking, About)
    One file, loaded by every Grounded site. To add a resource, add it to GN_GROUPS below.
    If this file ever fails to load, each site's plain Resources link still works. */
 (function () {
@@ -35,7 +35,7 @@
     lock: '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>'
   };
   // BLD 907 The One Grounded Way: the menu follows the one path. The Grounded Way first, with its age trees, seasons,
-  // and the Grove inside it; then Resources; Services and About have their own menus beside these.
+  // and the Grove inside it; then Resources; Speaking and About have their own menus beside these.
   // BLD 911 (Chris: "cards on The Grounded Way main nav menu need images.. and about cards"): every menu card shows a painting.
   var pic = function (path) { return '<img class="gn-mark gn-pic" src="' + HOME + path + '" alt="" width="42" height="42" loading="lazy">'; };
   var WAYIC = '<img class="gn-mark" src="' + HOME + '/shared/heroes/p/site-menu-tile-way-mark-tile.webp" alt="" width="42" height="42">';
@@ -62,10 +62,10 @@
       { id: 'library', title: 'Book Library', desc: 'The books behind Grounded, twenty years of study', href: HOME + '/library/', icon: pic('/shared/heroes/p/site-menu-tile-book-library-tile.webp'), bg: '#F1E6CC' },
       { id: 'readings', title: 'Readings Library', desc: 'Prayers, poems, blessings, songs, and stories for all faith traditions and everything in-between, with Listen', href: HOME + '/readings.html', icon: pic('/shared/heroes/p/site-menu-tile-readings-library-tile.webp'), bg: '#F1E6CC' },
       { id: 'ggn', title: 'Get Grounded Now', desc: 'Short guided videos to calm your body and come back to now', href: HOME + '/get-grounded-now.html', icon: pic('/shared/heroes/p/site-menu-tile-get-grounded-now-tile.webp'), bg: '#E3EFD6' },
-      { id: 'books', title: 'Books', desc: 'In the End, our first book: forty stories from the bedside', href: HOME + '/books.html', icon: pic('/shared/books/in-the-end-cover-600.webp'), bg: '#E6E3EE' } // BLD 1031
+      { id: 'books', title: 'Books', desc: 'In the End, our first book: forty stories to help you live and love well today', href: HOME + '/books.html', icon: pic('/shared/books/in-the-end-cover-600.webp'), bg: '#E6E3EE' } // BLD 1031
     ] },
     { name: 'Companion Apps', items: [
-      { id: 'heartwood', title: 'Heartwood', desc: 'For couples: the app every couple we marry receives', href: HOME + '/heartwood/', icon: pic('/shared/heroes/p/site-menu-tile-heartwood-tile.webp'), bg: '#E3EAF2' },
+      { id: 'heartwood', title: 'Heartwood', desc: 'For couples: a private app for the two of you', href: HOME + '/heartwood/', icon: pic('/shared/heroes/p/site-menu-tile-heartwood-tile.webp'), bg: '#E3EAF2' },
       { id: 'willow', title: 'Willow', desc: 'For the last season of life, and the people who love them', href: HOME + '/willow/', icon: pic('/shared/heroes/p/site-menu-tile-willow-tile.webp'), bg: '#E8ECDD' }
     ] },
     { name: 'For a Farewell', items: [
@@ -164,24 +164,22 @@
     return '@media (prefers-color-scheme: dark){' + scope(':root:not([data-theme="light"])') + '}' + scope(':root[data-theme="dark"]');
   }
 
-  /* The Services menu (BLD 972, Chris, "1": the six ceremonies, then For Groups with Speaking, Trainings, and For Organizations; each talk lives on Speaking and Training. BLD 932: Speaking and Training lists each talk and training page; BLD 931, Chris, firm: one plain name, "Services"; BLD 930 called it Ceremonies and Talks; was Ceremonies and Support, BLD 907; Services, GWG BLD 772):
-     life ceremonies first, then honoring a life, then Speaking and Training and For Organizations. Each row opens its own page;
-     See all ceremonies stays at the foot. It opens like Tools: a panel under the button on a computer, the menu's own sub-page on a phone. */
+  /* The Speaking menu (BLD 1191, Chris, December 14, 2026: Grounded makes and sells books and apps, sells Membership, and gives talks
+     and workshops around them). It replaced the Services menu (BLD 972, BLD 932, BLD 931): ceremonies are by personal request now,
+     on a private page that no menu or link names. Each row opens its own page; See All Talks and Workshops stays at the foot.
+     It opens like Tools: a panel under the button on a computer, the menu's own sub-page on a phone. */
   var SVC_GROUPS = [
-    { name: 'Ceremonies', items: [
-      ['Weddings', 'Your vows, with Heartwood for every couple', 'weddings'],
-      ['Elopements and Vow Renewals', 'Just the two of you, or saying it all again', 'elopements'],
-      ['Child and House Blessings', 'A new life, a new home', 'child-blessings'],
-      ['Milestones and New Beginnings', 'Sober years, a fresh start, a new chapter', 'milestones'],
-      ['Celebrations of Life', 'A day that sounds like the one you love', 'celebrations-of-life'],
-      ['Funerals and Memorials', 'Honest, personal services for the one you love', 'funerals-memorials']] },
+    { name: 'Talks', items: [
+      ['The Grounded Way: Built to Thrive', 'Whole person health, and the app to keep going', 'talk-grounded-way'],
+      ['Living Sober', 'A clear mind, a healthy body, and four steps for hard days', 'talk-living-sober'],
+      ["Ritual for Life's Milestones", 'How to mark big moments with meaning', 'talk-ritual'],
+      ['Compassion That Lasts', 'Keep caring deeply, and keep your own cup full', 'talk-compassion']] },
     { name: 'For Groups', items: [
-      ['Speaking', 'Talks for your event or gathering', 'speaking-training'],
+      ['Speaking and Training', 'Every talk and workshop, with prices', 'speaking-training'],
       ['Trainings for Your Team', 'Half day, full day, keynote, or virtual', 'trainings'],
       ['For Organizations', 'Membership Packs for your people', 'organizations']] }
   ];
-  var SVC_PIC = { weddings: '/shared/heroes/p/site-menu-tile-weddings-tile.webp', elopements: '/shared/heroes/p/site-menu-tile-elopements-tile.webp', 'child-blessings': '/shared/heroes/p/site-menu-tile-child-blessings-tile.webp', milestones: '/shared/heroes/p/site-menu-tile-milestones-tile.webp',
-    'celebrations-of-life': '/shared/heroes/p/site-menu-tile-celebrations-of-life-tile.webp', 'funerals-memorials': '/shared/heroes/p/site-menu-tile-funerals-memorials-tile.webp', 'speaking-training': '/shared/heroes/p/site-menu-tile-speaking-tile.webp', 'talk-grounded-way': '/shared/heroes/p/site-menu-tile-talk-grounded-way-tile.webp', 'talk-living-sober': '/shared/heroes/p/site-menu-tile-talk-living-sober-tile.webp',
+  var SVC_PIC = { 'speaking-training': '/shared/heroes/p/site-menu-tile-speaking-tile.webp', 'talk-grounded-way': '/shared/heroes/p/site-menu-tile-talk-grounded-way-tile.webp', 'talk-living-sober': '/shared/heroes/p/site-menu-tile-talk-living-sober-tile.webp',
     'talk-ritual': '/shared/heroes/p/site-menu-tile-talk-ritual-tile.webp', 'talk-compassion': '/shared/heroes/p/site-menu-tile-talk-compassion-tile.webp', trainings: '/shared/heroes/p/site-menu-tile-trainings-tile.webp', organizations: '/shared/heroes/p/site-menu-tile-organizations-tile.webp' };
   function onPage(href) {
     var a = (href.replace(HOME, '') || '/').replace(/\.html$/, ''), b = location.pathname.replace(/\.html$/, '');
@@ -205,12 +203,11 @@
     }).join('');
   }
   function wayBody() { return toolsBody(WAY_GROUPS); }
-  // BLD 909: About holds Contact and Rates, so the top bar stays short. BLD 933: For Organizations lives only under Services.
+  // BLD 909: About holds Contact, so the top bar stays short (BLD 1191: Rates retired). BLD 933: For Organizations lives only under Speaking.
   var ABOUT_ITEMS = [
     // BLD 1035: Books has its own place in the top bar now, so About keeps to the company.
     { title: 'About Us', desc: 'A life giving company: who we are and how we work', href: HOME + '/about.html', icon: pic('/shared/heroes/p/site-menu-tile-about-tile.webp'), bg: '#F1E6CC' },
-    { title: 'Contact', desc: 'Reach out. We reply within two days', href: HOME + '/contact.html', icon: pic('/shared/heroes/p/site-menu-tile-contact-tile.webp'), bg: '#F3E5CC' },
-    { title: 'Rates and Accessibility', desc: 'Everyone is welcome, whatever your budget', href: HOME + '/rates.html', icon: pic('/shared/heroes/p/site-menu-tile-rates-tile.webp'), bg: '#F1E6CC' }
+    { title: 'Contact', desc: 'Reach out. We reply within two days', href: HOME + '/contact.html', icon: pic('/shared/heroes/p/site-menu-tile-contact-tile.webp'), bg: '#F3E5CC' }
   ];
   function aboutBody() {
     return '<div class="gn-group"><div class="gn-h">About Grow With Grounded</div>' + ABOUT_ITEMS.map(function (t) {
@@ -352,7 +349,11 @@
     if (!menu) return;
     var links = Array.prototype.slice.call(menu.querySelectorAll('a'));
     var link = links.filter(function (a) { return /#tools$/.test(a.getAttribute('href') || '') || /^\s*(tools|resources)\s*$/i.test(a.textContent); })[0];
-    var svc = links.filter(function (a) { return /^\s*(services|ceremonies and support|ceremonies and talks)\s*$/i.test(a.textContent); })[0];
+    // BLD 1191: the Speaking menu. Any page still carrying the older Services link gets the Speaking link instead.
+    links.forEach(function (a) {
+      if (/^\s*(services|ceremonies and support|ceremonies and talks)\s*$/i.test(a.textContent)) { a.setAttribute('href', HOME + '/speaking-training.html'); a.textContent = 'Speaking'; a.classList.remove('current'); a.removeAttribute('aria-current'); }
+    });
+    var svc = links.filter(function (a) { return /^\s*speaking\s*$/i.test(a.textContent); })[0];
     if (!link && !svc) return;
     var about = links.filter(function (a) { return /^\s*about\s*$/i.test(a.textContent); })[0];
     var contact = links.filter(function (a) { return /^\s*contact\s*$/i.test(a.textContent); })[0];
@@ -376,14 +377,14 @@
     }
     // Contact moves inside About (it stays in the footer too)
     if (about && contact) {
-      if (/(^|\s)current(\s|$)/.test(contact.className) || contact.getAttribute('aria-current') || /^\/rates(\.html)?$/.test(location.pathname)) { about.classList.add('current'); about.setAttribute('aria-current', 'page'); }
+      if (/(^|\s)current(\s|$)/.test(contact.className) || contact.getAttribute('aria-current')) { about.classList.add('current'); about.setAttribute('aria-current', 'page'); }
       contact.parentNode.removeChild(contact);
     }
     if (way) dropdown(menu, way, { id: 'gn-way-panel', label: 'The Grounded Way', aria: 'The Grounded Way', body: wayBody, all: ['What Is The Grounded Way?', HOME + '/the-grounded-way.html'], width: 640, cls: 'gn-svc' });
     if (link) dropdown(menu, link, { id: 'gn-panel', label: 'Resources', aria: 'Grounded resources', body: toolsBody, all: ['See All Resources', HOME + '/tools.html'], width: 640, cls: 'gn-svc' });
-    if (svc) dropdown(menu, svc, { id: 'gn-svc-panel', label: 'Services', aria: 'Services', body: svcBody, all: ['See All Ceremonies', HOME + '/services.html'], width: 640, cls: 'gn-svc' });
+    if (svc) dropdown(menu, svc, { id: 'gn-svc-panel', label: 'Speaking', aria: 'Talks and workshops', body: svcBody, all: ['See All Talks and Workshops', HOME + '/speaking-training.html'], width: 640, cls: 'gn-svc' });
     if (about && contact) dropdown(menu, about, { id: 'gn-about-panel', label: 'About', aria: 'About Grow With Grounded', body: aboutBody, all: ['Our Story', HOME + '/about.html#your-guides'], width: 420, cls: 'gn-svc gn-one' });
-    // one order on every site: The Grounded Way, Resources, Services, Books, About
+    // one order on every site: The Grounded Way, Resources, Speaking, Books, About
     var tb = menu.querySelector('[aria-controls="gn-panel"]'), sb = menu.querySelector('[aria-controls="gn-svc-panel"]');
     if (tb && sb && (tb.compareDocumentPosition(sb) & Node.DOCUMENT_POSITION_PRECEDING)) tb.parentNode.insertBefore(sb, tb.nextSibling);
   }
@@ -502,7 +503,7 @@
     if (window.GGSearch && window.GGSearch.attach) return Promise.resolve(window.GGSearch);
     if (loading) return loading;
     loading = new Promise(function (ok) {
-      var s = document.createElement('script'); s.src = base + '/search.js?v=c278';
+      var s = document.createElement('script'); s.src = base + '/search.js?v=c286';
       s.onload = function () { ok(window.GGSearch); }; s.onerror = function () { loading = null; ok(null); };
       document.body.appendChild(s);
     });
@@ -528,9 +529,9 @@
     ov.innerHTML = '<div class="ggs-panel"><button type="button" class="ggs-close" aria-label="Close search">&times;</button>' +
       (onTools ? '' : '<form class="site-search" id="site-search" role="search" autocomplete="off">' +
       '<label class="ss-label" for="ss-q">Search Grow With Grounded</label>' +
-      '<p class="ss-hint">Services, When Life Changes guides, daily practices, tools, books, and stories, for every age. Your search stays on your device.</p>' +
-      '<div class="ss-field">' + icon + '<input id="ss-q" type="search" placeholder="Try: vaping, bullying, funeral, wedding cost" enterkeyhint="search"></div>' +
-      '<div class="ss-try" role="group" aria-label="Try a search"><button type="button" data-try="vaping">Vaping</button><button type="button" data-try="bullying">Bullying</button><button type="button" data-try="someone died">Someone died</button><button type="button" data-try="wedding">Weddings</button><button type="button" data-try="rates">Rates</button></div>' +
+      '<p class="ss-hint">Talks, When Life Changes guides, daily practices, tools, books, and stories, for every age. Your search stays on your device.</p>' +
+      '<div class="ss-field">' + icon + '<input id="ss-q" type="search" placeholder="Try: vaping, bullying, sleep, sober" enterkeyhint="search"></div>' +
+      '<div class="ss-try" role="group" aria-label="Try a search"><button type="button" data-try="vaping">Vaping</button><button type="button" data-try="bullying">Bullying</button><button type="button" data-try="someone died">Someone died</button><button type="button" data-try="sleep">Sleep</button><button type="button" data-try="living sober">Living Sober</button></div>' +
       '<p class="ss-status" id="ss-status" aria-live="polite"></p><div id="ss-results"></div></form>') + '</div>';
     document.body.appendChild(ov);
     function open() {

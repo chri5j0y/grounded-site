@@ -462,7 +462,7 @@
       var h = '<figure class="ggv-art"><img src="/shared/heroes/p/from-your-visit-wide.webp" alt="" loading="lazy"><figcaption><small>' + esc((NAME[tree] || '') + ' Guide visit') + '</small><b>From Your Visit</b></figcaption></figure>';
       var ask = askHtml(id, tree), cards = cardsHtml(id, tree, { asking: asking });
       h += ask + cards;
-      if (!ask && !cards) h += '<section class="ggv-card ggv-empty"><p>When you meet with a Grounded Guide, they can show you a Bring It Home code at the end of your visit. Scan it with this device, and your strong parts and the practices you chose to try land right here, on your own tree.</p></section>';
+      if (!ask && !cards) h += '<section class="ggv-card ggv-empty"><p>When you meet with a member of the Grounded team, they can show you a Bring It Home code at the end of your visit. Scan it with this device, and your strong parts and the practices you chose to try land right here, on your own tree.</p></section>';
       root.innerHTML = h;
     }
     root.addEventListener('click', function (e) {

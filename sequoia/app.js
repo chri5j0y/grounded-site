@@ -839,7 +839,7 @@ function buildPersonalSections(scores, includeStories) {
 }
 
 function inviteHtml() {
-  return `<p class="quiet-sub">Stories for this season of life are in <a class="text-link" href="https://growwithgrounded.com/books.html">In the End</a>, our book of true stories from the bedside.</p>`;
+  return `<p class="quiet-sub">Stories for this season of life are in <a class="text-link" href="https://growwithgrounded.com/books.html">In the End</a>, our book of stories to help you live and love well today.</p>`;
 }
 
 
