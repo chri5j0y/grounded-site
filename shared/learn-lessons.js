@@ -6967,7 +6967,7 @@ window.GG_LEARN = {
         ],
         [
          "Stories from Grounded",
-         "Real stories from the bedside"
+         "Stories to help you live and love well today"
         ],
         [
          "When Life Changes",
@@ -10998,7 +10998,7 @@ window.GG_LEARN = {
            "opts": [
             "Only at your yearly check-in",
             "In the Today tab, a little each day",
-            "Only with a Grounded Guide"
+            "Only on special days"
            ],
            "right": 1,
            "why": "Oak is built for small steps every day, in the Today tab.",

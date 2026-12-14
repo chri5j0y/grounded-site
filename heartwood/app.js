@@ -870,11 +870,11 @@
     return h + tgHtml();
   }
   // The First-Year Check-in invite: a time with Chris and Kayti around the first anniversary. BLD 934: the button opens the
-  // contact form on Wedding or vow renewal with the topic filled in (a choice the form has today).
+  // contact form with the topic filled in (BLD 1191: on A general question, a choice the form has today).
   function fyInvite() { return ATV ? avText('invite', 'Around your first anniversary, you are welcome to sit down with us for a First-Year Check-in. Bring your answers, and we will look back and ahead together.') : AF.firstYear.invite; }
   function bookBtn() {
     var label = ATV ? avText('book', 'Ask About a First-Year Check-in') : 'Ask About a First-Year Check-in';
-    return '<a class="btn btn-primary ff-sm" href="/contact.html#plan=' + encodeURIComponent('Wedding or vow renewal') + '&about=' + encodeURIComponent('First-Year Check-in') + '">' + esc(label) + '</a>';
+    return '<a class="btn btn-primary ff-sm" href="/contact.html#plan=' + encodeURIComponent('A general question') + '&about=' + encodeURIComponent('First-Year Check-in') + '">' + esc(label) + '</a>';
   }
   function vRound() {
     var w = V.who, k = V.rk, R = roundOf(k), d = dataOf(w), e = d.mo[k] || { r: {} };

@@ -1610,7 +1610,7 @@
   /* BLD 963: the Membership sheet: the Membership card (gg-member.js) and the Welcome to Membership video. */
   /* BLD 963: once a profile has Membership, Today offers the Welcome to Membership tour until it is watched or set aside
      (gg-wm-<profile>, this device). The tour itself is a page video (shared/page-videos.js, welcome-membership). */
-  var PV_SRC = '/shared/page-videos.js?v=c282';
+  var PV_SRC = '/shared/page-videos.js?v=c286';
   function wmKey() { return 'gg-wm-' + (S.id || ''); }
   function wmSeen() { try { return !!localStorage.getItem(wmKey()); } catch (e) { return true; } }
   function wmMark() { try { localStorage.setItem(wmKey(), String(Date.now())); } catch (e) {} }
@@ -2832,7 +2832,7 @@
   function fillFruit() { var el = document.getElementById('hm-fruit'); if (!el || el.firstChild) return; try { window.GGHealth.render(el, 'fruit', { bare: true }); } catch (e) { el.remove(); } }
 
   /* ---------- Library: search and the shelves, with real counts ---------- */
-  var LEARN_SRC = '/shared/learn-lessons.js?v=c278';
+  var LEARN_SRC = '/shared/learn-lessons.js?v=c286';
   var WELCOME_SRC = '/shared/learn-welcome.js?v=c259'; // BLD 975 (BLD 924): Welcome to The Grounded Way, one series per age group
   var GUIDES = { oak: ['/oak/guides.js?v=c242', 'OAK_GUIDES'], birch: ['/birch/guides.js?v=c234', 'BIRCH_GUIDES'], sequoia: ['/sequoia/guides.js?v=c234', 'SEQUOIA_GUIDES'], pine: ['/pine/guides.js?v=c234', 'PINE_GUIDES'] };
   var LIB = { load: null, guidesFor: null };
@@ -5566,7 +5566,7 @@
   }
   /* BLD 912 Round 2: the tree's own screens (Tree Settings, Week, Groundwork, Next Steps, Legacy Book, For Grown-ups,
      the kids' talks) run here in Home's window through a screen module (shared/home/<name>.js, GGScreen[name].open). */
-  var SCR_MOD = { settings: '/shared/home/settings.js?v=c278', week: '/shared/home/week.js?v=c278', ground: '/shared/home/groundwork.js?v=c278', next: '/shared/home/nextsteps.js?v=c278', legacy: '/shared/home/legacy.js?v=c278', guide: '/shared/home/grownup.js?v=c278', talk: '/shared/home/talk.js?v=c282', visit: '/shared/home/visit.js?v=c258', helper: '/shared/home/helper.js?v=c257' };
+  var SCR_MOD = { settings: '/shared/home/settings.js?v=c278', week: '/shared/home/week.js?v=c278', ground: '/shared/home/groundwork.js?v=c278', next: '/shared/home/nextsteps.js?v=c278', legacy: '/shared/home/legacy.js?v=c278', guide: '/shared/home/grownup.js?v=c286', talk: '/shared/home/talk.js?v=c282', visit: '/shared/home/visit.js?v=c286', helper: '/shared/home/helper.js?v=c257' };
   var SCR_READY = { visit: true, helper: true, settings: true, guide: true, talk: true, week: true, ground: true, next: true, legacy: true };
   var SCR_CTL = null;
   function openScreen(name, tree, extra) {
@@ -6440,7 +6440,7 @@
     if (MTR.src !== L) { MTR.src = L; MTR.list = arr(L.tracks).filter(function (t) { return t && t.id && arr(t.lessons).length; }).map(function (t) { return Object.assign({}, t, { member: 1 }); }); }
     return MTR.list;
   }
-  var PRINT_JS = '/shared/gg-print.js?v=c278';
+  var PRINT_JS = '/shared/gg-print.js?v=c286';
   function memberCert(t) {
     var dn = obj(homeRec().ldone), dates = arr(t && t.lessons).map(function (l) { return dn[l.id] || ''; }).filter(Boolean).sort();
     return load(PRINT_JS).then(function () { if (window.GGPrint && GGPrint.certificate) return GGPrint.certificate({ tree: 'house', name: S.p ? S.p.name : '', title: t.title, body: t.certLine || '', date: dates[dates.length - 1] || today() }); });

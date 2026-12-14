@@ -32,7 +32,6 @@
   'use strict';
   var ROUNDS = 250000, INV = 'gg_hw_inv', DBN = 'gg-hw', STORE = 'k', SLOT = 'key';
   var GLOBALS = ['BTV_Q', 'GM_FAITH', 'GM_RESULTS', 'GM_WB', 'GM_MONEY', 'GM_PR', 'GM_AFTER', 'GG_LEARN_GM', 'GM_TOGETHER'];
-  var ASK = '/contact.html#plan=Wedding%20or%20vow%20renewal', PROGRAM = '/weddings.html';
   var me = document.currentScript, APP = (me && me.getAttribute('data-app')) || '/heartwood/app.js', SAMPLE = (me && me.getAttribute('data-sample')) || '/heartwood/sample.js';
   var LIB = (me && me.getAttribute('data-lib')) || '/heartwood/lib-heartwood.js';
   var subtle = window.crypto && crypto.subtle, enc = new TextEncoder(), dec = new TextDecoder();
@@ -159,10 +158,9 @@
     var inv = savedInvite(), ready = sealed(LIBNOW);
     return '<div class="ff-card gold hw-note"><div class="eyebrow">A Sample of Heartwood</div><h2>Heartwood opens with the code we send you</h2>' +
       (WHY ? '<p class="hw-why">' + esc(WHY) + '</p>' : '') +
-      '<p>Every couple we marry receives Heartwood, your private app for the two of you. Here you can try ten of its questions, one of its Practices for Two, and two of its videos. Anything you write here stays on this device.</p>' +
+      '<p>Heartwood is your private app for the two of you. Here you can try ten of its questions, one of its Practices for Two, and two of its videos. Anything you write here stays on this device.</p>' +
       (inv && ready ? '' : '<p class="btv-small">Have your invite? Open the link we sent you on each of your phones, then type your code.</p>') +
-      '<div class="ff-row"><a class="btn btn-primary" href="' + ASK + '">Ask About Your Wedding</a>' +
-      (inv && ready ? '<button type="button" class="btn btn-secondary" data-hw="gate">I Have My Code</button>' : '<a class="btn btn-secondary" href="' + PROGRAM + '">About Weddings</a>') + '</div></div>';
+      (inv && ready ? '<div class="ff-row"><button type="button" class="btn btn-secondary" data-hw="gate">I Have My Code</button></div>' : '') + '</div>';
   }
   function gate(err) {
     note('');
@@ -211,11 +209,10 @@
     var h = $('gm-title'); if (h) h.textContent = title;
     var eb = q('.gm-eb'); if (eb) eb.textContent = 'After the Vows';
     var sub = q('.gm-sub'); if (sub) sub.textContent = t('sub', 'Your private app for your first year together: Practices for Two, check-ins for two, and short videos to watch side by side.');
-    var way = q('.gm-way'); if (way) way.innerHTML = '<a href="/weddings.html">' + esc('Heartwood: After the Vows comes with every wedding, elopement, and vow renewal we lead.') + '</a>';
     var tabs = $('gm-tabs');
     if (tabs) { tabs.setAttribute('aria-label', title); var bv = tabs.querySelector('[data-tab="before"]'); if (bv) bv.hidden = true; }
     var app = $('gm-app'); if (app) app.setAttribute('aria-label', title);
-    var more = $('hw-more'); if (more) more.innerHTML = 'We lead weddings and ceremonies for couples of all faith traditions and everything in-between. <a class="text-link" href="/contact.html">Say Hello</a>.';
+    var more = $('hw-more'); if (more) more.innerHTML = 'Heartwood is for couples of all faith traditions and everything in-between. Questions? <a class="text-link" href="/contact.html">Say Hello</a>.';
     var cl = $('hw-clear-p'); if (cl) cl.textContent = 'Done, or using a shared device? Clear Everything removes both partners’ check-ins, any card, and the key to Heartwood from this device.';
   };
 
