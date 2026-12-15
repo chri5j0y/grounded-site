@@ -153,7 +153,7 @@ const KDEF = {
     we:'our community', We:'Our community', checkin:'Group Check-in', plan:'Our Group Growth Plan', leader:'the leader', time:'15 to 30 minutes', faith:'faith', wall:false, trees:true },
   group: { name:'Small Group', long:'Small or Discussion Group', fits:'A support group, a book or study group, or a residents’ group.', namePrompt:'What do you call your group?', nameExample:'Thursday Caregivers',
     we:'our group', We:'Our group', checkin:'Group Check-in', plan:'Our Group Growth Plan', leader:'the leader', time:'15 to 30 minutes', faith:'ask', wall:false, trees:true },
-  team: { name:'Team', long:'Team or Workplace', fits:'A hospice or hospital team, church staff, school staff, or a nonprofit team.', namePrompt:'What do you call your team grove?', nameExample:'North Hospice Team',
+  team: { name:'Team', long:'Team or Workplace', fits:'A workplace team, church staff, school staff, or a nonprofit team.', namePrompt:'What do you call your team grove?', nameExample:'North Office Team',
     we:'our team', We:'Our team', checkin:'Team Check-in', plan:'Our Team Plan', leader:'the team lead', time:'10 to 15 minutes', faith:'plain', wall:false, trees:false }
 };
 function KW(kind) { const k = kind || (G && G.kind) || 'family'; return Object.assign({}, KDEF[k] || KDEF.family, ((GK.kinds || {})[k]) || {}); }
@@ -763,7 +763,7 @@ function viewSetup() {
   }
   if (!G && !famShared) h += fgCard();
   if (!G) h += `<div class="card"><h3>From Your Guide's Visit</h3><p>Did a Grove Guide visit your family and send your check-in and plan? Open them here with the link or message and the 8-letter code.</p><button class="btn btn-line btn-sm" data-act="gvload">From Your Guide's Visit</button></div>`;
-  if (!G) h += `<div class="card gv-next"><h3>The Grove for Classrooms</h3><p>Calm, connected classrooms in a few minutes a day: Class Resets, a Class Screen for the smartboard, Teacher's Day, and painted practice cards. Start with a 4-Week Pilot, or sponsor a classroom for a teacher you know.</p><div class="tools-row" style="justify-content:flex-start"><a class="btn btn-gold btn-sm" href="/classrooms/">See The Grove for Classrooms</a><a class="btn btn-line btn-sm" href="/classrooms/sponsor.html">Sponsor a Classroom</a><button type="button" class="btn btn-line btn-sm" data-gc-video="teachers">Watch: For Teachers</button></div></div>`; // BLD 982
+  // BLD 1199: The Grove for Classrooms is paused (unlisted); its card rests here until it returns (patches/bld1199/VAULT1199.md).
   if (!G) h += `<div class="card"><h3>Your tree is yours. The grove is ours.</h3><p>Everyone tends their own tree in The Grounded Way, at Home. The Grove is shared ground: check in together, make a plan together, and do a few things side by side.</p></div>`;
   return h + helpCardHtml();
 }
@@ -1332,7 +1332,7 @@ function viewTogether() {
    Our Circle, and a Hard Season. Nothing is hidden. Deep links: #life, #life=<id>. */
 const GGD = window.GROVE_GUIDES || { rings: [], topics: [], practices: [] };
 const LC_RINGS = GGD.rings || [], LC = GGD.topics || [];
-const GV_SRC = '/grove/guide-videos.js?v=c234';
+const GV_SRC = '/grove/guide-videos.js?v=c289';
 const KIND_NAME = { family: 'Family', classroom: 'Classroom', faith: 'Faith Community', group: 'Small Group', team: 'Team' };
 // BLD 911: a guide of one of the six age trees plays in The Grounded Way (/home/?guide=<id>&tree=<tree>); Willow keeps its own page.
 const TREE_LINK = { maple: ['The Grounded Way', '', 'for grown-ups of kids, ages 5 to 10'], aspen: ['The Grounded Way', '', 'for grown-ups of middle schoolers'], pine: ['The Grounded Way', '', 'for ages 14 to 17'], birch: ['The Grounded Way', '', 'for ages 18 to 25'], oak: ['The Grounded Way', '', 'for grown-ups'], sequoia: ['The Grounded Way', '', 'for older adults'] }; // BLD 1198: willow ('Willow', its #guide= link, 'for hospice families') rests in the Field Guide's vault
@@ -1444,7 +1444,7 @@ function viewLife() {
     <p>For a family, a class, a faith community, a group, or a team. Each guide has two views: For the Group, to read together, and For the Leader, for the grown-up, teacher, pastor, group leader, or team lead guiding the way. Each has two short videos, a few Together practices, and links to the guides in each person's own tree, in The Grounded Way.</p></div>`;
   if (!LC.length) return h + `<div class="card"><p>The guides are on the way.</p></div>` + helpCardHtml();
   lcStyle();
-  h += `<input class="gv-input gv-lc-search" id="gv-lcq" type="search" placeholder="Search: a move, a new baby, hospice, a team..." aria-label="Search the guides" value="${esc(st.q)}" enterkeyhint="search">
+  h += `<input class="gv-input gv-lc-search" id="gv-lcq" type="search" placeholder="Search: a move, a new baby, a loss, a team..." aria-label="Search the guides" value="${esc(st.q)}" enterkeyhint="search">
     <div class="gv-chips" role="group" aria-label="Filter by topic"><button type="button" class="chip${st.ring === 'all' ? ' on' : ''}" aria-pressed="${st.ring === 'all'}" data-act="lc-ring" data-id="all">All Topics</button>${filled.map(r => `<button type="button" class="chip${st.ring === r.key ? ' on' : ''}" aria-pressed="${st.ring === r.key}" data-act="lc-ring" data-id="${r.key}" style="--rc:${r.color}">${esc(r.name)}</button>`).join('')}</div>`;
   if (G && G.lockOn && !vaultOpen()) h += `<p class="muted">${icon('lock', 'gv-ic-inline')} Unlock the grove to see Picked for Us, from your check-in and What's Changed Lately. <button class="text-btn" data-act="unlock">Unlock</button></p>`;
   h += `<div id="gv-lclist">${lcListHtml()}</div>`;
@@ -1956,7 +1956,7 @@ function moveOnHtml(all) {
   let h = `<div class="card gv-moveon"><h3>Where to Grow Next</h3>`;
   if (kind === 'faith' || kind === 'group') h += `<p><b>Take The Grove Home.</b> ${esc(moW('takeHome', 'Members can start a Family grove of their own at home. Print a card to hand out.'))}</p><button class="btn btn-line btn-sm" data-act="print" data-id="home">Print the Take Home Card</button>`;
   if (kind === 'classroom' && all) h += `<p><b>Close Our Class Grove.</b> ${esc(moW('closeClass', 'At the end of the year: a goodbye circle, the certificate, and then the class grove is cleared from this device.'))}</p><button class="btn btn-line btn-sm" data-act="closeclass">Close Our Class Grove</button>`;
-  if (kind === 'classroom') h += `<p><b>For You, the Teacher.</b> Tend your own tree too, private to you, in The Grounded Way: a few minutes for your own mind, body, spirit, and relationships.</p><div class="tools-row" style="justify-content:flex-start">${ownTreeChips()}<a class="btn btn-line btn-sm" href="/classrooms/pilot.html">The 4-Week Classroom Pilot</a></div>`; // BLD 982: a class grove speaks to the teacher only
+  if (kind === 'classroom') h += `<p><b>For You, the Teacher.</b> Tend your own tree too, private to you, in The Grounded Way: a few minutes for your own mind, body, spirit, and relationships.</p><div class="tools-row" style="justify-content:flex-start">${ownTreeChips()}</div>`; // BLD 982: a class grove speaks to the teacher only (BLD 1199: the Classroom Pilot button rests while The Grove for Classrooms is paused)
   else h += `<p><b>Start Your Own Tree.</b> ${esc(moW('ownTree', 'Everyone can tend their own tree, private to them, in The Grounded Way.'))}</p><div class="tools-row" style="justify-content:flex-start">${ownTreeChips()}</div>`;
   return h + `</div>`;
 }
@@ -2075,7 +2075,7 @@ function viewHow() {
     <p>One backup file holds every grove, every profile on this device (each still locked), and settings. Load it on another device to bring everything back, or to combine two devices. Each grove can also be saved to its own locked file in Settings.</p>
     <div class="btn-row"><button type="button" class="btn btn-secondary btn-sm" onclick="GGBackupGo('make')">Back up everything</button><button type="button" class="btn btn-secondary btn-sm" onclick="GGBackupGo('pick')">Load a backup</button></div>
     <h3>When Life Changes Together</h3>
-    <p>Guides for the changes a family, class, faith community, group, or team goes through together: a new baby or a move, illness and hospice, a loss, scary news, a hard day at school, a leader leaving, a hard season at work. Each has a view For the Group and a view For the Leader, two short videos, Together practices, and links to the guides in each person's own tree, in The Grounded Way. Picked for Us puts first the guides that fit what your grove shared in its check-in and What's Changed Lately.</p>
+    <p>Guides for the changes a family, class, faith community, group, or team goes through together: a new baby or a move, illness, a loss, scary news, a hard day at school, a leader leaving, a hard season at work. Each has a view For the Group and a view For the Leader, two short videos, Together practices, and links to the guides in each person's own tree, in The Grounded Way. Picked for Us puts first the guides that fit what your grove shared in its check-in and What's Changed Lately.</p>
     <h3>Learn Together</h3>
     <p>Learn has short videos for every grove: Start Here, Using The Grove, Tend Four, Grow Two, Together, and Leading a Grove for the people who lead one. Finishing Using The Grove, Tend Four, Grow Two, Together, or Leading a Grove brings a Certificate of Completion. Do This Together has practices to do side by side, For Families, For Classes, For Faith Communities and Groups, and For Teams. A Faith version plays only in a grove that chose Faith words.</p>
     <h3>Coming later</h3>

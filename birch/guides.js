@@ -2311,16 +2311,7 @@ const LC_TOPICS = [
    "Stress or low mood that lasts two weeks or more: talk with a doctor or counselor. The NAMI HelpLine can help you find support: call 1-800-950-6264 or text NAMI to 62640, weekdays.",
    "Danger right now: call 911."
   ],
-  "more": [
-   [
-    "Heartwood, the Couples App",
-    "https://growwithgrounded.com/heartwood/"
-   ],
-   [
-    "Preview Heartwood, the Couples App",
-    "https://growwithgrounded.com/heartwood/"
-   ]
-  ]
+  "more": []
  },
  {
   "id": "parents-adult",

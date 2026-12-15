@@ -3084,6 +3084,8 @@
   var APPNAME = { maple: 'The Grounded Way', aspen: 'The Grounded Way', pine: 'The Grounded Way', birch: 'The Grounded Way', oak: 'The Grounded Way', sequoia: 'The Grounded Way', willow: 'Willow', grove: 'The Grove' };
   var FROM = { maple: 'The Grounded Way', aspen: 'The Grounded Way', pine: 'The Grounded Way', birch: 'The Grounded Way', oak: 'The Grounded Way', sequoia: 'The Grounded Way', willow: 'Willow', practice: 'Practice' };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  // BLD 1199: the end of life guides rest in the Field Guide's vault (field-guide/vault/guides-eol.js), so the shelf lists none of them.
+  var VAULTED = { 'maple:dying': 1, 'oak:dying-loved': 1, 'oak:own-death': 1, 'oak:eol-plan': 1, 'oak:bedside': 1, 'oak:after-death': 1, 'sequoia:facing-death': 1, 'grove:hospice': 1, 'grove:hard-death': 1, 'grove:hard-things': 1 };
   function books(tool, id) { return (LINKS[tool + ':' + id] || []).filter(function (b) { return BOOKS[b]; }); }
   function html(tool, id) {
     var list = books(tool, id); if (!list.length) return '';
@@ -3093,7 +3095,7 @@
   }
   function forBook(no) {
     var out = [];
-    Object.keys(LINKS).forEach(function (k) { if (LINKS[k].indexOf(no) >= 0) { var i = k.indexOf(':'), tool = k.slice(0, i), id = k.slice(i + 1); if (tool === 'willow') return; out.push({ tool: tool, from: FROM[tool], title: TITLES[k] || id, href: guideHref(tool, id) }); } });
+    Object.keys(LINKS).forEach(function (k) { if (LINKS[k].indexOf(no) >= 0) { var i = k.indexOf(':'), tool = k.slice(0, i), id = k.slice(i + 1); if (tool === 'willow' || VAULTED[k]) return; out.push({ tool: tool, from: FROM[tool], title: TITLES[k] || id, href: guideHref(tool, id) }); } });
     // Pieces drawn from the book (GWG BLD 787), first.
     var used = (typeof USED !== 'undefined' && USED[no]) || [], seen = {};
     var mine = used.map(function (u) {

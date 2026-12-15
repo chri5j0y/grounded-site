@@ -53,19 +53,15 @@
       { id: 'grove', title: 'The Grove', desc: 'For families, faith communities, groups, and teams, side by side', href: HOME + '/grove/', icon: pic('/shared/heroes/p/site-menu-tile-the-grove-tile.webp'), bg: '#E3EFD6' }
     ] }
   ];
-  // BLD 933 (Chris: "many of these items are not tools", then "1"; menu-plan.md): Tools is Resources. Heartwood is
-  // its own Companion App (Willow and the farewell helpers moved to the Field Guide's vault in BLD 1198). The Field Guide is internal: it leaves the
-  // public menus, with a small For Our Team link in every footer.
+  // BLD 933 (Chris: "many of these items are not tools", then "1"; menu-plan.md): Tools is Resources. Willow and the farewell
+  // helpers moved to the Field Guide's vault in BLD 1198. BLD 1199 (the site audit): the menu shows Grounded's own work; the
+  // Book Library and Get Grounded Now stay quiet (footer, Resources page, and search), Heartwood is paused (unlisted), and the
+  // Field Guide is internal, out of every menu and footer (team members get its address directly).
   var GN_GROUPS = [
     { name: 'For Every Day', items: [
       { id: 'recipes', title: 'Grounded Recipes', desc: 'Every meal and the big days, sized for your table, with ingredients, steps, and a calm voice to guide you', href: HOME + '/recipes/', icon: pic('/shared/heroes/p/site-menu-tile-grounded-recipes-tile.webp'), bg: '#F3E5CC' },
-      { id: 'library', title: 'Book Library', desc: 'The books behind Grounded, twenty years of study', href: HOME + '/library/', icon: pic('/shared/heroes/p/site-menu-tile-book-library-tile.webp'), bg: '#F1E6CC' },
       { id: 'readings', title: 'Readings Library', desc: 'Prayers, poems, blessings, songs, and stories for all faith traditions and everything in-between, with Listen', href: HOME + '/readings.html', icon: pic('/shared/heroes/p/site-menu-tile-readings-library-tile.webp'), bg: '#F1E6CC' },
-      { id: 'ggn', title: 'Get Grounded Now', desc: 'Short guided videos to calm your body and come back to now', href: HOME + '/get-grounded-now.html', icon: pic('/shared/heroes/p/site-menu-tile-get-grounded-now-tile.webp'), bg: '#E3EFD6' },
       { id: 'books', title: 'Books', desc: 'In the End, our first book: forty stories to help you live and love well today', href: HOME + '/books.html', icon: pic('/shared/books/in-the-end-cover-600.webp'), bg: '#E6E3EE' } // BLD 1031
-    ] },
-    { name: 'Companion Apps', items: [
-      { id: 'heartwood', title: 'Heartwood', desc: 'For couples: a private app for the two of you', href: HOME + '/heartwood/', icon: pic('/shared/heroes/p/site-menu-tile-heartwood-tile.webp'), bg: '#E3EAF2' }
     ] }
     // BLD 1198: Willow and the farewell helpers (Planning a Farewell, Obituary Helper, Eulogy Helper) rest in the Field
     // Guide's vault, off the public menu; patches/bld1198/VAULT.md in the workshop has the lines to bring them back.
@@ -163,16 +159,13 @@
   var SVC_GROUPS = [
     { name: 'Talks', items: [
       ['The Grounded Way: Built to Thrive', 'Whole person health, and the app to keep going', 'talk-grounded-way'],
-      ['Living Sober', 'A clear mind, a healthy body, and four steps for hard days', 'talk-living-sober'],
-      ["Ritual for Life's Milestones", 'How to mark big moments with meaning', 'talk-ritual'],
-      ['Compassion That Lasts', 'Keep caring deeply, and keep your own cup full', 'talk-compassion']] },
+      ['Living Sober', 'A clear mind, a healthy body, and four steps for hard days', 'talk-living-sober']] }, // BLD 1199: two talks paused (unlisted)
     { name: 'For Groups', items: [
-      ['Speaking and Training', 'Every talk and workshop, with prices', 'speaking-training'],
-      ['Trainings for Your Team', 'Half day, full day, keynote, or virtual', 'trainings'],
+      ['Speaking and Training', 'Every talk and workshop, from an hour to a full day, with prices', 'speaking-training'],
       ['For Organizations', 'Membership Packs for your people', 'organizations']] }
   ];
   var SVC_PIC = { 'speaking-training': '/shared/heroes/p/site-menu-tile-speaking-tile.webp', 'talk-grounded-way': '/shared/heroes/p/site-menu-tile-talk-grounded-way-tile.webp', 'talk-living-sober': '/shared/heroes/p/site-menu-tile-talk-living-sober-tile.webp',
-    'talk-ritual': '/shared/heroes/p/site-menu-tile-talk-ritual-tile.webp', 'talk-compassion': '/shared/heroes/p/site-menu-tile-talk-compassion-tile.webp', trainings: '/shared/heroes/p/site-menu-tile-trainings-tile.webp', organizations: '/shared/heroes/p/site-menu-tile-organizations-tile.webp' };
+    organizations: '/shared/heroes/p/site-menu-tile-organizations-tile.webp' };
   function onPage(href) {
     var a = (href.replace(HOME, '') || '/').replace(/\.html$/, ''), b = location.pathname.replace(/\.html$/, '');
     return a === b;
@@ -373,7 +366,7 @@
       contact.parentNode.removeChild(contact);
     }
     if (way) dropdown(menu, way, { id: 'gn-way-panel', label: 'The Grounded Way', aria: 'The Grounded Way', body: wayBody, all: ['What Is The Grounded Way?', HOME + '/the-grounded-way.html'], width: 640, cls: 'gn-svc' });
-    if (link) dropdown(menu, link, { id: 'gn-panel', label: 'Resources', aria: 'Grounded resources', body: toolsBody, all: ['See All Resources', HOME + '/tools.html'], width: 640, cls: 'gn-svc' });
+    if (link) dropdown(menu, link, { id: 'gn-panel', label: 'Resources', aria: 'Grounded resources', body: toolsBody, all: ['See All Resources', HOME + '/tools.html'], width: 420, cls: 'gn-svc gn-one' }); // BLD 1199: one group now
     if (svc) dropdown(menu, svc, { id: 'gn-svc-panel', label: 'Speaking', aria: 'Talks and workshops', body: svcBody, all: ['See All Talks and Workshops', HOME + '/speaking-training.html'], width: 640, cls: 'gn-svc' });
     if (about && contact) dropdown(menu, about, { id: 'gn-about-panel', label: 'About', aria: 'About Grow With Grounded', body: aboutBody, all: ['Our Story', HOME + '/about.html#your-guides'], width: 420, cls: 'gn-svc gn-one' });
     // one order on every site: The Grounded Way, Resources, Speaking, Books, About
@@ -495,7 +488,7 @@
     if (window.GGSearch && window.GGSearch.attach) return Promise.resolve(window.GGSearch);
     if (loading) return loading;
     loading = new Promise(function (ok) {
-      var s = document.createElement('script'); s.src = base + '/search.js?v=c288';
+      var s = document.createElement('script'); s.src = base + '/search.js?v=c289';
       s.onload = function () { ok(window.GGSearch); }; s.onerror = function () { loading = null; ok(null); };
       document.body.appendChild(s);
     });

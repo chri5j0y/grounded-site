@@ -14,7 +14,7 @@
 (function () {
   'use strict';
   if (window.GGFieldGuidePage) return;
-  var READ = '/read.js?v=c288', LEARN = '/shared/gg-learn.js?v=c288', LESSONS = '/shared/learn-lessons.js?v=c286', GUIDES = '/oak/guide-videos.js?v=c288';
+  var READ = '/read.js?v=c288', LEARN = '/shared/gg-learn.js?v=c289', LESSONS = '/shared/learn-lessons.js?v=c286', GUIDES = '/oak/guide-videos.js?v=c289';
   var ACC = '#6E4A14';
   var SAMPLES = [
     { id: 'ok-s-listen', kind: 'lesson', track: 'oak-shelter', eyebrow: 'From Oak Learn', title: 'Listening Beneath the Words' },

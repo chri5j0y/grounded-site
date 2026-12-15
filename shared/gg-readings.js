@@ -102,10 +102,11 @@
     churchofscotland: 'Church of Scotland', freechurchofscotland: 'Free Church of Scotland', brahmo: 'Brahmo Samaj', rosary: 'The Rosary', requiem: 'Requiem and Funeral' };
   var TYPE = { prayer: 'Prayer', scripture: 'Scripture', blessing: 'Blessing', poem: 'Poem', hymn: 'Hymn', song: 'Song', story: 'Story', reflection: 'Reflection', litany: 'Litany', chant: 'Chant' };
   var TYPES = ['prayer', 'scripture', 'blessing', 'poem', 'hymn', 'song', 'story', 'reflection', 'litany', 'chant'];
-  var OCC = { funeral: 'Funerals', dying: 'The Last Days', grief: 'Grief', comfort: 'Comfort', wedding: 'Weddings', birth: 'Birth and New Life', blessing: 'Blessings',
+  // BLD 1199 (the site audit): everyday reading and family milestones lead; the funeral and last days readings stay, named gently, at the end.
+  var OCC = { funeral: 'Remembering a Life', dying: 'Saying Goodbye', grief: 'Grief', comfort: 'Comfort', wedding: 'Weddings', birth: 'Birth and New Life', blessing: 'Blessings',
     celebration: 'Celebrations', daily: 'Every Day', gratitude: 'Gratitude', healing: 'Healing', home: 'Home', nature: 'Nature', hope: 'Hope', peace: 'Peace',
     forgiveness: 'Forgiveness', morning: 'Morning', evening: 'Evening', season: 'The Seasons' };
-  var OCCS = ['funeral', 'dying', 'grief', 'comfort', 'wedding', 'birth', 'blessing', 'celebration', 'daily', 'gratitude', 'healing', 'home', 'nature', 'hope', 'peace', 'forgiveness', 'morning', 'evening', 'season'];
+  var OCCS = ['daily', 'morning', 'evening', 'birth', 'home', 'wedding', 'blessing', 'celebration', 'gratitude', 'comfort', 'hope', 'peace', 'healing', 'nature', 'forgiveness', 'season', 'grief', 'funeral', 'dying'];
   // BLD 973: the Readings Library page shows kind tabs, each with its own color (opts.tabs); a tab can hold several kinds.
   var KTABS = [['prayer', 'Prayers', ['prayer', 'litany', 'chant']], ['scripture', 'Scripture', ['scripture']], ['blessing', 'Blessings', ['blessing']], ['poem', 'Poems', ['poem']],
     ['hymn', 'Hymns and Songs', ['hymn', 'song']], ['reflection', 'Reflections', ['reflection']], ['story', 'Stories', ['story']]];
