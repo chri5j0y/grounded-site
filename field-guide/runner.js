@@ -255,8 +255,8 @@ function fieldHTML(p, f){
 // ---------- tools ----------
 const TOOL_T = {intake: 'Open the Intake Session', farewell: 'Open the Farewell Planning Session', wedding: 'Open the Wedding Planning Session', marriage: 'Open The Grounded Marriage', services: 'Open the Service Builder', eulogy: 'Open the Eulogy Helper', obituary: 'Open the Obituary Helper'};
 const TREE_TABS = ['oak', 'sequoia', 'pine', 'birch', 'maple', 'aspen', 'willow', 'grove'];
-const TOOL_URL = {eulogy: 'eulogy-helper.html', obituary: 'obituary-helper.html'};
-const toolURL = t => t.url || TOOL_URL[t.tool] || '';
+const TOOL_URL = {eulogy: 'field-guide/vault/eulogy-helper.html', obituary: 'field-guide/vault/obituary-helper.html'}; // BLD 1198: the helpers rest in the vault
+const toolURL = t => { const u = t.url || TOOL_URL[t.tool] || ''; const v = u && window.GFGVaultHref ? window.GFGVaultHref(SITE + u.replace(/^\/+/, '')) : ''; return v ? v.replace(/^https?:\/\/[^/]+\//, '') : u; }; // BLD 1198: an old helper address opens its vault copy
 const toolLabel = t => t.label || TOOL_T[t.tool] || (TREE_TABS.includes(t.tool) ? 'Open ' + t.tool.charAt(0).toUpperCase() + t.tool.slice(1) : 'Open');
 function toolsHTML(p, L, where){
   L = arr(L); if (!L.length) return '';

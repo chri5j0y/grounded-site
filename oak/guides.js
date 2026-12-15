@@ -60,12 +60,9 @@ const L = {
   m211: ["211, United Way", "https://www.211unitedway.org"],
   vcl: ["Veterans Crisis Line", "https://www.veteranscrisisline.net"],
   mdva: ["Minnesota Department of Veterans Affairs", "https://mn.gov/mdva/"],
-  // Grow With Grounded tools named in Learn more (GWG BLD 793)
-  willow: ["Willow by Grow With Grounded, for hospice", "https://growwithgrounded.com/willow/"],
-  sequoia: ["Sequoia by Grow With Grounded, for 60 and up", "https://growwithgrounded.com/home/?tree=sequoia"],
-  farewell: ["Planning a Farewell by Grow With Grounded", "https://growwithgrounded.com/planning-a-farewell.html"],
-  obit: ["Obituary Helper by Grow With Grounded", "https://growwithgrounded.com/obituary-helper.html"],
-  eulogy: ["Eulogy Helper by Grow With Grounded", "https://growwithgrounded.com/eulogy-helper.html"]
+  // Grow With Grounded tools named in Learn more (GWG BLD 793). BLD 1198: willow, farewell, obit, and eulogy rest in the
+  // Field Guide's vault (patches/bld1198/VAULT.md in the workshop has their lines).
+  sequoia: ["Sequoia by Grow With Grounded, for 60 and up", "https://growwithgrounded.com/home/?tree=sequoia"]
 };
 
 const LC_TOPICS = [
@@ -375,7 +372,7 @@ const LC_TOPICS = [
   faith: "Blessings, prayers, anointing, reading sacred words, or singing familiar songs can be powerful at the end of life. Invite your chaplain or faith leader in.",
   practices: ["roots|Prayer", "branches|Family", "branches|Provide Care", "bark|Capture the Moment"],
   reach: ["Ask hospice for chaplain or social work support.", "After the death, see the guide on the first days after a death."],
-  more: [L.convo, L.dougy, L.willow], kids: "dying" },
+  more: [L.convo, L.dougy], kids: "dying" },
 
 { id: "ambiguous-loss", ring: "loss", title: "Ambiguous Loss", keys: "ambiguous loss estranged missing dementia addiction not the same person grief without death", parts: ["roots", "branches", "bark"],
   quick: ["Some losses have no clear ending: dementia, estrangement, addiction, a missing person.", "Grieving someone still living is real grief.", "Hold two truths: they are here, and they are gone in ways that matter.", "Find meaning without waiting for closure."],
@@ -477,7 +474,7 @@ const LC_TOPICS = [
   faith: "Every tradition has something to say about death. Rituals, prayers, confession, blessing, and simply being accompanied can bring deep peace.",
   practices: ["roots|Prayer", "branches|Make Peace", "bark|Write Your Story", "bark|Capture the Moment"],
   reach: ["Ask your care team for hospice or palliative care, and for a chaplain.", "Unbearable distress: ask your team for help now; it can be eased."],
-  more: [L.convo, L.caringinfo, L.willow], kids: "dying" },
+  more: [L.convo, L.caringinfo], kids: "dying" },
 
 { id: "eol-plan", ring: "health", title: "Making an End-of-Life Plan", keys: "advance directive living will health care proxy power of attorney plan wishes end of life", parts: ["trunk", "branches"],
   quick: ["Planning ahead is a gift to the people you love.", "Choose a health care agent who will honor your wishes.", "Put your wishes in writing with an advance directive for your state.", "Talk about it. The conversation matters as much as the paperwork."],
@@ -511,7 +508,7 @@ const LC_TOPICS = [
   faith: "Many traditions have prayers, blessings, or rituals for the dying. A chaplain can help, from all faith traditions and everything in-between.",
   practices: ["roots|Prayer", "branches|Provide Care", "bark|Music"],
   reach: ["Call the hospice nurse any time you are unsure or worried, day or night.", "Ask for the hospice chaplain or social worker."],
-  more: [L.convo, L.dougy, L.willow], kids: "dying" },
+  more: [L.convo, L.dougy], kids: "dying" },
 
 { id: "after-death", ring: "health", title: "The First Days After a Death", keys: "after death what to do funeral arrangements first days logistics", parts: ["branches", "leaves"],
   quick: ["You don't have to do everything right away.", "If hospice was involved, call them first. Otherwise, call 911 or the doctor.", "Choose a funeral home and ask what they handle for you.", "Let people help with food, calls, and childcare."],
@@ -528,7 +525,7 @@ const LC_TOPICS = [
   faith: "Rituals after death, like washing, prayers, wakes, and funerals, help families begin to grieve. Ask your faith leader or chaplain to walk with you.",
   practices: ["branches|Family", "branches|Faith Community", "leaves|Sleep"],
   reach: ["Grief support through your hospice or funeral home."],
-  more: [L.wyg, L.dougy, L.farewell, L.obit, L.eulogy], kids: "family-death" },
+  more: [L.wyg, L.dougy], kids: "family-death" },
 
 { id: "addiction", ring: "health", title: "Addiction and Recovery", keys: "addiction alcohol drugs drinking sober recovery relapse substance use", parts: ["leaves", "branches", "roots"], sober: [],
   quick: ["Healing is real. Drinking and using often begin as a way to numb pain, and that pain can heal.", "Recovery is possible, and it often takes more than one try.", "Connection is the opposite of addiction. Others can walk this with you.", "For families: you can't control someone else's recovery, but you can take care of yourself."],
@@ -3245,4 +3242,4 @@ window.OAK_GUIDES = { rings: LC_RINGS, links: L, topics: LC_TOPICS, maple: SAP }
   T.forEach(function (t) { if (!G.topics.some(function (x) { return x.id === t.id; })) G.topics.push(t); }); })();
 /* BLD995 guides end */
 /* BLD 1077: go: a guide whose topic has one of our own tools right there names it once, the same tool as its video's closing button ({you, helper}: [label, href]). */
-(function () { var G = window.OAK_GUIDES; if (!G || !G.topics) return; var GO = {"addiction":{"you":["Open Living Sober","/living-sober.html"],"helper":["Someone I Love","/living-sober.html#love"]},"sober-change":{"you":["Open Living Sober","/living-sober.html"]},"sober-first-30":{"you":["Early Days","/living-sober.html#early-days"]},"sober-cravings":{"you":["Ride the Wave","/living-sober.html#wave"]},"sober-slip":{"you":["Open Living Sober","/living-sober.html"]},"sober-partner":{"you":["Someone I Love","/living-sober.html#love"]},"sober-work-friends":{"you":["Good Times, Sober","/living-sober.html#good-times"]},"anxiety":{"you":["Get Grounded Now","/get-grounded-now.html"]},"after-death":{"you":["Planning a Farewell","/planning-a-farewell.html"],"helper":["Planning a Farewell","/planning-a-farewell.html"]},"own-death":{"you":["Open Willow","/willow/"]},"dying-loved":{"you":["Open Willow","/willow/"]},"eol-plan":{"you":["Open Willow","/willow/"]},"bedside":{"you":["In the End","/books.html"]},"money-crisis":{"you":["Grounded Money","/home/#library=money"]},"spiritual-dryness":{"you":["Readings Library","/readings.html"]}}; G.topics.forEach(function (t) { if (t && GO[t.id]) t.go = GO[t.id]; }); })();
+(function () { var G = window.OAK_GUIDES; if (!G || !G.topics) return; var GO = {"addiction":{"you":["Open Living Sober","/living-sober.html"],"helper":["Someone I Love","/living-sober.html#love"]},"sober-change":{"you":["Open Living Sober","/living-sober.html"]},"sober-first-30":{"you":["Early Days","/living-sober.html#early-days"]},"sober-cravings":{"you":["Ride the Wave","/living-sober.html#wave"]},"sober-slip":{"you":["Open Living Sober","/living-sober.html"]},"sober-partner":{"you":["Someone I Love","/living-sober.html#love"]},"sober-work-friends":{"you":["Good Times, Sober","/living-sober.html#good-times"]},"anxiety":{"you":["Get Grounded Now","/get-grounded-now.html"]},"bedside":{"you":["In the End","/books.html"]},"money-crisis":{"you":["Grounded Money","/home/#library=money"]},"spiritual-dryness":{"you":["Readings Library","/readings.html"]}}; G.topics.forEach(function (t) { if (t && GO[t.id]) t.go = GO[t.id]; }); })();

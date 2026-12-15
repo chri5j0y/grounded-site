@@ -3280,7 +3280,6 @@ window.GG_LEARN_GUIDES.oak = {
 "title": "Someone You Love Is Dying",
 "you": {
 "id": "ok-g-dying-loved-you",
-"go": ["Open Willow", "/willow/"],
 "guide": "dying-loved",
 "side": "you",
 "title": "Someone You Love Is Dying",
@@ -4680,7 +4679,6 @@ window.GG_LEARN_GUIDES.oak = {
 "title": "Facing Your Own Death",
 "you": {
 "id": "ok-g-own-death-you",
-"go": ["Open Willow", "/willow/"],
 "guide": "own-death",
 "side": "you",
 "title": "Facing Your Own Death",
@@ -4911,7 +4909,6 @@ window.GG_LEARN_GUIDES.oak = {
 "title": "Making an End-of-Life Plan",
 "you": {
 "id": "ok-g-eol-plan-you",
-"go": ["Open Willow", "/willow/"],
 "guide": "eol-plan",
 "side": "you",
 "title": "Making an End-of-Life Plan",
@@ -5405,7 +5402,6 @@ window.GG_LEARN_GUIDES.oak = {
 "title": "The First Days After a Death",
 "you": {
 "id": "ok-g-after-death-you",
-"go": ["Planning a Farewell", "/planning-a-farewell.html"],
 "guide": "after-death",
 "side": "you",
 "title": "The First Days After a Death",
@@ -5538,7 +5534,6 @@ window.GG_LEARN_GUIDES.oak = {
 },
 "helper": {
 "id": "ok-g-after-death-helper",
-"go": ["Planning a Farewell", "/planning-a-farewell.html"],
 "guide": "after-death",
 "side": "helper",
 "title": "The First Days After a Death",

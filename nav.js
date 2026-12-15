@@ -2,7 +2,7 @@
 (function () {
   if (window.GGP || document.querySelector('script[src*="gg-profiles.js"]')) return;
   var home = /(^|\.)growwithgrounded\.com$|^localhost$|^127\.0\.0\.1$/.test(location.hostname) ? '' : 'https://growwithgrounded.com';
-  var s = document.createElement('script'); s.src = home + '/shared/gg-profiles.js?v=c278'; s.defer = true;
+  var s = document.createElement('script'); s.src = home + '/shared/gg-profiles.js?v=c288'; s.defer = true;
   (document.head || document.documentElement).appendChild(s);
 })();
 
@@ -53,8 +53,8 @@
       { id: 'grove', title: 'The Grove', desc: 'For families, faith communities, groups, and teams, side by side', href: HOME + '/grove/', icon: pic('/shared/heroes/p/site-menu-tile-the-grove-tile.webp'), bg: '#E3EFD6' }
     ] }
   ];
-  // BLD 933 (Chris: "many of these items are not tools", then "1"; menu-plan.md): Tools is Resources. Heartwood and Willow are
-  // their own Companion Apps; the farewell helpers sit in a quieter group last. The Field Guide is internal: it leaves the
+  // BLD 933 (Chris: "many of these items are not tools", then "1"; menu-plan.md): Tools is Resources. Heartwood is
+  // its own Companion App (Willow and the farewell helpers moved to the Field Guide's vault in BLD 1198). The Field Guide is internal: it leaves the
   // public menus, with a small For Our Team link in every footer.
   var GN_GROUPS = [
     { name: 'For Every Day', items: [
@@ -65,14 +65,10 @@
       { id: 'books', title: 'Books', desc: 'In the End, our first book: forty stories to help you live and love well today', href: HOME + '/books.html', icon: pic('/shared/books/in-the-end-cover-600.webp'), bg: '#E6E3EE' } // BLD 1031
     ] },
     { name: 'Companion Apps', items: [
-      { id: 'heartwood', title: 'Heartwood', desc: 'For couples: a private app for the two of you', href: HOME + '/heartwood/', icon: pic('/shared/heroes/p/site-menu-tile-heartwood-tile.webp'), bg: '#E3EAF2' },
-      { id: 'willow', title: 'Willow', desc: 'For the last season of life, and the people who love them', href: HOME + '/willow/', icon: pic('/shared/heroes/p/site-menu-tile-willow-tile.webp'), bg: '#E8ECDD' }
-    ] },
-    { name: 'For a Farewell', items: [
-      { id: 'farewell', title: 'Planning a Farewell', desc: 'One thing at a time, when a death is near or has happened', href: HOME + '/planning-a-farewell.html', icon: pic('/shared/heroes/p/site-menu-tile-planning-a-farewell-tile.webp'), bg: '#F1E6CC' },
-      { id: 'obituary', title: 'Obituary Helper', desc: 'Their life, in your words', href: HOME + '/obituary-helper.html', icon: pic('/shared/heroes/p/site-menu-tile-obituary-helper-tile.webp'), bg: '#F1E6CC' },
-      { id: 'eulogy', title: 'Eulogy Helper', desc: 'For the one who will speak', href: HOME + '/eulogy-helper.html', icon: pic('/shared/heroes/p/site-menu-tile-eulogy-helper-tile.webp'), bg: '#F1E6CC' }
+      { id: 'heartwood', title: 'Heartwood', desc: 'For couples: a private app for the two of you', href: HOME + '/heartwood/', icon: pic('/shared/heroes/p/site-menu-tile-heartwood-tile.webp'), bg: '#E3EAF2' }
     ] }
+    // BLD 1198: Willow and the farewell helpers (Planning a Farewell, Obituary Helper, Eulogy Helper) rest in the Field
+    // Guide's vault, off the public menu; patches/bld1198/VAULT.md in the workshop has the lines to bring them back.
   ];
 
 
@@ -84,15 +80,11 @@
     if (p.indexOf('/pine') === 0) return 'pine';
     if (p.indexOf('/birch') === 0) return 'birch';
     if (p.indexOf('/sequoia') === 0) return 'sequoia';
-    if (p.indexOf('/willow') === 0) return 'willow';
     if (p.indexOf('/grove') === 0 || p.indexOf('/garden') === 0 || h.indexOf('garden.') === 0) return 'grove';
     if (p.indexOf('/field-guide') === 0) return 'field';
     if (p.indexOf('/the-field-guide') === 0) return 'field'; // the Field Guide's own page (GWG BLD 838)
     if (p.indexOf('/heartwood') === 0) return 'heartwood';
     if (p.indexOf('/library') === 0) return 'library';
-    if (p.indexOf('/planning-a-farewell') === 0) return 'farewell';
-    if (p.indexOf('/obituary-helper') === 0) return 'obituary';
-    if (p.indexOf('/eulogy-helper') === 0) return 'eulogy';
     if (p.indexOf('/readings') === 0) return 'readings';
     if (p.indexOf('/living-sober') === 0) return 'sober';
     if (p.indexOf('/the-grounded-way') === 0) return 'way'; // GWG BLD 866
@@ -503,7 +495,7 @@
     if (window.GGSearch && window.GGSearch.attach) return Promise.resolve(window.GGSearch);
     if (loading) return loading;
     loading = new Promise(function (ok) {
-      var s = document.createElement('script'); s.src = base + '/search.js?v=c287';
+      var s = document.createElement('script'); s.src = base + '/search.js?v=c288';
       s.onload = function () { ok(window.GGSearch); }; s.onerror = function () { loading = null; ok(null); };
       document.body.appendChild(s);
     });
@@ -640,7 +632,7 @@
 (function () {
   try { if (window.self !== window.top) return; } catch (e) { return; }
   var p = location.pathname;
-  var tree = (/^\/(maple|aspen|pine|birch|oak|sequoia|willow|grove|heartwood)\//.exec(p) || [])[1];
+  var tree = (/^\/(maple|aspen|pine|birch|oak|sequoia|grove|heartwood)\//.exec(p) || [])[1];
   if (!tree && !/^\/(living-sober|get-grounded-now|readings)\.html/.test(p)) return;
   var css = '.gg-wayline{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;padding:8px max(16px,env(safe-area-inset-left,0px));font:500 14px/1.3 Barlow,system-ui,sans-serif;background:#F4EAD6;color:#3A2A1C;border-bottom:1px solid #E6D9C2;}' +
     '.gg-wayline a{color:#8B5E1A;font-weight:700;text-decoration:none;border-bottom:1px solid currentColor;}' +

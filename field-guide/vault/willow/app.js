@@ -1463,7 +1463,7 @@ function fwGate(what, share, pages) {
   if (share && !sees(share)) return privateHtml(what);
   return '';
 }
-const fwPages = () => `<p class="w-small" style="margin-top:-6px">Starting without a profile? <a class="text-link" href="/planning-a-farewell.html">Planning a Farewell</a>, the <a class="text-link" href="/obituary-helper.html">Obituary Helper</a>, and the <a class="text-link" href="/eulogy-helper.html">Eulogy Helper</a> also keep your words on this device.</p>`;
+const fwPages = () => `<p class="w-small" style="margin-top:-6px">Starting without a profile? <a class="text-link" href="/field-guide/vault/planning-a-farewell.html">Planning a Farewell</a>, the <a class="text-link" href="/field-guide/vault/obituary-helper.html">Obituary Helper</a>, and the <a class="text-link" href="/field-guide/vault/eulogy-helper.html">Eulogy Helper</a> also keep your words on this device.</p>`;
 const sourcesLine = L => `<p class="w-sources">Sources: ${L.map(x => `<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a>`).join('; ')}.</p>`;
 function fField(k, kind, label, hint, ph, val, fill, full) {
   const id = 'w-fw-' + k.replace(/\./g, '-');

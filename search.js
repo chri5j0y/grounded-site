@@ -6,7 +6,7 @@
    Everything runs in the browser. Nothing typed here is sent anywhere.
 
    Where the words come from (edit them there, not here):
-     Guides       maple/guides.js, aspen/guides.js, pine/guides.js, birch/guides.js, oak/guides.js, sequoia/guides.js, willow/guides.js,
+     Guides       maple/guides.js, aspen/guides.js, pine/guides.js, birch/guides.js, oak/guides.js, sequoia/guides.js,
                   grove/guides.js (When Life Changes Together, for families and groups, GWG BLD 774)
      Practices    grove/data.js and grove/library.js
      Stories      stories/data.js (BLD 1170: the stories open on the Books page, whole; Grounded Stories is retired)
@@ -31,16 +31,12 @@
     { title: 'Pine', sub: 'Your tree in The Grounded Way: a check-in for high schoolers, ages 14 to 17, with a growth plan, daily practices, Next Steps for life after high school, and 65 When Life Changes guides', href: '/home/', keys: 'when life changes guides hard talks pine high school high schooler teen teens teenager 9th 10th 11th 12th grade freshman sophomore junior graduation college career check-in check in checkup growth plan next steps goals' },
     { title: 'Birch', sub: 'Your tree in The Grounded Way: a check-in for young adults, ages 18 to 25, with a growth plan, daily practices, Groundwork, a private notebook for building your own life, and 65 When Life Changes guides', href: '/home/', keys: 'when life changes guides birch young adult young adults 18 19 20 21 22 23 24 25 26 twenties 20s college university trade school apprenticeship first job work career military service moving out first apartment roommates money budget groundwork skills check-in check in checkup growth plan' },
     { title: 'Sequoia', sub: 'Your tree in The Grounded Way: a check-in for older adults, ages 60 and up, with a growth plan, a Legacy Book, and 59 When Life Changes guides', href: '/home/', keys: 'when life changes guides hard talks sequoia older adults older adult elders senior seniors 55 60 65 70 80 retirement retired aging grandparents grandparent grandkids legacy book life story memoir check-in check in checkup growth plan' },
-    { title: 'Willow', sub: 'For hospice: the person, and the people who love them. Faith cards, 22 When Life Changes guides, readings', href: '/willow/', keys: 'when life changes guides hard talks end of life dying hospice palliative caregiver family vigil doula chaplain last days readings prayers faith' },
-    { title: 'Obituary Helper', sub: 'For families: guided questions and three drafts, a Death Notice, a Newspaper Obituary, and an Online Obituary', href: '/obituary-helper.html', keys: 'obituary obituaries obit death notice newspaper online memorial write writing died death funeral family survived by preceded in death' },
-    { title: 'Planning a Farewell', sub: 'For families: a checklist for the first hours, the first days, the service, and after', href: '/planning-a-farewell.html', keys: 'funeral planning plan checklist what to do after death who to call someone died death certificate certificates funeral home arrangements burial cremation memorial service hospice after a death' },
     { title: 'Heartwood', sub: 'For couples: a private app for the two of you, with Before the Vows and After the Vows. See a sample', href: '/heartwood/', keys: 'heartwood app couple couples engaged engagement fiance fiancee newlywed newly married marriage married wedding marriage prep relationship check-in' },
     { title: 'Before the Vows', sub: 'In Heartwood: each of you answers privately, then Strengths and Growing Edges and Talk About This show where you stand together', href: '/heartwood/', keys: 'before the vows engaged engagement questions inventory strengths growing edges talk about this couple' },
     { title: 'After the Vows', sub: 'In Heartwood, after your wedding: Practices for Two, the Monthly Check-in for Two, and the First-Year Check-in', href: '/heartwood/', keys: 'after the vows newlywed newlyweds newly married married couple first year anniversary monthly check-in check in' },
     { title: 'Practices for Two', sub: 'Quiet, simple practices for closeness, in Heartwood', href: '/heartwood/', keys: 'practices for two couple couples closeness connection breathing together eye contact hug walk evening check-in marriage' },
     { title: 'The Money Map', sub: 'A budget worksheet for two, in Heartwood, kept on your device', href: '/heartwood/', keys: 'money map budget budgeting worksheet couple couples finances money debt saving giving goals marriage' },
     { title: 'Health and Ability', sub: 'In every tree from Maple to Sequoia: a private box in your profile that opens guides and practices for living with a disability, illness, or difference', href: '/home/', keys: 'health and ability disability disabled illness chronic condition chronic pain deaf hard of hearing blind low vision autism autistic wheelchair mobility accessible accessibility' },
-    { title: 'Eulogy Helper', sub: 'For the one who will speak: prompts, an outline, a reading time, and tips for speaking through tears', href: '/eulogy-helper.html', keys: 'eulogy eulogies speech speaking funeral memorial tribute remarks words celebration of life life story stories crying tears' },
     { title: 'Readings Library', sub: 'Prayers, scripture, blessings, poems, hymns, songs, and stories for all faith traditions and everything in-between, with Listen', href: '/readings.html', keys: 'readings reading library prayer prayers scripture psalm psalms bible blessing blessings poem poems poetry hymn hymns song songs spirituals story stories parable parables funeral memorial wedding vows birth baby baptism graveside bedside grief comfort rosary catholic orthodox protestant lutheran methodist baptist quaker celtic irish scottish gaelic carmina gadelica jewish kaddish muslim quran sufi rumi hindu gita buddhist sikh bahai taoist tao te ching stoic humanist secular nature interfaith listen read aloud' },
     { title: 'Living Sober', sub: 'For anyone growing sober, and the people who love them: today\u2019s encouragement, a mantra, words for every day of the first year, Start Here videos, Early Days: 90 Days, Ride the Wave, Good Times, Sober, Living Sober Together, My Anchor Plan, and help lines', href: '/living-sober.html', keys: 'living sober sobriety sober alcohol free alcohol-free quit drinking stop drinking drinking less drugs recovery recovering addiction early days 30 days thirty days sober date milestone anniversary chip mantra encouragement anchor plan craving cravings relapse slip family of someone who drinks loved one smart recovery' },
     // The Grounded Way and its app (GWG BLD 866; current names BLD 901)
@@ -95,7 +91,7 @@
     { title: 'The Grounded Way for Your People', sub: 'Membership Packs give everyone your organization serves full Membership', href: '/organizations.html#the-grounded-way', keys: 'the grounded way organizations organization church school membership pack' },
     { title: 'Why We Built The Grounded Way', sub: 'How our family lives, gathered into one app for yours', href: '/about.html#the-grounded-way', keys: 'the grounded way why about chris kayti founders healthy living whole person family' },
     { title: 'About', sub: 'An independent publisher: who we are and how we work', href: '/about.html', keys: 'about who chris kayti joy founders our story life giving company' },
-    { title: 'Resources', sub: 'Grounded Recipes, the Book Library, the Readings Library, Get Grounded Now, Heartwood, Willow, and helpers for a farewell', href: '/tools.html', keys: 'resources resource tools tool recipes books library readings stories companion apps heartwood willow farewell obituary eulogy' },
+    { title: 'Resources', sub: 'Grounded Recipes, the Book Library, the Readings Library, Get Grounded Now, and Heartwood', href: '/tools.html', keys: 'resources resource tools tool recipes books library readings stories companion apps heartwood' },
     { title: 'In the End', sub: 'The first book from Grow With Grounded: forty stories to help you live and love well today, December 21, 2026', href: '/books.html', keys: 'book books in the end chris joy hardcover signed copy pre-order preorder buy dying living bedside paintings author' },
     { title: 'Contact', sub: 'Reach out, we reply within two days', href: '/contact.html', keys: 'contact email call reach out question' },
     { title: 'Book Library', sub: 'The books behind Grounded, twenty years of study', href: '/library/', keys: 'library books reading bookshelf shelf reading list resources authors' },
@@ -227,7 +223,7 @@
     ITEMS = [];
     WAIT.forEach(function (el) { el.textContent = 'Getting everything ready...'; });
     loading = Promise.all([
-      load('/maple/guides.js?v=c197'), load('/aspen/guides.js?v=c197'), load('/pine/guides.js?v=c234'), load('/birch/guides.js?v=c234'), load('/oak/guides.js?v=c242'), load('/sequoia/guides.js?v=c234'), load('/willow/guides.js?v=c258'), load('/grove/guides.js?v=c197'), loadGrove(), loadBooks()
+      load('/maple/guides.js?v=c288'), load('/aspen/guides.js?v=c288'), load('/pine/guides.js?v=c288'), load('/birch/guides.js?v=c288'), load('/oak/guides.js?v=c288'), load('/sequoia/guides.js?v=c288'), load('/grove/guides.js?v=c288'), loadGrove(), loadBooks()
     ]).then(function () {
       TOOLS.forEach(function (t) { add({ type: 'tool', title: t.title, sub: t.sub, keys: t.keys, href: t.href }); });
       PAGES.forEach(function (t) { add({ type: 'page', title: t.title, sub: t.sub, keys: t.keys, href: t.href }); });
@@ -276,15 +272,7 @@
           body: [t.feel].concat((t.self && t.self.first) || [], (t.helper && t.helper.help) || []).join(' '),
           href: '/home/?guide=' + encodeURIComponent(t.id) + '&tree=sequoia', from: 'The Grounded Way', id: t.id, app: 'sequoia' });
       });
-      // Willow guides (Willow Build Session 2)
-      var sw = window.WILLOW_GUIDES;
-      if (sw) sw.guides.forEach(function (t) {
-        var ring = (sw.rings.find(function (r) { return r[0] === t.ring; }) || [])[1] || '';
-        var part = function (k) { var x = t.parts.find(function (p) { return p[0] === k; }); return x ? x[1] : ''; };
-        var quick = [part('what') || part('know'), part('helps')].filter(Boolean);
-        add({ type: 'talk', age: 'ad', ageLabel: 'Hospice', title: t.title.replace(/^"|"$/g, ''), sub: ring, keys: t.keys, lead: quick, quick: quick,
-          body: t.parts.map(function (p) { return p[1]; }).join(' '), href: '/willow/#guide=' + encodeURIComponent(t.id), from: 'Willow', id: t.id, app: 'willow' });
-      });
+      // Willow guides: off since BLD 1198 (Willow rests in the Field Guide's vault; patches/bld1198/VAULT.md has the block).
 
       // The Grove's When Life Changes Together guides (GWG BLD 774): for a family, class, faith community, group, or team
       var sgv = window.GROVE_GUIDES, KN = { family: 'Family', classroom: 'Classroom', faith: 'Faith Community', group: 'Small Group', team: 'Team' };
@@ -500,7 +488,7 @@
     }
     if (!n) {
       html += '<div class="ss-empty"><p><b>Let&rsquo;s look another way for &ldquo;' + esc(q.trim()) + '.&rdquo;</b> Try one simple word, like grief, bullying, sleep, or worry. Or browse When Life Changes: ' +
-        '<a class="text-link" href="/home/#learn=life">in The Grounded Way</a>, <a class="text-link" href="/willow/#guides">at the end of life</a>, or <a class="text-link" href="/grove/#life">for families and groups</a>.</p></div>';
+        '<a class="text-link" href="/home/#learn=life">in The Grounded Way</a>, or <a class="text-link" href="/grove/#life">for families and groups</a>.</p></div>';
     }
     panel.innerHTML = html;
     if (statusEl) statusEl.textContent = n ? n + (n === 1 ? ' result' : ' results') : 'Try another word';

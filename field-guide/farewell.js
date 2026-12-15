@@ -410,10 +410,10 @@ function svcBlock(p){
 function shareURL(p, kind){
   const m = store().me, q = ['to=' + encodeURIComponent(me())];
   if (m.em) q.push('em=' + encodeURIComponent(m.em)); if (m.ph) q.push('ph=' + encodeURIComponent(String(m.ph).replace(/\D/g, '')));
-  if (kind === 'familyStart') return SITE + 'planning-a-farewell.html#send&' + q.join('&');
+  if (kind === 'familyStart') return SITE + 'field-guide/vault/planning-a-farewell.html#send&' + q.join('&'); // BLD 1198: the helpers rest in the vault
   const nm = kind === 'obituary' ? ((p.person.full || '').trim() || called(p)) : called(p);
   if (nm) q.push('for=' + encodeURIComponent(nm));
-  return SITE + (kind === 'obituary' ? 'obituary-helper.html' : 'eulogy-helper.html') + '#' + q.join('&');
+  return SITE + 'field-guide/vault/' + (kind === 'obituary' ? 'obituary-helper.html' : 'eulogy-helper.html') + '#' + q.join('&');
 }
 const SHARE_T = {eulogy: 'Eulogy Helper', obituary: 'Obituary Helper', familyStart: 'Planning a Farewell'};
 function shareWords(p, kind){ const u = shareURL(p, kind), w = fill(cfg().shareWords[kind] || '', p, {Link: u}); return w.includes(u) ? w : w + '\n\n' + u; }

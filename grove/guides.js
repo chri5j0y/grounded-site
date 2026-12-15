@@ -2526,10 +2526,6 @@ const TOPICS = [
   ],
   "more": [
    [
-    "Willow by Grow With Grounded",
-    "https://growwithgrounded.com/willow/"
-   ],
-   [
     "The Conversation Project",
     "https://theconversationproject.org"
    ],
@@ -3231,18 +3227,6 @@ const TOPICS = [
    [
     "Coalition to Support Grieving Students",
     "https://grievingstudents.org/"
-   ],
-   [
-    "Planning a Farewell by Grow With Grounded",
-    "https://growwithgrounded.com/planning-a-farewell.html"
-   ],
-   [
-    "Obituary Helper by Grow With Grounded",
-    "https://growwithgrounded.com/obituary-helper.html"
-   ],
-   [
-    "Eulogy Helper by Grow With Grounded",
-    "https://growwithgrounded.com/eulogy-helper.html"
    ]
   ],
   "sources": [

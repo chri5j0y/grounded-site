@@ -2308,10 +2308,6 @@ const LC_TOPICS = [
    [
     "American Association of Caregiving Youth",
     "https://aacy.org/"
-   ],
-   [
-    "Willow by Grow With Grounded, for hospice: the person and the people who love them",
-    "https://growwithgrounded.com/willow/"
    ]
   ]
  },
