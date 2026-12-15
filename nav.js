@@ -206,7 +206,7 @@
   // BLD 909: About holds Contact, so the top bar stays short (BLD 1191: Rates retired). BLD 933: For Organizations lives only under Speaking.
   var ABOUT_ITEMS = [
     // BLD 1035: Books has its own place in the top bar now, so About keeps to the company.
-    { title: 'About Us', desc: 'A life giving company: who we are and how we work', href: HOME + '/about.html', icon: pic('/shared/heroes/p/site-menu-tile-about-tile.webp'), bg: '#F1E6CC' },
+    { title: 'About Us', desc: 'An independent publisher: who we are and how we work', href: HOME + '/about.html', icon: pic('/shared/heroes/p/site-menu-tile-about-tile.webp'), bg: '#F1E6CC' },
     { title: 'Contact', desc: 'Reach out. We reply within two days', href: HOME + '/contact.html', icon: pic('/shared/heroes/p/site-menu-tile-contact-tile.webp'), bg: '#F3E5CC' }
   ];
   function aboutBody() {
@@ -503,7 +503,7 @@
     if (window.GGSearch && window.GGSearch.attach) return Promise.resolve(window.GGSearch);
     if (loading) return loading;
     loading = new Promise(function (ok) {
-      var s = document.createElement('script'); s.src = base + '/search.js?v=c286';
+      var s = document.createElement('script'); s.src = base + '/search.js?v=c287';
       s.onload = function () { ok(window.GGSearch); }; s.onerror = function () { loading = null; ok(null); };
       document.body.appendChild(s);
     });
