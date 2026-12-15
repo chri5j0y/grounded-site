@@ -75,10 +75,10 @@ window.GROVE_KINDS = {
   "team": {
    "name": "Team",
    "long": "Team or Workplace",
-   "fits": "A hospice or hospital team, a church staff, a school staff, or a nonprofit team.",
+   "fits": "A workplace team, a church staff, a school staff, or a nonprofit team.",
    "setup": "A Team grove is about how your team works and rests together: speaking up, sharing the load, and remembering why the work matters. It uses Plain words and keeps no names.",
    "namePrompt": "What do you call your team's grove?",
-   "nameExample": "North Hospice Team",
+   "nameExample": "North Office Team",
    "we": "our team",
    "We": "Our team",
    "checkin": "Team Check-in",
@@ -4453,7 +4453,7 @@ window.GROVE_KINDS = {
  },
  "ui": {
   "lockIntro": "Choose a grove passcode. It locks your check-ins, plan, and circle choices on this device. Keep it somewhere safe: without it, the locked parts can't be opened.",
-  "hardSeason": "Hard Season: for a family facing serious illness, hospice, or a loss. It puts the hospice 24/7 line first and opens Willow and the loss guides.",
+  "hardSeason": "Hard Season: for a family facing serious illness, hospice, or a loss. It puts the hospice 24/7 line first and opens the loss guides.",
   "childrenTakePart": "Children Take Part: shows a kid line under each question, in words little ones understand.",
   "childrenFirst": "Kids' Turn First: children answer out loud before the grown-ups, so their voices shape the shared answer."
  },

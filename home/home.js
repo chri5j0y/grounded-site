@@ -250,7 +250,7 @@
     sequoia: { n: 'Sequoia', href: '/home/?tree=sequoia', who: 'Ages 60 and up', age: 'adult', ck: true },
     willow: { n: 'Willow', href: '/home/', who: 'For the last season of life', season: true, vault: true }, // BLD 1198: Willow rests in the Field Guide's vault (its old address forwards home)
     grove: { n: 'The Grove', href: '/grove/', who: 'Families and groups', season: true },
-    heartwood: { n: 'Heartwood', href: '/heartwood/', who: 'Couples', season: true }
+    heartwood: { n: 'Heartwood', href: '/heartwood/', who: 'Couples', season: true, vault: true } // BLD 1199: Heartwood is paused, unlisted (its page and invite code keep working)
   };
   // BLD 1065: the six trees show their one emblem file (the true vector at every size); any other mark keeps its small file.
   function mark(t) { return /^(oak|maple|aspen|pine|birch|sequoia)$/.test(t) ? '/shared/marks/' + t + '.svg?v=c238' : '/shared/marks/' + t + '-small.svg'; }
@@ -834,7 +834,7 @@
       '<div class="hm-card hm-prom hm-p-bark">' + pb(PIMG + 'promise-shape-sq.webp') + '<div><h3 class="hm-h3">Yours to Shape</h3><div class="hm-sub">Choose how you tend each of the four. Change it any time in Settings.</div></div></div>' +
     '</div>';
   }
-  var STAGES = [['maple'], ['aspen'], ['pine'], ['birch'], ['oak'], ['sequoia'], [null, 'For a Season of Life'], ['grove'], ['heartwood']]; // BLD 1198: ['willow'] rests in the Field Guide's vault
+  var STAGES = [['maple'], ['aspen'], ['pine'], ['birch'], ['oak'], ['sequoia'], [null, 'For a Season of Life'], ['grove']]; // BLD 1198: ['willow'] rests in the Field Guide's vault. BLD 1199: ['heartwood'] is paused, unlisted
   /* BLD 907: the setup, one area at a time, replaces the old seven switches. Two quiet extras stay as switches in
      Settings: Labs and Numbers (now part of Leaves: Body) and Living Sober (a season). */
   var EXTRAS = [
@@ -2834,7 +2834,7 @@
   /* ---------- Library: search and the shelves, with real counts ---------- */
   var LEARN_SRC = '/shared/learn-lessons.js?v=c286';
   var WELCOME_SRC = '/shared/learn-welcome.js?v=c259'; // BLD 975 (BLD 924): Welcome to The Grounded Way, one series per age group
-  var GUIDES = { oak: ['/oak/guides.js?v=c288', 'OAK_GUIDES'], birch: ['/birch/guides.js?v=c288', 'BIRCH_GUIDES'], sequoia: ['/sequoia/guides.js?v=c288', 'SEQUOIA_GUIDES'], pine: ['/pine/guides.js?v=c288', 'PINE_GUIDES'] };
+  var GUIDES = { oak: ['/oak/guides.js?v=c289', 'OAK_GUIDES'], birch: ['/birch/guides.js?v=c289', 'BIRCH_GUIDES'], sequoia: ['/sequoia/guides.js?v=c289', 'SEQUOIA_GUIDES'], pine: ['/pine/guides.js?v=c288', 'PINE_GUIDES'] };
   var LIB = { load: null, guidesFor: null };
   // BLD 1041 (the November 21 site test: a kid could reach no When Life Changes guide): Maple's guides (one list) and Aspen's (in
   // groups) count and search on the Library like every tree's.
@@ -2887,7 +2887,7 @@
   }
   function libraryHtml() {
     var more = [['/get-grounded-now.html', HERO + 'ppl-page-get-grounded-now-narrow.webp', 'Get Grounded Now', 'Calm in a minute or two'], ['/readings.html', HERO + 'page-readings-narrow.webp', 'Readings Library', 'Prayers, poems, and blessings'], ['/library/', REP + 'book-library-sq.webp', 'Book Library', 'Books and studies we draw from'],
-      ['/grove/', treeArt('grove'), 'The Grove', 'Families and groups, growing together'], ['/heartwood/', treeArt('heartwood'), 'Heartwood', 'Couples, for the first years together']];
+      ['/grove/', treeArt('grove'), 'The Grove', 'Families and groups, growing together']]; // BLD 1199: Heartwood is paused, unlisted
     // BLD 935 (audit M13): a teen's More to Explore keeps the everyday ones and The Grove (no Willow, no Heartwood).
     if (isYoung(S.p)) more = more.filter(function (m) { return m[0] !== '/heartwood/'; });
     // BLD 1050: Members find The Complete Grounded Cookbook here once its download opens (shared/gg-books.js COOKBOOK_ON).
@@ -6170,7 +6170,7 @@
     if (t.hasAttribute('data-hm-vback')) { vBack(); return; }
     goTo('library=' + t.getAttribute('data-hm-set'));
   });
-  var LEARN_JS = '/shared/gg-learn.js?v=c288';
+  var LEARN_JS = '/shared/gg-learn.js?v=c289';
   function mPlay(key) {
     var c = key.indexOf('|'), sec = key.slice(0, c), id = key.slice(c + 1), all = mItems(sec), x = all.filter(function (i) { return i.id === id; })[0]; if (!x) return;
     if (sec === 'relationships') x = altFor(x, hhKind());
@@ -6452,7 +6452,7 @@
   function ldoneOf(id) { return !!(S.id && obj(homeRec().ldone)[id]); }
   function rowHtml(title, sub, cards) { return '<div class="hm-lrow"><h2 class="hm-label">' + esc(title) + '</h2>' + (sub ? '<p class="hm-sub hm-lrsub">' + esc(sub) + '</p>' : '') + '<div class="hm-lscroll">' + cards + '</div></div>'; }
   function lifeTopics(tree) { return arr(guidesOf(tree)); }
-  var KID_GUIDES = { maple: ['/maple/guides.js?v=c288', 'MAPLE_GUIDES'], aspen: ['/aspen/guides.js?v=c288', 'ASPEN_GUIDES'] };
+  var KID_GUIDES = { maple: ['/maple/guides.js?v=c289', 'MAPLE_GUIDES'], aspen: ['/aspen/guides.js?v=c288', 'ASPEN_GUIDES'] };
   var LT = { f: 'all', load: null, tree: null };
   function loadLearn() {
     if (LT.load && LT.tree === S.tree) return LT.load;
@@ -6536,7 +6536,7 @@
   }
   /* BLD 911 (Chris: "when i chose a vid from When life changes.. i am forced to a new page and then hard to find way back"):
      a guide's two videos (For You and For the Helper) play in the same window on Learn; Read the Guide opens the written guide. */
-  var GUIDE_JS = { oak: '/oak/guide-videos.js?v=c288', aspen: '/aspen/guide-videos.js?v=c278', maple: '/maple/guide-videos.js?v=c278', sequoia: '/sequoia/guide-videos.js?v=c288', pine: '/pine/guide-videos.js?v=c259', birch: '/birch/guide-videos.js?v=c259' };
+  var GUIDE_JS = { oak: '/oak/guide-videos.js?v=c289', aspen: '/aspen/guide-videos.js?v=c278', maple: '/maple/guide-videos.js?v=c289', sequoia: '/sequoia/guide-videos.js?v=c289', pine: '/pine/guide-videos.js?v=c259', birch: '/birch/guide-videos.js?v=c259' };
   function guideVideos(tree, id) { var D = window.GG_LEARN_GUIDES && window.GG_LEARN_GUIDES[tree]; return D ? arr(D.guides).filter(function (g) { return g && g.id === id; })[0] || null : null; }
   function playGuide(id, side, tree0) {
     var tree = tree0 && GUIDE_JS[tree0] ? tree0 : S.tree, src = GUIDE_JS[tree]; if (!src) { toast('This guide waits in Learn.'); goTo('learn'); return; }
@@ -6808,7 +6808,7 @@
      this or I'm helping someone, faith, practices, when to reach out, learn more, and the sources line. */
   var GREAD = { tree: '', id: '', self: true };
   var FAITH_H = { oak: 'Faith and the holy', sequoia: 'Faith and the holy', birch: 'Faith and meaning', pine: 'Faith and meaning' };
-  var GUIDE_SRC2 = { oak: ['/oak/guides.js?v=c288', 'OAK_GUIDES'], birch: ['/birch/guides.js?v=c288', 'BIRCH_GUIDES'], sequoia: ['/sequoia/guides.js?v=c288', 'SEQUOIA_GUIDES'], pine: ['/pine/guides.js?v=c288', 'PINE_GUIDES'] };
+  var GUIDE_SRC2 = { oak: ['/oak/guides.js?v=c289', 'OAK_GUIDES'], birch: ['/birch/guides.js?v=c289', 'BIRCH_GUIDES'], sequoia: ['/sequoia/guides.js?v=c289', 'SEQUOIA_GUIDES'], pine: ['/pine/guides.js?v=c288', 'PINE_GUIDES'] };
   function gList(xs) { return '<ul class="hm-glist">' + arr(xs).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; }
   function gSay(xs) { return '<div class="hm-gsay">' + arr(xs).map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') + '</div>'; }
   function guideRead(id, tree) {

@@ -678,7 +678,7 @@ body.cd-noscroll{overflow:hidden;}
 <script src="../shared/gg-bridge.js?v=c288"></script>
 <script src="../read.js?v=c288"></script>
 <script src="../shared/gg-sources.js?v=c278"></script>
-<script src="../shared/gg-learn.js?v=c288"></script>
+<script src="../shared/gg-learn.js?v=c289"></script>
 <script src="../shared/gg-parts.js?v=c212"></script>
 <script src="../shared/gg-print.js?v=c288"></script>
 <script src="../shared/grove-scene.js?v=b929"></script>
@@ -687,7 +687,7 @@ body.cd-noscroll{overflow:hidden;}
 <script src="share.js?v=c242"></script>
 <script src="share-studio.js?v=c278"></script>
 <script src="../shared/gg-listen.js?v=b817"></script>
-<script src="../shared/gg-readings.js?v=c271"></script>
+<script src="../shared/gg-readings.js?v=c289"></script>
 <script src="ceremonies.js?v=b890"></script>
 <script src="sessions.js?v=b887"></script>
 <script src="farewell.js?v=c288"></script>
@@ -10118,14 +10118,18 @@ let HD = null, HD_WAIT = null, HD_FAIL = false;
 function htLoad(){
   if (HD || HD_WAIT) return;
   HD_FAIL = false;
-  HD_WAIT = Promise.all(['../maple/guides.js?v=c288', '../aspen/guides.js?v=c288', '../oak/guides.js?v=c288', '../willow/guides.js?v=c258', '../sequoia/guides.js?v=c288', '../pine/guides.js?v=c288', '../birch/guides.js?v=c288'].map(u => fetch(u, {cache:'no-cache'}).then(r => { if (!r.ok) throw 0; return r.text(); })))
-    .then(([a, b, c, d, e, f, g]) => {
+  HD_WAIT = Promise.all(['../maple/guides.js?v=c289', '../aspen/guides.js?v=c288', '../oak/guides.js?v=c289', '../willow/guides.js?v=c258', '../sequoia/guides.js?v=c289', '../pine/guides.js?v=c288', '../birch/guides.js?v=c289'].map(u => fetch(u, {cache:'no-cache'}).then(r => { if (!r.ok) throw 0; return r.text(); }))
+    .concat([fetch('vault/guides-eol.js?v=c289', {cache:'no-cache'}).then(r => r.ok ? r.text() : '').catch(() => '')])) // BLD 1199: the end of life guides rest in the vault
+    .then(([a, b, c, d, e, f, g, h]) => {
       const run = src => { const w = {}; new Function('window', src)(w); return w; };
       const sp = run(a).MAPLE_GUIDES, sa = run(b).ASPEN_GUIDES, st = run(c).OAK_GUIDES;
       if (!sp || !sa || !st) throw 0;
       const by = list => { const m = {}; (list || []).forEach(t => { if (t && t.id) m[t.id] = t; }); return m; };
       const wl = run(d).WILLOW_GUIDES, sq = run(e).SEQUOIA_GUIDES, pn = run(f).PINE_GUIDES, br = run(g).BIRCH_GUIDES;
       HD = {maple: by(sp.topics), aspen: by((sa.groups || []).flatMap(g => (g.topics || []).map(t => Object.assign({group: g.name}, t)))), oak: by(st.topics), willow: by(wl && wl.guides), sequoia: by(sq && sq.topics), pine: by(pn && pn.topics), birch: by(br && br.topics)};
+      // BLD 1199: the vaulted end of life guides (Maple, Oak, Sequoia) still open here for Helping Talk.
+      const vg = h ? run(h).GG_VAULT_GUIDES : null;
+      if (vg) ['maple', 'oak', 'sequoia'].forEach(k => ((vg[k] && vg[k].guides) || []).forEach(t => { if (HD[k] && t && t.id && !HD[k][t.id]) HD[k][t.id] = t; }));
       HD_WAIT = null; if (DATA && V.tab === 'talks') render();
     })
     .catch(() => { HD_WAIT = null; HD_FAIL = true; if (DATA && V.tab === 'talks') render(); });
