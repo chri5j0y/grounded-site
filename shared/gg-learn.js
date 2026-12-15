@@ -2194,7 +2194,7 @@
     if (n < 40) setTimeout(function () { hook(n + 1); }, 250);
   })(0);
   function script(src, test) { return new Promise(function (ok) { if (test()) return ok(); var s = document.createElement('script'); s.src = src; s.onload = function () { ok(); }; s.onerror = function () { ok(); }; document.head.appendChild(s); }); }
-  var GUIDE_SRC = { willow: '/willow/guide-videos.js?v=c278', oak: '/oak/guide-videos.js?v=c278', aspen: '/aspen/guide-videos.js?v=c278', maple: '/maple/guide-videos.js?v=c278', sequoia: '/sequoia/guide-videos.js?v=c234', pine: '/pine/guide-videos.js?v=c259', birch: '/birch/guide-videos.js?v=c259', grove: '/grove/guide-videos.js?v=c234' };
+  var GUIDE_SRC = { willow: '/willow/guide-videos.js?v=c278', oak: '/oak/guide-videos.js?v=c288', aspen: '/aspen/guide-videos.js?v=c278', maple: '/maple/guide-videos.js?v=c278', sequoia: '/sequoia/guide-videos.js?v=c288', pine: '/pine/guide-videos.js?v=c259', birch: '/birch/guide-videos.js?v=c259', grove: '/grove/guide-videos.js?v=c234' };
   function needGuides(app) { return GUIDE_SRC[app] ? script(url(GUIDE_SRC[app]), function () { return !!(window.GG_LEARN_GUIDES && window.GG_LEARN_GUIDES[app]); }) : Promise.resolve(); }
   // One track per ring: kind 'guide'. Each lesson knows its guide, its side, and its pair.
   function guideTracks(app) {
@@ -2227,7 +2227,7 @@
     });
   }
   function lifeFirst() { try { return !!(window.GGLife && (GGLife.has() || GGLife.gentle())); } catch (e) { return false; } }
-  function needPrint() { return script(url('/shared/gg-print.js?v=c286'), function () { return !!window.GGPrint; }); }
+  function needPrint() { return script(url('/shared/gg-print.js?v=c288'), function () { return !!window.GGPrint; }); }
   // Written pages (GWG BLD 787): shared/learn-pages.js, loaded the first time a page or a track with pages shows.
   function needPages() { return script(url('/shared/learn-pages.js?v=' + V), function () { return !!window.GG_LEARN_PAGES; }); }
   function pageOf(app, id) { var P = ((window.GG_LEARN_PAGES || {})[app]) || []; for (var i = 0; i < P.length; i++) if (P[i] && P[i].id === id) return P[i]; return null; }
@@ -2354,7 +2354,7 @@
   // Early Days: 30 Days (GWG BLD 837, shared/sober-30.js): a Learn track in Birch, Oak, and Sequoia, listed for anyone who chose
   // Living Sober (lowkey 'sober30'). It still opens by a lesson id, so the Living Sober card can start any day.
   var DECLARED = ['birch', 'oak', 'sequoia'];
-  function need30(app) { return DECLARED.indexOf(app) >= 0 ? script(url('/shared/sober-30.js?v=c282'), function () { return !!window.GGSober30; }) : Promise.resolve(); }
+  function need30(app) { return DECLARED.indexOf(app) >= 0 ? script(url('/shared/sober-30.js?v=c288'), function () { return !!window.GGSober30; }) : Promise.resolve(); }
   function sober30(app) {
     var S = window.GGSober30; if (DECLARED.indexOf(app) < 0 || !S || !S.track || !Array.isArray(S.track.lessons) || !S.track.lessons.length) return [];
     return [Object.assign({}, S.track, { lowkey: 'sober30' })];
@@ -2576,7 +2576,7 @@
   // comes off the address first, so Back and closing Learn land on the app itself.
   function fromLink() {
     var m = /^#(learn|page)=([A-Za-z0-9_-]+)$/.exec(location.hash || ''); if (!m) return;
-    var app = String(location.pathname.split('/')[1] || ''); if (!APPS[app]) return;
+    var app = String(location.pathname.replace(/^\/field-guide\/vault\//, '/').split('/')[1] || ''); if (!APPS[app]) return; // BLD 1198: Willow lives in the Field Guide's vault
     try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) {}
     if (m[1] === 'learn') open(app, m[2]); else open(app, null, { page: m[2] });
   }

@@ -25,7 +25,7 @@
   /* ---------------- the Grounded voice (BLD 796) ---------------- */
   var REC = { base: 'https://audio.growwithgrounded.com/', round: 'v1' };
   var TREE_VOICE = { maple: 'jenny', aspen: 'jenny', pine: 'jenny', grove: 'jenny', birch: 'brian', oak: 'brian', sequoia: 'brian', willow: 'brian' };
-  function pageTree() { var m = /^\/(maple|aspen|pine|birch|oak|sequoia|willow|grove)(\/|$)/.exec(location.pathname || ''); return m ? m[1] : ''; }
+  function pageTree() { var m = /^\/(?:field-guide\/vault\/)?(maple|aspen|pine|birch|oak|sequoia|willow|grove)(\/|$)/.exec(location.pathname || ''); return m ? m[1] : ''; }
   // The recorded voice for a tree name (or true for this page's tree); '' when there is none.
   function treeVoice(t) { return TREE_VOICE[t === true || !t ? pageTree() : t] || ''; }
   // BLD 983: the female voice ('jenny' in code) plays Ashley's clips (ashley/<cyrb53 of "ashley" and the text>); FEMALE = 'jenny' plays the kept Jenny clips (shared/gg-learn.js, patches/bld983/JENNY-KEPT.md).

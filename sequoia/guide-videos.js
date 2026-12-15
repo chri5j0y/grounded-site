@@ -10254,7 +10254,6 @@ window.GG_LEARN_GUIDES.sequoia = {
    "title": "Facing Death and Sharing Your Wishes",
    "you": {
     "id": "sq-g-facing-death-you",
-"go": ["Open Willow", "/willow/"],
     "guide": "facing-death",
     "side": "you",
     "title": "Facing Death and Sharing Your Wishes",

@@ -33,7 +33,7 @@
   if (window.GGBridge) return;
   var SITE = 'https://growwithgrounded.com';
   var KEYS = { willow: 'gg-wl', guide: 'gg-wg' };
-  var PATH = { willow: '/willow/', guide: '/field-guide/' };
+  var PATH = { willow: '/field-guide/vault/willow/', guide: '/field-guide/' }; // BLD 1198: Willow rests in the Field Guide's vault
   var ITER = 200000;
   var WORDS = ['acorn', 'amber', 'anchor', 'apple', 'aspen', 'autumn', 'basin', 'beacon', 'birch', 'blossom', 'branch', 'breeze', 'brook', 'candle', 'canoe',
     'cardinal', 'cedar', 'chapel', 'clover', 'comet', 'cove', 'crane', 'creek', 'dawn', 'dove', 'dune', 'eagle', 'elm', 'ember', 'fern', 'field', 'finch',

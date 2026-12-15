@@ -861,8 +861,8 @@ function ourGroveHtml() {
     h += `<div class="gv-people" role="list">${ps.map(p => { const t = treeOf(p); return `<button type="button" role="listitem" class="gv-person${S.sel === p.id ? ' on' : ''}" aria-pressed="${S.sel === p.id}" data-act="sel" data-id="${esc(p.id)}">${window.GGAv ? GGAv.html(p.avatar, p.name, 44) : ''}<b>${esc(p.name)}</b><span>${t.show ? `${t.days} ${t.days === 1 ? 'day' : 'days'} tended` : 'Growing quietly'}</span></button>`; }).join('')}</div>`;
     const sp = S.sel && who(S.sel);
     if (sp) {
-      const t = treeOf(sp), tool = t.willow ? { name: 'Willow', href: '/willow/' } : toolOf(sp);
-      if (t.remembered) h += `<div class="card gv-detail"><h3>Remembering ${esc(sp.name)}</h3><p>${t.rememberedOn ? 'Died ' + esc(nice(t.rememberedOn)) + '. ' : ''}Their willow stays in the grove, just as it was. Nothing is taken away.</p>${t.rings ? `<dl class="gv-stats"><div><dt>Rings</dt><dd>${t.rings}</dd></div></dl>` : ''}<a class="btn btn-gold btn-sm" href="/willow/#for=${esc(sp.id)}">Open their Willow</a></div>`;
+      const t = treeOf(sp), tool = toolOf(sp); // BLD 1198: Willow rests in the Field Guide's vault (it named Willow for a willow tree)
+      if (t.remembered) h += `<div class="card gv-detail"><h3>Remembering ${esc(sp.name)}</h3><p>${t.rememberedOn ? 'Died ' + esc(nice(t.rememberedOn)) + '. ' : ''}Their willow stays in the grove, just as it was. Nothing is taken away.</p>${t.rings ? `<dl class="gv-stats"><div><dt>Rings</dt><dd>${t.rings}</dd></div></dl>` : ''}</div>`;
       else h += `<div class="card gv-detail"><h3>${esc(sp.name)}'s tree</h3>`
         + (t.show ? `<dl class="gv-stats"><div><dt>Days Tended</dt><dd>${t.days}</dd></div><div><dt>Rings</dt><dd>${t.rings}</dd></div></dl>`
           + (t.parts.length ? `<p>Tended this week: ${PARTS6.filter(x => t.parts.includes(x.key)).map(x => `<span class="gv-part" style="--pc:${x.color}">${x.name}</span>`).join(' ')}</p>` : '<p class="muted">Resting this week. A tree never dies, and nothing is taken away.</p>')
@@ -1335,9 +1335,9 @@ const LC_RINGS = GGD.rings || [], LC = GGD.topics || [];
 const GV_SRC = '/grove/guide-videos.js?v=c234';
 const KIND_NAME = { family: 'Family', classroom: 'Classroom', faith: 'Faith Community', group: 'Small Group', team: 'Team' };
 // BLD 911: a guide of one of the six age trees plays in The Grounded Way (/home/?guide=<id>&tree=<tree>); Willow keeps its own page.
-const TREE_LINK = { maple: ['The Grounded Way', '', 'for grown-ups of kids, ages 5 to 10'], aspen: ['The Grounded Way', '', 'for grown-ups of middle schoolers'], pine: ['The Grounded Way', '', 'for ages 14 to 17'], birch: ['The Grounded Way', '', 'for ages 18 to 25'], oak: ['The Grounded Way', '', 'for grown-ups'], sequoia: ['The Grounded Way', '', 'for older adults'], willow: ['Willow', '/willow/#guide=', 'for hospice families'] };
+const TREE_LINK = { maple: ['The Grounded Way', '', 'for grown-ups of kids, ages 5 to 10'], aspen: ['The Grounded Way', '', 'for grown-ups of middle schoolers'], pine: ['The Grounded Way', '', 'for ages 14 to 17'], birch: ['The Grounded Way', '', 'for ages 18 to 25'], oak: ['The Grounded Way', '', 'for grown-ups'], sequoia: ['The Grounded Way', '', 'for older adults'] }; // BLD 1198: willow ('Willow', its #guide= link, 'for hospice families') rests in the Field Guide's vault
 const treeGuideHref = (tr, id) => TREE_LINK[tr][1] ? TREE_LINK[tr][1] + encodeURIComponent(id) : '/home/?guide=' + encodeURIComponent(id) + '&tree=' + tr;
-const treeGuideSite = tr => tr === 'willow' ? 'growwithgrounded.com/willow/' : 'growwithgrounded.com/home/';
+const treeGuideSite = () => 'growwithgrounded.com/home/';
 const HOSPICE_FIRST = ['hospice', 'hard-death'];
 S.lc = { q: '', ring: 'all', open: null, persp: 'group' };
 const lcRing = k => LC_RINGS.find(r => r.key === k) || (k === 'sober' ? SOBER_RING : null) || { key: k, name: '', color: 'var(--gold)', blurb: '' };
@@ -1926,7 +1926,7 @@ function viewSettings() {
   h += `</div>`;
   if (isFamily()) {
     h += `<div class="card"><h3>A Hard Season</h3>${switchHtml('ghard', G.hard, 'We Are in a Hard Season', G.hard ? 'On. Your hospice 24/7 line shows first in the help card.' : 'Off. Turn it on when someone in the family is in hospice or seriously ill.')}`;
-    if (G.hard) h += `<label class="lbl" for="gv-lname">Hospice name (optional)</label><input id="gv-lname" class="gv-input" maxlength="60" value="${esc((G.line || {}).name || '')}"><label class="lbl" for="gv-lphone">Hospice 24/7 phone number</label><input id="gv-lphone" class="gv-input" type="tel" maxlength="30" value="${esc((G.line || {}).phone || '')}" placeholder="320-555-0100"><button class="btn btn-line btn-sm" data-act="setline">Save the Line</button><p class="muted"><a class="text-link" href="/willow/">Willow</a> is for the person in hospice and the people who love them. A remembered willow stays in the grove.</p>`;
+    if (G.hard) h += `<label class="lbl" for="gv-lname">Hospice name (optional)</label><input id="gv-lname" class="gv-input" maxlength="60" value="${esc((G.line || {}).name || '')}"><label class="lbl" for="gv-lphone">Hospice 24/7 phone number</label><input id="gv-lphone" class="gv-input" type="tel" maxlength="30" value="${esc((G.line || {}).phone || '')}" placeholder="320-555-0100"><button class="btn btn-line btn-sm" data-act="setline">Save the Line</button><p class="muted">A remembered willow stays in the grove.</p>`;
     h += `</div>`;
   }
   if (fg && !fgG) return h + helpCardHtml();
@@ -1956,7 +1956,6 @@ function moveOnHtml(all) {
   let h = `<div class="card gv-moveon"><h3>Where to Grow Next</h3>`;
   if (kind === 'faith' || kind === 'group') h += `<p><b>Take The Grove Home.</b> ${esc(moW('takeHome', 'Members can start a Family grove of their own at home. Print a card to hand out.'))}</p><button class="btn btn-line btn-sm" data-act="print" data-id="home">Print the Take Home Card</button>`;
   if (kind === 'classroom' && all) h += `<p><b>Close Our Class Grove.</b> ${esc(moW('closeClass', 'At the end of the year: a goodbye circle, the certificate, and then the class grove is cleared from this device.'))}</p><button class="btn btn-line btn-sm" data-act="closeclass">Close Our Class Grove</button>`;
-  if (isFamily() && G.hard) h += `<p><b>Willow.</b> ${esc(moW('hardSeason', 'For the person in hospice and the people who love them. A remembered willow stays in the grove.'))}</p><a class="btn btn-line btn-sm" href="/willow/">Open Willow</a>`;
   if (kind === 'classroom') h += `<p><b>For You, the Teacher.</b> Tend your own tree too, private to you, in The Grounded Way: a few minutes for your own mind, body, spirit, and relationships.</p><div class="tools-row" style="justify-content:flex-start">${ownTreeChips()}<a class="btn btn-line btn-sm" href="/classrooms/pilot.html">The 4-Week Classroom Pilot</a></div>`; // BLD 982: a class grove speaks to the teacher only
   else h += `<p><b>Start Your Own Tree.</b> ${esc(moW('ownTree', 'Everyone can tend their own tree, private to them, in The Grounded Way.'))}</p><div class="tools-row" style="justify-content:flex-start">${ownTreeChips()}</div>`;
   return h + `</div>`;
@@ -2029,7 +2028,7 @@ function printWhat(id, ciId) {
 }
 function printCert() {
   const K = KW(), go = () => GGPrint.certificate({ tree: 'grove', name: G.name || K.name, title: W('certificate.title', 'Twelve Weeks Together'), body: W('certificate.sub', 'Twelve weeks of growing together: checking in, making a plan, and practicing side by side.'), date: today() });
-  if (window.GGPrint) go(); else loadScript('/shared/gg-print.js?v=c286').then(() => { if (window.GGPrint) go(); else toast('The certificate could not load. Check the connection.'); });
+  if (window.GGPrint) go(); else loadScript('/shared/gg-print.js?v=c288').then(() => { if (window.GGPrint) go(); else toast('The certificate could not load. Check the connection.'); });
 }
 
 /* ---------- Earlier (Family) ---------- */
@@ -2055,7 +2054,7 @@ function viewHow() {
   ${window.GGTreeArt ? `<div class="card gv-howart"><h3>Tend Four, Grow Two</h3><p class="muted">Together we tend four parts: ${esc(TEND6.map(p => gvLabel(p)).join(', '))}. Meaning and hope grow from that tending. ${GV_GW ? esc(GV_GW.PROMISE) : ''}</p>${GGTreeArt.howItWorks(null, { app: 'grove', plain: plainMode(), parts: artParts(true), label: 'The grove painting with glowing parts to tap' })}</div>` : ''}
   <div class="card gv-how">
     <h3>Your tree is yours. The grove is ours.</h3>
-    <p>Everyone tends their own tree in <a class="text-link" href="/home/">The Grounded Way</a>, one app for every age: Oak for grown-ups, Birch for young adults, Sequoia for older adults, Pine for high schoolers, Aspen for middle schoolers, and Maple for kids, chosen by each profile. <a class="text-link" href="/willow/">Willow</a> is for the person in hospice and the people who love them. Personal check-ins, practices, and journals live there, private to each person.</p>
+    <p>Everyone tends their own tree in <a class="text-link" href="/home/">The Grounded Way</a>, one app for every age: Oak for grown-ups, Birch for young adults, Sequoia for older adults, Pine for high schoolers, Aspen for middle schoolers, and Maple for kids, chosen by each profile. Personal check-ins, practices, and journals live there, private to each person.</p>
     <h3>Kinds of Grove</h3>
     <p>A grove can be a Family, a Classroom, a Faith Community, a Small or Discussion Group, or a Team or Workplace. The kind sets the words, the check-in questions, and the practices. One device holds up to six groves, each with its own name, kind, and lock.</p>
     <h3>Checking In Together</h3>

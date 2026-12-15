@@ -1659,12 +1659,14 @@
       if (p.age !== 'maple' && p.age !== 'aspen') html += link('/home/#week', 'My Week');
       html += link('/grove/', 'The Grove');
       if (p.age !== 'maple' && p.age !== 'aspen') html += link('/home/#grow', 'My Growth Plan');
-      if (v.willow && v.willow.started) html += link('/willow/', 'My tree in Willow');
-      helping().map(getP).filter(Boolean).forEach(function (q) { var sq = seqHelp(q.id), bh = birchHelp(q.id), oh = oakHelp(q.id); if (sq || bh || oh) html += link('/home/', 'Helping ' + esc(q.name)); if ((!sq && !bh && !oh) || (open[q.id].data.willow && open[q.id].data.willow.started)) html += link('/willow/#for=' + q.id, (q.shared && q.shared.remembered ? 'Remembering ' : 'Caring for ') + esc(q.name) + ' in Willow'); });
+      // BLD 1198: Willow rests in the Field Guide's vault, so its links show only on Willow's own page there.
+      var WL = /^\/field-guide\/vault\/willow\//.test(location.pathname) ? location.pathname.replace(/[^/]*$/, '') : '';
+      if (WL && v.willow && v.willow.started) html += link(WL, 'My tree in Willow');
+      helping().map(getP).filter(Boolean).forEach(function (q) { var sq = seqHelp(q.id), bh = birchHelp(q.id), oh = oakHelp(q.id); if (sq || bh || oh) html += link('/home/', 'Helping ' + esc(q.name)); if (WL && ((!sq && !bh && !oh) || (open[q.id].data.willow && open[q.id].data.willow.started))) html += link(WL + '#for=' + q.id, (q.shared && q.shared.remembered ? 'Remembering ' : 'Caring for ') + esc(q.name) + ' in Willow'); });
       html += item('manage', isAcct(p) ? 'Your Tree' : 'Manage My Profile');   // BLD 1075: an account's tree is part of My Account
       var kids = Object.keys(open).filter(function (k) { return k !== p.id; }).map(getP).filter(function (k) { return k && k.age !== 'adult'; });
       if (kids.length) { html += '<div class="ggp-h">Kids you care for</div>' + kids.map(function (k) { return item('as', av(k.avatar, k.name, 28) + '<span>Switch to ' + esc(k.name) + '</span>', ' data-id="' + k.id + '"'); }).join(''); }
-      html += '<div class="ggp-h">This device</div>' + item('switch', /^\/(willow|grove|heartwood|live)(\/|$)/.test(location.pathname) ? 'Who Is Tending?' : 'Switch Account') + item('move', 'Move to Another Device') + item('bk', 'Back Up Everything') + item('ld', 'Load a Backup') + item('lock', 'Lock');
+      html += '<div class="ggp-h">This device</div>' + item('switch', /^\/(?:field-guide\/vault\/)?(willow|grove|heartwood|live)(\/|$)/.test(location.pathname) ? 'Who Is Tending?' : 'Switch Account') + item('move', 'Move to Another Device') + item('bk', 'Back Up Everything') + item('ld', 'Load a Backup') + item('lock', 'Lock');
     } else {
       var n = readList().length + legacyOak().length;
       html += '<div class="ggp-who">' + '<span style="display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ggp-gold-soft);color:var(--ggp-gold)">' + PERSON_SVG + '</span><div><b>' + (n ? 'Welcome Back' : 'Welcome to Grounded') + '</b><small>' + (n ? 'Open your profile here, or Sign In to your Grounded Account.' : 'Get Started with your own tree, or Sign In, and your tree is here.') + '</small></div></div>';
@@ -1781,8 +1783,10 @@
     var h = ((sq ? v.sequoia : pn ? v.pine : bc ? v.birch : v.oak) || {}).history || [];
     if (h.length) { var last = h[h.length - 1]; chips.push(['/home/#checkin', 'Last ' + ta.tool + ' check-in: ' + new Date(last.date).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })]); }
     else { chips.push(['/home/#checkin', 'Take ' + (/^[AEIOU]/.test(ta.tool) ? 'an ' : 'a ') + ta.tool + ' check-in']); }
-    if (v.willow && v.willow.started) chips.push(['/willow/', 'My tree in Willow']);
-    helping().map(getP).filter(Boolean).forEach(function (q) { if (seqHelp(q.id) || birchHelp(q.id) || oakHelp(q.id)) chips.push(['/home/', 'Helping ' + q.name]); else chips.push(['/willow/#for=' + q.id, (q.shared && q.shared.remembered ? 'Remembering ' : 'Caring for ') + q.name]); });
+    // BLD 1198: Willow rests in the Field Guide's vault; its chips show only on Willow's own page there.
+    var WL = /^\/field-guide\/vault\/willow\//.test(location.pathname) ? location.pathname.replace(/[^/]*$/, '') : '';
+    if (WL && v.willow && v.willow.started) chips.push([WL, 'My tree in Willow']);
+    helping().map(getP).filter(Boolean).forEach(function (q) { if (seqHelp(q.id) || birchHelp(q.id) || oakHelp(q.id)) chips.push(['/home/', 'Helping ' + q.name]); else if (WL) chips.push([WL + '#for=' + q.id, (q.shared && q.shared.remembered ? 'Remembering ' : 'Caring for ') + q.name]); });
     var ns = Object.keys((v.stories || {}).saved || {}).length; /* BLD 1170: Grounded Stories is retired, so no Saved Stories chip */ void ns;
     var html = '<div><h2>Welcome back, ' + esc(p.name) + '.</h2><div class="ggp-chips">' + chips.map(function (c) { return '<a class="ggp-chip" href="' + HOME + c[0] + '">' + esc(c[1]) + '</a>'; }).join('') + '</div></div>';
     if (!box) { box = document.createElement('section'); box.id = 'ggp-welcome'; box.className = 'ggp-welcome'; box.setAttribute('aria-label', 'Welcome back'); document.querySelector('.hero').insertAdjacentElement('afterend', box); }
@@ -2249,7 +2253,7 @@
   }
   function mvNeeded() {
     if (!LIVE || !acIn() || !GGAccount.oneLive || !GGAccount.oneLive()) return false;
-    if (/^\/(willow|grove|heartwood|live)(\/|$)/.test(location.pathname)) return false;
+    if (/^\/(?:field-guide\/vault\/)?(willow|grove|heartwood|live)(\/|$)/.test(location.pathname)) return false;
     return mvList().some(function (r) { return /^(adult|teen|kid|loved|extra)$/.test(r.kind); });
   }
 
@@ -2402,7 +2406,7 @@
   function acctNeed(opt) {
     opt = opt || {};
     // BLD 1075: in The Grounded Way every grown-up's tree starts with an account (the passcode way stays for the separate apps)
-    if (!LIVE || opt.forOther || (opt.noAccount && !/^\/home\//.test(location.pathname)) || /^\/(willow|grove|heartwood|live)(\/|$)/.test(location.pathname)) return false;
+    if (!LIVE || opt.forOther || (opt.noAccount && !/^\/home\//.test(location.pathname)) || /^\/(?:field-guide\/vault\/)?(willow|grove|heartwood|live)(\/|$)/.test(location.pathname)) return false;
     return !!(AC.on && window.GGAccount && GGAccount.configured && GGAccount.configured());
   }
   // The account sheets (shared/gg-account-ui.js), loaded when needed

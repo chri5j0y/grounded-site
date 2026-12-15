@@ -1305,7 +1305,7 @@ function renderLC(mode) {
     </div>` : ''}
     <div id="${mode}-lc-list"></div>
     ${waiting.length ? `<p class="lc-soon"><b>More guides coming.</b> Guides for ${lcEsc(lcJoin(waiting.map(r => r.name)))} are on the way.</p>` : ''}
-    <p class="lc-note">These guides offer general spiritual and emotional support drawn from chaplaincy and trusted grief, mental health, and caregiving organizations. For therapy, medical care, or legal advice, see a licensed professional. For hospice, <a class="text-link" href="/willow/">Willow</a> walks with the person and the people who love them.</p>
+    <p class="lc-note">These guides offer general spiritual and emotional support drawn from chaplaincy and trusted grief, mental health, and caregiving organizations. For therapy, medical care, or legal advice, see a licensed professional.</p>
     ${window.GGLifeKit ? GGLifeKit.linesHtml('sequoia') : ''}`;
   lcRenderList(mode);
   if (st.find) { const i = el.querySelector('.lc-search'); if (i) lcFind(i, mode); }
@@ -2020,8 +2020,8 @@ function renderLegacy() {
     <div class="btn-row"><button class="btn btn-primary" onclick="legPickBook()">Save or Print My Book</button></div>
     ${LG.pick ? legPickHtml(L) : ''}
     <div id="sq-legsheet" class="sq-legsheet" aria-hidden="true"></div>
-    <p class="gt-small sq-legfoot">Your book stays locked in your profile. You decide what to print or share, and with whom. If you later use Willow, what you write here comes along into Willow's Cuttings.</p>
-    <p class="gt-small sq-legfoot">One day, your stories here can help your family write about you. They can use the <a class="text-link" href="/obituary-helper.html">Obituary Helper</a>, the <a class="text-link" href="/eulogy-helper.html">Eulogy Helper</a>, and <a class="text-link" href="/planning-a-farewell.html">Planning a Farewell</a>.</p>`;
+    <p class="gt-small sq-legfoot">Your book stays locked in your profile. You decide what to print or share, and with whom.</p>
+    <p class="gt-small sq-legfoot">One day, your stories here can help your family tell your story in your own words.</p>`;
 }
 function legChapterHtml(c, L, who) {
   const closed = c.optIn && !L.opened[c.id];
