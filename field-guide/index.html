@@ -2440,6 +2440,16 @@ function vtView(){
     + secCards('founder', VT_TOOLS.map(t => ({title: t.title, desc: t.desc, n: 'Opens in a new tab', act: 'vt-open', v: t.url, accent: t.accent})));
 }
 function vtOpen(url){ if (VT_TOOLS.some(t => t.url === url)) window.open(url, '_blank', 'noopener'); }
+// The sealed libraries still name the old public addresses (the Staff library's tools list, a deck, a share card, and the
+// celebration of life session kit). Until a library patch updates them, a tap on one of those links opens the vault copy.
+function vtHref(href){
+  let u; try { u = new URL(href, location.href); } catch (e) { return ''; }
+  if (u.origin !== location.origin && !/(^|\.)growwithgrounded\.com$/.test(u.hostname)) return '';
+  const m = /^\/(willow\/?(?:index\.html)?|(planning-a-farewell|obituary-helper|eulogy-helper)(?:\.html)?)$/.exec(u.pathname); if (!m) return '';
+  return u.origin + (m[2] ? '/field-guide/vault/' + m[2] + '.html' : '/field-guide/vault/willow/') + u.search + u.hash;
+}
+window.GFGVaultHref = vtHref;
+document.addEventListener('click', e => { const a = e.target && e.target.closest ? e.target.closest('a[href]') : null; if (!a) return; const v = vtHref(a.getAttribute('href')); if (v) a.setAttribute('href', v); }, true);
 
 // ---------------- FOUNDER: Story Lab (GWG BLD 724) ----------------
 // The stories Chris still needs to write, one card per guide, from the Founder library (FDR.storyLab:
