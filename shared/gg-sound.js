@@ -23,7 +23,7 @@
    ===================================================================== */
 (function () {
   if (window.GGSound) return;
-  var V = 'c117', BASE = 'https://audio.growwithgrounded.com/sound/v1/';
+  var V = 'c291', BASE = 'https://audio.growwithgrounded.com/sound/v1/';
   var HERE = (function () { try { var s = document.currentScript && document.currentScript.src; if (s) return s.replace(/[^\/]*$/, ''); } catch (e) {} return '/shared/'; })();
   var CUES = { 'bell-1.mp3': 1, 'bell-2.mp3': 1, 'bell-3.mp3': 1, 'fit-countdown.mp3': 1, 'fit-countdown-4.mp3': 1, 'fit-round-bell.mp3': 1, 'fit-finish.mp3': 1 };
   var S = { c: null, bus: null, bed: null, buf: {}, dec: {}, order: [], live: [] };
@@ -103,8 +103,10 @@
     if (!f || !natureOn()) { bedOff(0.4); return; }
     var c = ctx(); if (!c) return;
     // BLD 1039 (Chris, November 21, 2026: "the crickets and nature sounds are a little loud"): every bed sits 6 dB softer
-    // (about half as loud), crickets 3 dB softer still.
-    var lvl = gainOf(12 + (isFinite(+db) ? +db : -11) - 6 - (/^crickets/.test(f) ? 3 : 0));
+    // (about half as loud). BLD 1205 (Chris, December 16, 2026: "stream is a little strong, has to be really kind of softened
+    // and used in the right environment. Fire, same thing."): the fire and the stream sit 6 dB softer again; the tapping
+    // drums keep their level.
+    var lvl = gainOf(12 + (isFinite(+db) ? +db : -11) - 6 - (/^drum/.test(f) ? 0 : 6));
     var b = S.bed;
     if (b && b.file === f) { b.lvl = lvl; b.want = true; b.paused = false; if (b.g) ramp(b.g.gain, lvl, 0.8); return; }
     if (b) bedOff(2.5);

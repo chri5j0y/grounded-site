@@ -892,139 +892,62 @@
 
   // Sources and Credits (GWG BLD 713): one quiet line under the closing scene, above the copyright line.
   // Lessons carry their own sources (sealed lessons), or shared/gg-sources.js lists them by id; story scenes credit Chris.
-  /* ---------------- background music (GWG BLD 720) ----------------
+  /* ---------------- background music (GWG BLD 720, one calm set since BLD 1205) ----------------
      Soft music under the voice in every video. It fades in when Play is tapped, follows Pause, and fades out
-     at the closing scene. Four moods, seven tracks each: learning (lessons, When Life Changes, For Guides), calm (Support for
-     Right Now and Support for Guides), kids (Maple and Aspen), willow (Willow and Willow Guide). A video picks
-     its mood from the lesson's music key, the listener's chosen mood, cfg.mood, its track kind, then its app, and
-     one track from that mood by its lesson id. Safety videos (music: 'safety') always use the two softest Calm
-     tracks, lower. Tracks live in /audio/music/<mood>-<n>.mp3 (96k, loudness evened), licensed for apps and
-     websites; each carries its credit for the Sources line. With no tracks at all the Music settings stay
-     hidden. Beside Voice and Speed, listeners choose Volume (Off, Soft, Medium), Mood (Automatic or one mood),
-     and Another Track; all kept on this device. Volume runs through Web Audio where it can, because phones
-     ignore an audio element's volume setting. A lesson with crisis: [lines] shows them in one quiet line of type under the video
+     at the closing scene. BLD 1205 (Chris, December 16, 2026: "calm, warm, peaceful, meditative ... barely notice it's there
+     until you turn it off"): every video plays from one calm set of seven tracks Chris chose by ear, and each video keeps
+     the same one by its lesson id. A video whose lesson is an outdoor walk (WALK_IDS) opens on Windswept, then the calm set.
+     Safety videos (music: 'safety') play the calm set a little lower still. Each track carries its credit for the Sources
+     line. Beside Voice and Speed, listeners choose Volume (Off, Soft, Medium) and Another Track (the next track in the calm
+     set); both kept on this device. Volume runs through Web Audio where it can, because phones ignore an audio element's
+     volume setting. A lesson with crisis: [lines] shows them in one quiet line of type under the video
      from the first scene to the last (Oak Safety, BLD 721). Since BLD 808 the voice never speaks crisis lines or helplines,
      except in videos about suicide or self-harm (Chris, October 15, 2026): this line carries the numbers instead. */
-  // Seven licensed tracks per mood (Pixabay Content License, chosen by Chris, GWG BLD 721). Each video always gets the same one.
-  // BLD 991: the new tracks live on R2 (music/v2), loudness evened to the site's tracks (about -20 LUFS); each carries its
-  // file name, and shared/gg-sources.js (GGSources.audio) holds its credit.
+  // BLD 1205: the calm set, the one list every player draws from (shared/gg-guided.js keeps a matching copy for pages
+  // without this file; shared/tend/health.js and recipes/recipes.js name the same seven; patches/bld1205/test checks they
+  // match). R2 tracks (music/v2) carry their file name, and shared/gg-sources.js (GGSources.audio) holds every credit.
   var MU2 = 'https://audio.growwithgrounded.com/music/v2/';
   var MUSIC = {
-    learning: [
-      { src: '/audio/music/learning-1.mp3', credit: "\"Fresh Acoustic Guitar and Felt Piano Harmony\" by juraganvisi, Pixabay" },
-      { src: '/audio/music/learning-2.mp3', credit: "\"Guitar Music\" by andriig, Pixabay" },
-      { src: '/audio/music/learning-3.mp3', credit: "\"Checkmate Chills\" by turning_pages, Pixabay" },
-      { src: '/audio/music/learning-4.mp3', credit: "\"Sleepy Lofi Music\" by absolutesound, Pixabay" },
-      { src: '/audio/music/learning-5.mp3', credit: "\"Lo-Fi Hip Hop\" by zephiramusic, Pixabay" },
-      { src: '/audio/music/learning-6.mp3', credit: "\"Effortless Piano and Guitar Harmony\" by juraganvisi, Pixabay" },
-      { src: '/audio/music/learning-7.mp3', credit: "\"Effortless Piano and Guitar Harmony\" by juraganvisi, Pixabay" }
-    ],
     calm: [
-      { src: '/audio/music/calm-1.mp3', credit: "\"Acoustic Music\" by andriig, Pixabay" },
-      { src: '/audio/music/calm-2.mp3', credit: "\"Gentle Ambient Nature Music for Relaxation\" by desifreemusic, Pixabay" },
-      { src: '/audio/music/calm-3.mp3', credit: "\"Angelic Vocalise, Nature Ambient\" by moonpetalmedia, Pixabay" },
-      { src: '/audio/music/calm-4.mp3', credit: "\"Soft Ambient Textures with Subtle Bird Chirps\" by desifreemusic, Pixabay" },
-      { src: '/audio/music/calm-5.mp3', credit: "\"Slow Morning Ritual\" by alex-morgan, Pixabay" },
-      { src: '/audio/music/calm-6.mp3', credit: "\"Acoustic Music\" by andriig, Pixabay" },
-      { src: '/audio/music/calm-7.mp3', credit: "\"Acoustic Music\" by andriih, Pixabay" },
-      // BLD 991 (Chris, November 15, 2026, decision 6): the seven earth tracks join Calm for more variety.
-      { src: MU2 + 'move-earth-1.mp3', file: 'move-earth-1.mp3' },
-      { src: MU2 + 'move-earth-2.mp3', file: 'move-earth-2.mp3' },
-      { src: MU2 + 'move-earth-3.mp3', file: 'move-earth-3.mp3' },
-      { src: MU2 + 'move-earth-4.mp3', file: 'move-earth-4.mp3' },
-      { src: MU2 + 'move-earth-5.mp3', file: 'move-earth-5.mp3' },
-      { src: MU2 + 'move-earth-6.mp3', file: 'move-earth-6.mp3' },
-      { src: MU2 + 'move-earth-7.mp3', file: 'move-earth-7.mp3' }
+      { src: MU2 + 'move-world-2.mp3', file: 'move-world-2.mp3', credit: "\"Kalimba Relaxation Music\" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0; loudness evened" },
+      { src: MU2 + 'move-earth-1.mp3', file: 'move-earth-1.mp3', credit: "\"Rain Sleep Meditation\" by HoliznaCC0, from Free Music Archive, CC0 1.0, with thanks" },
+      { src: '/audio/music/willow-2.mp3', file: 'willow-2.mp3', credit: "\"Beautiful Piano and Cello\" by denis-pavlov-music, Pixabay" },
+      { src: MU2 + 'move-earth-5.mp3', file: 'move-earth-5.mp3', credit: "\"Wind of the Rainforest\" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0; loudness evened" },
+      { src: MU2 + 'move-world-4.mp3', file: 'move-world-4.mp3', credit: "\"The Rice Fields\" by Geoff Harvey, Purple Planet Music, from Free Music Archive, licensed under Creative Commons Attribution 4.0; loudness evened" },
+      { src: MU2 + 'move-earth-4.mp3', file: 'move-earth-4.mp3', credit: "\"Garden Music\" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0; loudness evened" },
+      { src: '/audio/music/calm-4.mp3', file: 'calm-4.mp3', credit: "\"Soft Ambient Textures with Subtle Bird Chirps\" by desifreemusic, Pixabay" }
     ],
-    kids: [
-      { src: '/audio/music/kids-1.mp3', credit: "\"Cheerful Joyful Playful Music\" by viacheslavstarostin, Pixabay" },
-      { src: '/audio/music/kids-2.mp3', credit: "\"Indie Folk\" by octosound, Pixabay" },
-      { src: '/audio/music/kids-3.mp3', credit: "\"Playful Lo-Fi Piano with Mellow Focus Pads\" by juraganvisi, Pixabay" },
-      { src: '/audio/music/kids-4.mp3', credit: "\"Happy Cute Love Gentle Piano Solo\" by art_roseman, Pixabay" },
-      { src: '/audio/music/kids-5.mp3', credit: "\"Happy Piano\" by leberch, Pixabay" },
-      { src: '/audio/music/kids-6.mp3', credit: "\"Ukulele\" by atlasaudio, Pixabay" },
-      { src: '/audio/music/kids-7.mp3', credit: "\"Ukulele Music\" by tatamusic, Pixabay" }
-    ],
-    willow: [
-      { src: '/audio/music/willow-1.mp3', credit: "\"Tender\" by alexgrohl, Pixabay" },
-      { src: '/audio/music/willow-2.mp3', credit: "\"Beautiful Piano and Cello\" by denis-pavlov-music, Pixabay" },
-      { src: '/audio/music/willow-3.mp3', credit: "\"Piano and Cello, Beautiful Poetic Music\" by denis-pavlov-music, Pixabay" },
-      { src: '/audio/music/willow-4.mp3', credit: "\"Whispered Memories, Piano and Cello\" by icsilviu, Pixabay" },
-      { src: '/audio/music/willow-5.mp3', credit: "\"Sad Piano Instrumental\" by trtasfiq, Pixabay" },
-      { src: '/audio/music/willow-6.mp3', credit: "\"Piano Music\" by paulyudin, Pixabay" },
-      { src: '/audio/music/willow-7.mp3', credit: "\"Piano Music\" by arpmedia, Pixabay" },
-      // BLD 991 (decision 5): the cello and string pieces join Willow's music.
-      { src: MU2 + 'calm-classical-7.mp3', file: 'calm-classical-7.mp3' },
-      { src: MU2 + 'calm-classical-8.mp3', file: 'calm-classical-8.mp3' },
-      { src: MU2 + 'calm-classical-9.mp3', file: 'calm-classical-9.mp3' },
-      { src: MU2 + 'calm-classical-11.mp3', file: 'calm-classical-11.mp3' },
-      { src: MU2 + 'calm-classical-12.mp3', file: 'calm-classical-12.mp3' },
-      { src: MU2 + 'calm-classical-13.mp3', file: 'calm-classical-13.mp3' },
-      { src: MU2 + 'calm-classical-14.mp3', file: 'calm-classical-14.mp3' },
-      { src: MU2 + 'calm-classical-15.mp3', file: 'calm-classical-15.mp3' }
-    ],
-    // BLD 991: classical piano, cello, and strings for the Meditation videos, the eight longer Get Grounded Now practices, and
-    // any meditation lesson (section: 'meditation'). Public domain, CC0, and CC BY-SA recordings; credits in shared/gg-sources.js.
-    classical: [
-      { src: MU2 + 'calm-classical-1.mp3', file: 'calm-classical-1.mp3' },
-      { src: MU2 + 'calm-classical-2.mp3', file: 'calm-classical-2.mp3' },
-      { src: MU2 + 'calm-classical-3.mp3', file: 'calm-classical-3.mp3' },
-      { src: MU2 + 'calm-classical-4.mp3', file: 'calm-classical-4.mp3' },
-      { src: MU2 + 'calm-classical-5.mp3', file: 'calm-classical-5.mp3' },
-      { src: MU2 + 'calm-classical-6.mp3', file: 'calm-classical-6.mp3' },
-      { src: MU2 + 'calm-classical-7.mp3', file: 'calm-classical-7.mp3' },
-      { src: MU2 + 'calm-classical-8.mp3', file: 'calm-classical-8.mp3' },
-      { src: MU2 + 'calm-classical-9.mp3', file: 'calm-classical-9.mp3' },
-      { src: MU2 + 'calm-classical-10.mp3', file: 'calm-classical-10.mp3' },
-      { src: MU2 + 'calm-classical-11.mp3', file: 'calm-classical-11.mp3' },
-      { src: MU2 + 'calm-classical-12.mp3', file: 'calm-classical-12.mp3' },
-      { src: MU2 + 'calm-classical-13.mp3', file: 'calm-classical-13.mp3' },
-      { src: MU2 + 'calm-classical-14.mp3', file: 'calm-classical-14.mp3' },
-      { src: MU2 + 'calm-classical-15.mp3', file: 'calm-classical-15.mp3' }
-    ],
-    // Safety videos (GWG BLD 721, Chris): only the two softest Calm tracks, played lower (SAFETY_SCALE).
-    safety: [
-      { src: '/audio/music/calm-2.mp3', credit: "\"Gentle Ambient Nature Music for Relaxation\" by desifreemusic, Pixabay" },
-      { src: '/audio/music/calm-4.mp3', credit: "\"Soft Ambient Textures with Subtle Bird Chirps\" by desifreemusic, Pixabay" }
+    // Windswept, only for outdoor walking (WALK_IDS here, and the Walk workouts in My Health).
+    walk: [
+      { src: MU2 + 'move-folk-5.mp3', file: 'move-folk-5.mp3', credit: "\"Windswept\" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0; loudness evened" }
     ]
   };
-  var MUSIC_V = 'mu2', LEVELS = { soft: 0.11, medium: 0.18 }, SAFETY_SCALE = 0.65;
-  var MOODS = [['', 'Automatic'], ['learning', 'Learning'], ['calm', 'Calm'], ['classical', 'Classical'], ['kids', 'Kids'], ['willow', 'Willow']];
+  // BLD 1205: Soft sits about 3.3 dB under the old Soft (0.11), so the music rests well under the voice; Medium stays.
+  var MUSIC_V = 'mu2', LEVELS = { soft: 0.075, medium: 0.18 }, SAFETY_SCALE = 0.65;
+  // BLD 1205: the videos whose lesson is an outdoor walk: A Walk Among Trees (Oak, Sequoia, Birch), Forest Bathing Walk,
+  // Walk It Out After a Hard Day, and A Ten Minute Mood Walk.
+  var WALK_IDS = { 'ok-ls-trees': 1, 'sq-ls-trees': 1, 'br-ls-trees': 1, 'ok-st-forest': 1, 'br-st-walk-out': 1, 'br-st-mood-walk': 1 };
   var BG = { el: null, ctx: null, gain: null, src: '', fade: 0 };
-  function musicHas() { for (var k in MUSIC) if (MUSIC[k] && MUSIC[k].length) return true; return false; }
+  function musicHas() { return !!(MUSIC.calm && MUSIC.calm.length); }
   // Settings kept on this device (GWG BLD 721): gg-music is 'off', 'soft' (the default; the old 'on' reads as soft)
-  // or 'medium'; gg-music-mood is '' (Automatic) or one mood; gg-music-pick holds Another Track turns per video.
+  // or 'medium'; gg-music-pick holds Another Track turns per video. (The old gg-music-mood choice retired in BLD 1205.)
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function musicVol() { var v = lsGet('gg-music'); return v === 'off' ? 'off' : v === 'medium' ? 'medium' : 'soft'; }
   function musicOn() { return musicVol() !== 'off'; }
-  function musicMood() { var m = lsGet('gg-music-mood') || ''; return m && MUSIC.hasOwnProperty(m) && m !== 'safety' ? m : ''; }
   function musicTurns(id) { try { return +(JSON.parse(lsGet('gg-music-pick') || '{}')[id] || 0); } catch (e) { return 0; } }
   function musicTurn(id) { var o = {}; try { o = JSON.parse(lsGet('gg-music-pick') || '{}') || {}; } catch (e) {} o[id] = (+(o[id] || 0)) + 1; lsSet('gg-music-pick', JSON.stringify(o)); }
-  function musicLevel(cfg) { return (LEVELS[musicVol()] || 0) * (moodOf(cfg) === 'safety' ? SAFETY_SCALE : 1); }
-  // The track for one video: the same one every time (spread across the mood's list by the lesson id), moved
-  // along by Another Track.
-  function musicPick(cfg) { var list = MUSIC[moodOf(cfg)] || [], id = String((cfg.lesson || {}).id || ''), h = 0; if (!list.length) return null; for (var i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0; return list[(h + musicTurns(id)) % list.length]; }
-  function moodOf(cfg) {
-    if (cfg.lesson && cfg.lesson.music === 'safety') return 'safety'; // Safety videos always keep their softest tracks
-    if (musicMood()) return musicMood();
-    if (classicalOf(cfg.lesson)) return 'classical'; // BLD 991: meditations and the eight longer practices
-    if (cfg.lesson && cfg.lesson.music && MUSIC.hasOwnProperty(cfg.lesson.music)) return cfg.lesson.music;
-    if (cfg.mood && MUSIC.hasOwnProperty(cfg.mood)) return cfg.mood;
-    if (cfg.track && cfg.track.kind === 'support') return 'calm';
-    if (cfg.app === 'maple' || cfg.app === 'aspen') return 'kids';
-    if (cfg.app === 'pine' || cfg.app === 'birch') return 'learning'; // high schoolers and young adults get the learning tracks, not the kids' tracks
-    if (cfg.app === 'willow') return 'willow';
-    return 'learning';
-  }
-  // BLD 991: the 14 Meditation videos (and any lesson in the meditation section) and the eight longer Get Grounded Now
-  // practices play classical. Rest in Prayer keeps Calm (avoid friction).
-  var CLASSICAL_IDS = { 'gg-stop-after': 1, 'gg-rain-after': 1, 'gg-selfcompassion-after': 1, 'gg-soften-after': 1, 'gg-bodyscan-after': 1, 'gg-lovingkindness-after': 1, 'gg-calm-place-after': 1, 'gg-container-after': 1 };
-  function classicalOf(l) { return !!l && (l.section === 'meditation' || CLASSICAL_IDS[l.id] === 1); }
+  function safeOf(cfg) { return !!(cfg.lesson && cfg.lesson.music === 'safety'); }
+  function walkOf(cfg) { var l = cfg.lesson; return !!l && WALK_IDS[l.id] === 1; }
+  function musicLevel(cfg) { return (LEVELS[musicVol()] || 0) * (safeOf(cfg) ? SAFETY_SCALE : 1); }
+  // The track for one video: the same one every time (spread across the calm set by the lesson id), moved along by
+  // Another Track. An outdoor walk opens on Windswept, and Another Track moves on into the calm set.
+  function musicList(cfg) { return walkOf(cfg) ? MUSIC.walk.concat(MUSIC.calm) : MUSIC.calm; }
+  function musicPick(cfg) { var list = musicList(cfg), id = String((cfg.lesson || {}).id || ''), h = 0; if (!list.length) return null; if (!walkOf(cfg)) for (var i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0; return list[(h + musicTurns(id)) % list.length]; }
   function medOf(l) { return !!l && l.section === 'meditation'; }
   /* BLD 991 Sound and Music: shared/gg-sound.js (one AudioContext for music, beds, and cues; the duck bus) and its plan of
      nature beds by scene (shared/gg-sound-plan.js). It loads with the player; a video with no bed fetches nothing more. */
-  var SNDV = 'c271', SNDP = null;
+  var SNDV = 'c291', SNDP = null;
   function needSound() {
     if (window.GGSound) return GGSound.ready();
     if (SNDP) return SNDP;
@@ -1070,33 +993,32 @@
   }
   function bgStop(ms) { BG.want = false; if (!BG.el) return; bgFade(0, ms || 700, function () { try { BG.el.pause(); } catch (e) {} }); }
   function musicCredit(cfg) { var m = musicPick(cfg); return m && m.src && m.credit && musicOn() ? '<small class="gg-src-line"><span class="gg-src-k">Music:</span> ' + esc(m.credit) + '</small>' : ''; }
-  // BLD 991: the Music line for a new track and the Sound line for each nature bed that played (shared/gg-sources.js).
+  // BLD 991: the Music line for the track and the Sound line for each nature bed that played (shared/gg-sources.js); the
+  // track's own credit stands in when the credits file is away.
   function audioCredit(cfg, beds) {
     var m = musicPick(cfg), files = (m && m.file && musicOn() ? [m.file] : []).concat(beds || []);
-    var h = files.length && window.GGSources && GGSources.audio ? GGSources.audio(files) : '';
-    return (m && m.file ? '' : musicCredit(cfg)) + h;
+    var G = window.GGSources && GGSources.audio && GGSources.AUDIO, h = files.length && G ? GGSources.audio(files) : '';
+    return (m && m.file && G && G[m.file] ? '' : musicCredit(cfg)) + h;
   }
-  // Music settings beside Voice and Speed: Volume (Off, Soft, Medium), Mood (Automatic or one mood), Another Track.
+  // Music settings beside Voice and Speed: Volume (Off, Soft, Medium) and Another Track (BLD 1205: one calm set, so the
+  // Mood choice retired).
   function musicSwitch(host, cfg, P) {
     if (!musicHas()) return;
     var w = document.createElement('div'); w.className = 'ln-mu'; w.setAttribute('role', 'group'); w.setAttribute('aria-label', 'Music');
-    var safe = moodOf(cfg) === 'safety';
     w.innerHTML = '<span class="ln-mu-k">Music</span>'
       + '<label><span class="ggl-sr">Music volume</span><select data-mu="vol">' + [['off', 'Off'], ['soft', 'Soft'], ['medium', 'Medium']].map(function (o) { return '<option value="' + o[0] + '"' + (musicVol() === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>'
-      + (safe ? '' : '<label><span class="ggl-sr">Music mood</span><select data-mu="mood">' + MOODS.map(function (o) { return '<option value="' + o[0] + '"' + (musicMood() === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>')
       + '<button type="button" class="ln-mu-b" data-mu="next"' + (musicOn() ? '' : ' hidden') + '>Another Track</button>'; // shows while music plays (BLD 788)
     var replay = function () { if (P.playing && !P.last && musicOn()) bgPlay(cfg); };
     w.addEventListener('change', function (e) {
       var k = e.target.getAttribute('data-mu');
       if (k === 'vol') { lsSet('gg-music', e.target.value); var nb = w.querySelector('[data-mu="next"]'); if (nb) nb.hidden = !musicOn(); if (!musicOn()) bgStop(300); else if (BG.el && !BG.el.paused) bgFade(musicLevel(cfg), 400); else replay(); }
-      if (k === 'mood') { lsSet('gg-music-mood', e.target.value); replay(); }
     });
     w.addEventListener('click', function (e) { if (e.target.getAttribute('data-mu') !== 'next') return; musicTurn(String((cfg.lesson || {}).id || '')); if (musicOn()) { if (P.playing && !P.last) bgPlay(cfg); } });
     var vs = host.querySelector('.ln-vs'); if (vs) vs.appendChild(w);
   }
   // BLD 991 (decision 4): Nature Sounds, its own switch beside Music, shown only on a video that has a bed; kept on this device.
   function natureSwitch(host, cfg, P, onChange) {
-    var l = cfg.lesson || {}; if (!window.GGSound || !GGSound.has(l.id) || moodOf(cfg) === 'safety' || host.querySelector('.ln-nat')) return;
+    var l = cfg.lesson || {}; if (!window.GGSound || !GGSound.has(l.id) || safeOf(cfg) || host.querySelector('.ln-nat')) return;
     var w = document.createElement('div'); w.className = 'ln-mu ln-nat'; w.setAttribute('role', 'group'); w.setAttribute('aria-label', 'Nature Sounds');
     var on = GGSound.natureOn();
     w.innerHTML = '<span class="ln-mu-k">Nature Sounds</span><label><span class="ggl-sr">Nature Sounds</span><select data-mu="nat"><option value="on"' + (on ? ' selected' : '') + '>On</option><option value="off"' + (on ? '' : ' selected') + '>Off</option></select></label>';
@@ -1107,7 +1029,7 @@
   function srcLine(l) { if (l && typeof l.srcHtml === 'string') return l.srcHtml; /* a ready Sources line (Grounded Stories, BLD 784) */ try { return window.GGSources ? GGSources.lesson('', l, { tag: 'small' }) : ''; } catch (e) { return ''; } }
   function needSources() {
     if (window.GGSources || document.getElementById('gg-src-js')) return;
-    var s = document.createElement('script'); s.id = 'gg-src-js'; s.src = url('/shared/gg-sources.js?v=c278'); document.head.appendChild(s);
+    var s = document.createElement('script'); s.id = 'gg-src-js'; s.src = url('/shared/gg-sources.js?v=c291'); document.head.appendChild(s);
   }
   // The watermark (GWG BLD 728): Grow With Grounded top left, the app's own mark bottom right, on every frame,
   // so a screen recording always shows where it came from. White on the colored cover, brown elsewhere (on a phone, the two marks without words);
@@ -1146,7 +1068,7 @@
     function bedAt() {
       var G = window.GGSound; if (!G) return;
       if (!P.playing || P.last || P.i < 0 || P.i >= N - 1) { G.bedOff(P.last ? 2.5 : 0.3); return; }
-      var e = moodOf(cfg) === 'safety' ? null : G.at(l.id, P.i);
+      var e = safeOf(cfg) ? null : G.at(l.id, P.i);
       if (!e || !G.natureOn()) { G.bedOff(2.5); return; }
       G.unlock(); G.bed(e[0], e[1], 3); P.beds[e[0]] = 1;
       var nx = G.at(l.id, P.i + 1); if (nx && nx[0] !== e[0]) G.preload(nx[0]);

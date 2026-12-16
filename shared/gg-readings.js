@@ -237,15 +237,15 @@
   function readerName(v) { return v === 'jenny' ? 'Female Voice' : 'Male Voice'; }
   var P = { state: 'idle', id: null, q: [], i: 0, voice: '', tok: 0, el: null, pre: null, cc: null, miss: {}, played: 0, root: null, onend: null };
   function audioEl() { if (!P.el) { P.el = new Audio(); P.el.preload = 'auto'; } return P.el; }
-  /* BLD 991 Sound and Music: in the Readings Library's own Listen (readings.html), a reading about rain, the sea, a stream,
-     the woods, birds at dawn, or the hearth plays its soft nature bed under the voice (shared/gg-sound.js and its plan).
+  /* BLD 991 Sound and Music: in the Readings Library's own Listen (readings.html), a reading about the hearth or a river
+     plays its soft nature bed under the voice (shared/gg-sound.js and its plan; since BLD 1205 only the fire and the stream).
      The Service Builder's and Willow's Listen stay quiet, since those readings are often for a ceremony or a bedside.
      Nature Sounds On or Off sits beside Reader and is kept on this device. */
   var SNDP = null;
   function needSound() {
     if (window.GGSound) return GGSound.ready();
     if (SNDP) return SNDP;
-    SNDP = new Promise(function (ok) { var s = document.createElement('script'); s.src = SRC.replace(/gg-readings\.js.*$/, 'gg-sound.js?v=c271'); s.onload = function () { window.GGSound ? GGSound.ready().then(ok) : ok(null); }; s.onerror = function () { SNDP = null; ok(null); }; document.head.appendChild(s); });
+    SNDP = new Promise(function (ok) { var s = document.createElement('script'); s.src = SRC.replace(/gg-readings\.js.*$/, 'gg-sound.js?v=c291'); s.onload = function () { window.GGSound ? GGSound.ready().then(ok) : ok(null); }; s.onerror = function () { SNDP = null; ok(null); }; document.head.appendChild(s); });
     return SNDP;
   }
   function bedOf(r, any) { return (any || P.bedOk) && r && window.GGSound ? GGSound.reading(r.id) : null; }

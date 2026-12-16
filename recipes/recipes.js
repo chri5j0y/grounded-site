@@ -52,12 +52,12 @@
 (function () {
   'use strict';
   if (window.GGRecipes && window.GGRecipes.mount) return; // a second copy of this file: the first one serves
-  var VER = 'c223';   // BLD 1070: each step's own amounts beside its words, sized for the table   // BLD 1014 draft 3: the 106 Complete Cookbook paintings on their recipes   // BLD 1014b: the egg dishes back to whole eggs only   // BLD 1014: Cookbook fixes (holiday salt and sugar, Maple Cider Dijon Vinaigrette)   // BLD 1013: Recipes All in One Place (one list, the holidays inside it, a Holidays and Gatherings chip, the cuts)   // BLD 1009: Recipes Round Four (51 more, the data only; 420 in all)   // BLD 1008: Recipes Round Three (51 more, the data only)   // BLD 1007: Recipes Round Two (51 more; a jar of Basics opens at its own size; Pressure Cooker)   // BLD 1006: Sides, Breads, Desserts, and Basics; nutrition computed from USDA FoodData Central; headnotes, contains, seasons   // BLD 966: On Your Week; BLD 967: Share My Plate; BLD 970: each recipe's own painting; BLD 976: each category tile its own
+  var VER = 'c291';   // BLD 1205: the calm set in the kitchen guide   // BLD 1070: each step's own amounts beside its words, sized for the table   // BLD 1014 draft 3: the 106 Complete Cookbook paintings on their recipes   // BLD 1014b: the egg dishes back to whole eggs only   // BLD 1014: Cookbook fixes (holiday salt and sugar, Maple Cider Dijon Vinaigrette)   // BLD 1013: Recipes All in One Place (one list, the holidays inside it, a Holidays and Gatherings chip, the cuts)   // BLD 1009: Recipes Round Four (51 more, the data only; 420 in all)   // BLD 1008: Recipes Round Three (51 more, the data only)   // BLD 1007: Recipes Round Two (51 more; a jar of Basics opens at its own size; Pressure Cooker)   // BLD 1006: Sides, Breads, Desserts, and Basics; nutrition computed from USDA FoodData Central; headnotes, contains, seasons   // BLD 966: On Your Week; BLD 967: Share My Plate; BLD 970: each recipe's own painting; BLD 976: each category tile its own
   // What the page loads for Grounded Recipes, in order (recipes/index.html), with the global each one sets.
   var FILES = [
     ['/shared/tending-public.js?v=c261', 'GGTendPublic'],
     ['/shared/tend/stage.js?v=c246', 'GGStage'],
-    ['/shared/tend/coach.js?v=c271', 'GGVoice'],
+    ['/shared/tend/coach.js?v=c291', 'GGVoice'],
     ['/shared/gg-scale.js?v=c261', 'GGScale'],
     ['/shared/gg-holidays.js?v=c261', 'GGHolidays'],
     ['/shared/gg-bulk.js?v=c138', 'GGBulk'],
@@ -813,7 +813,16 @@
         try { if (navigator.vibrate) navigator.vibrate(60); } catch (e) {}
       }
       function wake(on) { try { if (on && navigator.wakeLock && !wl) navigator.wakeLock.request('screen').then(function (l) { wl = l; }).catch(function () {}); if (!on && wl) { wl.release(); wl = null; } } catch (e) {} }
-      var MUSIC = '/audio/music/calm-' + (1 + new Date().getDay() % 7) + '.mp3';
+      // BLD 1205: the calm set (the same seven tracks as the videos, shared/gg-learn.js MUSIC.calm), one a day, with its credit.
+      var MU2 = 'https://audio.growwithgrounded.com/music/v2/', CALM = [
+        [MU2 + 'move-world-2.mp3', '"Kalimba Relaxation Music" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0; loudness evened'],
+        [MU2 + 'move-earth-1.mp3', '"Rain Sleep Meditation" by HoliznaCC0, from Free Music Archive, CC0 1.0, with thanks'],
+        ['/audio/music/willow-2.mp3', '"Beautiful Piano and Cello" by denis-pavlov-music, Pixabay'],
+        [MU2 + 'move-earth-5.mp3', '"Wind of the Rainforest" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0; loudness evened'],
+        [MU2 + 'move-world-4.mp3', '"The Rice Fields" by Geoff Harvey, Purple Planet Music, from Free Music Archive, licensed under Creative Commons Attribution 4.0; loudness evened'],
+        [MU2 + 'move-earth-4.mp3', '"Garden Music" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0; loudness evened'],
+        ['/audio/music/calm-4.mp3', '"Soft Ambient Textures with Subtle Bird Chirps" by desifreemusic, Pixabay']
+      ], MU_TODAY = CALM[new Date().getDay() % CALM.length], MUSIC = MU_TODAY[0];
       function music() { var v = V(); if (!v) return; if (o && !o.fin && v.musicOn()) v.music(MUSIC); else v.music(null); }
       function first() { var ts = o.timers.slice().sort(function (a, b) { return a.end - b.end; }); return ts[0] || null; }
       function stage(state) {
@@ -827,7 +836,8 @@
       function toggles() {
         var v = V(), on = v ? v.on() : false, mu = v ? v.musicOn() : false, ch = v ? v.chimeOn() : true;
         var b = function (a, p, yes, no) { return '<button type="button" class="rg-chip" aria-pressed="' + p + '" data-rg="' + a + '">' + (p ? yes : no) + '</button>'; };
-        return '<div class="rg-tg" role="group" aria-label="Sound">' + (v ? b('voice', on, 'Voice On', 'Voice Off') + b('music', mu, 'Music On', 'Music Off') : '') + (v ? b('beeps', ch, 'Bell On', 'Bell Off') : '') + '</div>';
+        return '<div class="rg-tg" role="group" aria-label="Sound">' + (v ? b('voice', on, 'Voice On', 'Voice Off') + b('music', mu, 'Music On', 'Music Off') : '') + (v ? b('beeps', ch, 'Bell On', 'Bell Off') : '') + '</div>' +
+          (mu ? '<p class="rg-mu" style="text-align:center;margin:10px 0 0;opacity:.75;font-size:12px"><small>Music: ' + esc(MU_TODAY[1]) + '</small></p>' : '');
       }
       function timersHtml(canStop) {
         if (!o.timers.length) return '';
