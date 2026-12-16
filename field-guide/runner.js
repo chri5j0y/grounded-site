@@ -285,6 +285,7 @@ function openTool(p, t){
   if (TREE_TABS.includes(t.tool)){ leave(); if (C.go) C.go(t.tool); return; }
   const u = toolURL(t); if (!u) return;
   API.lastLink = u; if (API.noOpen) return;
+  if (window.GFGVaultOpen && window.GFGVaultOpen('/' + u.replace(/^\/+/, ''))) return; // BLD 1202: a sealed vault tool opens through the Field Guide
   try { window.open(new URL('../' + u.replace(/^\/+/, ''), location.href).href, '_blank', 'noopener'); } catch (e) {}
 }
 

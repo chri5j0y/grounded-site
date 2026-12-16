@@ -656,7 +656,7 @@ body.cd-noscroll{overflow:hidden;}
     <h1 class="lock-title">Field Guide<span class="lock-tm">&trade;</span></h1>
     <div id="lock-body"></div>
   </div>
-  <p class="lock-notice"><a class="lock-home" href="../index.html">Back to Grow With Grounded</a> &nbsp; <a class="lock-home" href="../privacy.html">Privacy</a> <a class="lock-home" href="../terms.html">Terms</a> <a class="lock-home" href="../accessibility.html">Accessibility</a><br>&copy; 2026 Grow With Grounded LLC. Grow With Grounded&trade; is a trademark of Grow With Grounded LLC. Proprietary and confidential. For Grounded Guides, Staff, and Founders only.</p>
+  <p class="lock-notice"><a class="lock-home" href="../index.html">Back to Grow With Grounded</a> &nbsp; <a class="lock-home" href="../privacy.html">Privacy</a> <a class="lock-home" href="../terms.html">Terms</a> <a class="lock-home" href="../accessibility.html">Accessibility</a><br>&copy; 2026 Grow With Grounded LLC. Grow With Grounded&trade; is a trademark of Grow With Grounded LLC. Proprietary and confidential.</p>
 </section>
 <div id="app" class="hide">
 <nav class="gg-sitenav" aria-label="Grow With Grounded"><a href="../index.html">Home</a><a href="../services.html">Services</a><a href="../tools.html">Resources</a><a href="../books.html">Books</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../accessibility.html">Accessibility</a><button type="button" class="gg-lock" data-act="lock">Lock now</button></nav>
@@ -696,7 +696,7 @@ body.cd-noscroll{overflow:hidden;}
 <script src="clients.js?v=b913"></script>
 <script src="books.js?v=b788"></script>
 <script src="email.js?v=c283"></script>
-<script src="runner.js?v=c288"></script>
+<script src="runner.js?v=c290"></script>
 <script src="grovevisit.js?v=b907"></script>
 <script src="heartwood.js?v=b934"></script>
 <script src="member-acct.js?v=b950"></script>
@@ -946,17 +946,13 @@ const lockEl = $('#lock'), appEl = $('#app');
 function lockScreen(mode, msg){
   appEl.classList.add('hide'); lockEl.classList.remove('hide');
   const body = {
-    access: `<p class="lock-sub">Have a Field Guide access code? Enter it once to set up this device.</p>
+    access: `<p class="lock-sub">For the Grounded team</p>
       <form id="lf"><label for="l1">Access code</label><input id="l1" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" required>
-      <button class="btn btn-gold" type="submit">Continue</button></form>
-      <div class="lock-about" id="about"><h2>What is the Field Guide?</h2>
-      <p>The private workspace for Grounded's own team of Guides, Staff, and Founders: guided visits for every age, with a Take-Home Sheet; When Life Changes for every age; For Guides training with Certificates of Completion, on the way to becoming a Certified Grounded Guide, including Walking with Someone Growing Sober and Walking Someone through The Grounded Way; the Grounded Response Plan; Support for Guides; the Hospital Guide; Skills for Every Guide; Learn videos; and Grounded Stories. Your own Tending lives in The Grounded Way. Anything you write stays encrypted on your own device.</p>
-      <div class="lock-ask"><div><b>For the Grounded team</b><span>Guides, Staff, and Founders ask for access here.</span><a class="btn btn-gold btn-sm" data-mail="individual" href="../contact.html">Request Access</a></div>
-      <div><b>For organizations</b><span>Membership Packs for churches, schools, and teams.</span><a class="btn btn-ghost btn-sm" href="../organizations.html">See For Organizations</a></div></div></div>`,
-    upgrade: `<p class="lock-sub">The Field Guide now has levels. If you were given a Founder code, enter it once here. Your notes and records stay just as they are.</p>
+      <button class="btn btn-gold" type="submit">Continue</button></form>`,
+    upgrade: `<p class="lock-sub">This Field Guide is for founders.</p>
       <form id="lf"><label for="l1">Founder code</label><input id="l1" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" required>
-      <button class="btn btn-gold" type="submit">Add Founder Access</button></form>
-      <p class="lock-help"><button type="button" id="keep">Keep Staff access</button></p>`,
+      <button class="btn btn-gold" type="submit">Continue</button></form>
+      <p class="lock-help">Forgot your passcode? <button type="button" id="reset">Reset This Device</button></p>`,
     create: `<p class="lock-sub">Now create your personal passcode. It encrypts your notes on this device. There is no way to recover it, so choose one you'll remember.</p>
       <form id="lf"><label for="l0">Your first name</label><input id="l0" type="text" autocomplete="given-name" style="letter-spacing:0" required>
       <label for="l1">New passcode (6 or more characters)</label><input id="l1" type="password" autocomplete="new-password" minlength="6" required>
@@ -971,21 +967,13 @@ function lockScreen(mode, msg){
       <label for="lh">Stay unlocked on this device for</label><select id="lh"><option value="1">1 hour</option><option value="8" selected>8 hours</option><option value="24">24 hours</option></select>
       <button class="btn btn-gold" type="submit">Open</button></form>
       <p class="lock-help">Forgot your passcode? <button type="button" id="reset">Reset This Device</button></p>`
-  }[mode];
+  }[mode === 'founders' ? 'upgrade' : mode];
+  if (mode !== 'unlock' && mode !== 'create') fgFounderFlag(false); // BLD 1202: no Founder unlock on this device now
   $('#lock-body').innerHTML = body + `<p class="lock-msg" id="lmsg" role="alert">${esc(msg||'')}</p>`;
   setTimeout(() => { const f = $('#lock-body input'); if (f) f.focus(); }, 50);
-  $('#lf').addEventListener('submit', e => { e.preventDefault(); handleLock(mode); });
+  $('#lf').addEventListener('submit', e => { e.preventDefault(); handleLock(mode === 'founders' ? 'upgrade' : mode); });
   const r = $('#reset'); if (r) r.addEventListener('click', resetDevice);
   const kp = $('#keep'); if (kp) kp.addEventListener('click', async () => { await persist(); start(); });
-  document.querySelectorAll('#lock-body [data-mail]').forEach(a => a.href = mailLink(a.dataset.mail));
-  if (mode === 'access' && location.hash === '#about') setTimeout(() => { const ab = $('#about'); if (ab) ab.scrollIntoView({block:'start'}); }, 80);
-}
-// Access requests go to email until the site form is ready. The address is put together here so it isn't posted as plain text.
-function mailLink(kind){
-  const to = 'hello' + '@' + 'growwithgrounded.com';
-  // BLD 934: the Field Guide is for Grounded's own team, so the one request asks a team member's name, role, and device.
-  const m = ['Field Guide access for a team member', ['Your name:', 'Your role on the Grounded team (Guide, Staff, or Founder):', 'The phone, tablet, or computer you will use:', 'Anything else we should know:']];
-  return 'mailto:' + to + '?subject=' + encodeURIComponent(m[0]) + '&body=' + encodeURIComponent(m[1].join('\n\n') + '\n');
 }
 let pendingCode = null;
 async function handleLock(mode){
@@ -993,7 +981,9 @@ async function handleLock(mode){
   const lh = $('#lh'); if (lh) PENDING_HOURS = +lh.value;
   try {
     if (mode === 'access'){
-      pendingCode = await resolveCode($('#l1').value);
+      const pc = await resolveCode($('#l1').value);
+      if (pc.tier !== 'founder') { m.textContent = FG_FOUNDERS; return; } // BLD 1202: Founders only
+      pendingCode = pc;
       lockScreen('create');
     } else if (mode === 'create'){
       const name = $('#l0').value.trim(), p1 = $('#l1').value, p2 = $('#l2').value;
@@ -1007,7 +997,7 @@ async function handleLock(mode){
       await persist(); await sessStart(); start();
     } else if (mode === 'renew' || mode === 'upgrade'){
       const r = await resolveCode($('#l1').value);
-      if (mode === 'upgrade' && r.tier !== 'founder') { m.textContent = "That's not a Founder code. Tap Keep Staff access instead."; return; }
+      if (r.tier !== 'founder') { m.textContent = FG_FOUNDERS; return; } // BLD 1202: Founders only
       const keys = Object.assign({}, KEYS, {[r.tier]: r.k});
       useLevels(await openLevels(r.tier, keys));
       TIER = r.tier; CODEID = r.codeId;
@@ -1042,20 +1032,32 @@ async function fgStoriesCode(code){
 function resetDevice(){
   if (!confirm('Reset this device? This permanently erases all Field Guide notes and records stored here. If you have a backup file, you can restore it afterward.')) return;
   if (!confirm('Are you sure? This cannot be undone.')) return;
-  localStorage.removeItem(VAULT_KEY); sessClear(); try { indexedDB.deleteDatabase(DRAFT_DB); } catch(e){} DRAFT_PUT = {}; lockScreen('access', 'This device has been reset.');
+  localStorage.removeItem(VAULT_KEY); fgFounderFlag(false); sessClear(); try { indexedDB.deleteDatabase(DRAFT_DB); } catch(e){} DRAFT_PUT = {}; lockScreen('access', 'This device has been reset.');
 }
 function lock(){
   if (DATA && RUN && !RUN.demo) { DATA.draft = RUN; persist(); }
   clearInterval(runTimer); RUN = null; CS = null; PS = null; cdFullClose(); spKidClose(); spRepClose(); dkClose();
-  LIB = null; FDR = null; FLD = null; DATA = null; USERKEY = null; KEYS = {}; TIER = null; CODEID = null; UPD = null; DRAFT_PUT = {}; saveWarn(false); sessClear();
+  LIB = null; FDR = null; FLD = null; DATA = null; USERKEY = null; KEYS = {}; TIER = null; CODEID = null; UPD = null; DRAFT_PUT = {}; VT_BOX = null; saveWarn(false); sessClear();
   $('#view').innerHTML = ''; $('#runner').innerHTML = ''; $('#runner').classList.add('hide'); closeMenu();
+  ['#tabs-top', '#tabs-sub'].forEach(q => { const t = $(q); if (t) t.innerHTML = ''; }); // BLD 1202: no tab names while locked
   lockScreen('unlock');
 }
 ['pointerdown','keydown','scroll','touchstart'].forEach(ev => document.addEventListener(ev, () => lastAct = Date.now(), {passive:true}));
 setInterval(() => { if (!DATA) return; if (SESS_UNTIL && Date.now() > SESS_UNTIL) { lock(); return; } const al = +DATA.settings.autolock || 0; if (al && Date.now() - lastAct > al * 60000) lock(); }, 15000);
 
 // ---------------- app shell ----------------
+// BLD 1202 (Chris, December 16, 2026): the Field Guide is for Founders only. A Staff or Guide device opens nothing here:
+// its libraries leave memory and it sees the sign-in screen with the founders line, where a Founder code can be added.
+// Their libraries stay as files, and the records on the device stay sealed as they were.
+const FG_FOUNDERS = 'This Field Guide is for founders.';
+// A small flag on this device for The Grounded Way's profile menu (home/home.js): it shows the Field Guide row only where a
+// Founder has unlocked the Field Guide. It holds no secret. A reset, an ended code, or a Staff or Guide device clears it.
+function fgFounderFlag(on){ try { if (on) localStorage.setItem('gg-fg-founder', '1'); else localStorage.removeItem('gg-fg-founder'); } catch(e){} }
 function start(){
+  if (TIER !== 'founder'){ LIB = null; FDR = null; FLD = null; sessClear(); appEl.classList.add('hide'); ['#view', '#tabs-top', '#tabs-sub'].forEach(q => { const t = $(q); if (t) t.innerHTML = ''; }); lockScreen('founders'); return; }
+  fgFounderFlag(true);
+  // BLD 1202: Willow's When Life Changes videos come from the sealed vault, ready before Learn asks for them
+  vtLoad();
   lockEl.classList.add('hide'); appEl.classList.remove('hide');
   if (!DATA.settings.lockv2){ DATA.settings.autolock = 0; DATA.settings.lockv2 = 1; save(); }
   if (SESS_UNTIL) setTimeout(() => toast('Unlocked until ' + untilText() + '.'), 400);
@@ -2436,10 +2438,58 @@ const VT_TOOLS = [
   {title: 'Eulogy Helper', desc: 'For the one who will speak: prompts, an outline, a reading time, and tips for speaking through tears.', url: '/field-guide/vault/eulogy-helper.html'}
 ];
 function vtView(){
-  return `<div class="card"><h3>Vault Tools</h3><p class="muted">Kept here for the Grounded team, off the public site and its menus, search, and sitemap. Each opens in a new tab and keeps its words on that device, as before.</p></div>`
+  return `<div class="card"><h3>Vault Tools</h3><p class="muted">Kept here for the Grounded team, off the public site and its menus, search, and sitemap. Each opens in a new tab and keeps its words on that device, as before.</p><p class="muted" style="font-size:15px;margin-top:8px">${vtKey() ? 'Sealed: each tool opens from its sealed copy, with the key in the Founder library.' : 'The sealed copies open once the BLD 1202 Founder library update is sealed on this device.'}</p></div>`
     + secCards('founder', VT_TOOLS.map(t => ({title: t.title, desc: t.desc, n: 'Opens in a new tab', act: 'vt-open', v: t.url, accent: t.accent})));
 }
-function vtOpen(url){ if (VT_TOOLS.some(t => t.url === url)) window.open(url, '_blank', 'noopener'); }
+// BLD 1202: the vault tools are sealed. Their words live in one sealed file, /field-guide/vault/sealed.json, opened with the
+// key in the Founder library (FDR.vaultTools.key, from the BLD 1202 Founder library update). The public address of each tool
+// shows only "This is for the Grounded team." When a tool opens from here, its page (at its own address, so its paths and
+// voice work as before) asks this window for its words, and this window hands over the page it opened from the sealed file.
+// Nothing is saved: the opened words live in memory here and in that tab. Before the key arrives, a tool opens as before.
+const VT_FILE = '/field-guide/vault/sealed.json?v=c290';
+const VT_RE = /^\/field-guide\/vault\/(willow\/(?:index\.html)?|planning-a-farewell\.html|obituary-helper\.html|eulogy-helper\.html)$/;
+let VT_BOX = null, VT_WAIT = null;
+function vtKey(){ return TIER === 'founder' && FDR && FDR.vaultTools && typeof FDR.vaultTools.key === 'string' ? FDR.vaultTools.key : ''; }
+function vtLoad(){
+  const k = vtKey(); if (!k) return Promise.resolve(null);
+  if (VT_BOX && VT_BOX.k === k) return Promise.resolve(VT_BOX.p);
+  if (!VT_WAIT) VT_WAIT = fetch(VT_FILE, {cache:'no-cache'}).then(r => r.ok ? r.json() : null).then(b => tryOpen(b, k))
+    .then(p => { VT_WAIT = null; VT_BOX = p && p.files ? {k, p} : null; if (VT_BOX) vtLearn(p); return VT_BOX ? p : null; }, () => { VT_WAIT = null; return null; });
+  return VT_WAIT;
+}
+// Willow's When Life Changes videos, ready before Learn (shared/gg-learn.js) asks for them
+function vtLearn(P){ const t = P.files['/willow/guide-videos.js']; if (t && !(window.GG_LEARN_GUIDES && window.GG_LEARN_GUIDES.willow)) try { (0, eval)(t); } catch(e){} }
+// A file's words: from the sealed copy when this device holds the key, otherwise from its address.
+async function vtText(path, url){
+  const P = await vtLoad(); const t = P && P.files[path];
+  if (typeof t === 'string') return t;
+  const r = await fetch(url, {cache:'no-cache'}); if (!r.ok) throw 0; return r.text();
+}
+// The page for one address, with its own sealed scripts and styles written in, and a small helper so a link to another
+// vault tool inside it opens through this window too.
+function vtPage(P, path){
+  if (path === '/field-guide/vault/willow/') path += 'index.html';
+  let h = P.files[path]; if (typeof h !== 'string') return '';
+  const at = u => { try { return new URL(u, location.origin + path).pathname; } catch(e){ return ''; } };
+  h = h.replace(/<script([^>]*?)\ssrc="([^"]+)"([^>]*)><\/script>/g, (m, a, src, b) => { const t = P.files[at(src)]; return typeof t === 'string' ? '<script' + (a + b).replace(/\s(defer|async|onerror="[^"]*")/g, '') + '>' + t.replace(/<\/(script)/gi, '<\\/$1') + '<\/script>' : m; });
+  h = h.replace(/<link([^>]*?)>/g, (m, a) => { const hr = /\bhref="([^"]+)"/.exec(a); const t = /\brel="stylesheet"/.test(a) && hr ? P.files[at(hr[1])] : null; return typeof t === 'string' ? '<style>' + t + '</style>' : m; });
+  const help = '<script>document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a[href]"):null,o=window.opener;if(!a||!o)return;var u;try{u=new URL(a.href)}catch(x){return}if(u.origin!==location.origin||u.pathname===location.pathname)return;try{if(o.GFGVaultOpen&&o.GFGVaultOpen(u.pathname+u.search+u.hash))e.preventDefault()}catch(x){}},true);<\/script>';
+  return h.replace(/<head([^>]*)>/i, m => m + help);
+}
+function vtOpen(url){
+  let u; try { u = new URL(url, location.origin); } catch(e){ return false; }
+  if (u.origin !== location.origin || !VT_RE.test(u.pathname)) return false;
+  if (!vtKey()) { window.open(u.pathname + u.search + u.hash, '_blank', 'noopener'); return true; }
+  vtLoad(); window.open(u.pathname + u.search + u.hash, '_blank'); return true; // the opener stays, so the tool can ask for its words
+}
+window.GFGVaultOpen = vtOpen;
+window.addEventListener('message', async e => {
+  if (e.origin !== location.origin || !e.source || !e.data || e.data.gg !== 'vault-ready') return;
+  let path = ''; try { path = e.source.location.pathname; } catch(x){ return; }
+  if (!VT_RE.test(path)) return;
+  const P = await vtLoad(); const html = P ? vtPage(P, path) : '';
+  if (html) e.source.postMessage({gg:'vault-page', html}, location.origin);
+});
 // The sealed libraries still name the old public addresses (the Staff library's tools list, a deck, a share card, and the
 // celebration of life session kit). Until a library patch updates them, a tap on one of those links opens the vault copy.
 function vtHref(href){
@@ -2449,7 +2499,9 @@ function vtHref(href){
   return u.origin + (m[2] ? '/field-guide/vault/' + m[2] + '.html' : '/field-guide/vault/willow/') + u.search + u.hash;
 }
 window.GFGVaultHref = vtHref;
-document.addEventListener('click', e => { const a = e.target && e.target.closest ? e.target.closest('a[href]') : null; if (!a) return; const v = vtHref(a.getAttribute('href')); if (v) a.setAttribute('href', v); }, true);
+document.addEventListener('click', e => { const a = e.target && e.target.closest ? e.target.closest('a[href]') : null; if (!a) return; const v = vtHref(a.getAttribute('href')); if (v) a.setAttribute('href', v);
+  // BLD 1202: a link to a vault tool opens through vtOpen, so a sealed tool gets its words
+  let u; try { u = new URL(a.href, location.href); } catch(x){ return; } if (u.origin === location.origin && VT_RE.test(u.pathname) && vtOpen(u.href)) e.preventDefault(); }, true);
 
 // ---------------- FOUNDER: Story Lab (GWG BLD 724) ----------------
 // The stories Chris still needs to write, one card per guide, from the Founder library (FDR.storyLab:
@@ -8809,7 +8861,7 @@ let WC = null, WC_WAIT = null, WC_FAIL = false;
 function wlLoad(){
   if (WC || WC_WAIT) return;
   WC_FAIL = false;
-  WC_WAIT = Promise.all(['../willow/checkin.js', '../willow/faith.js?v=c116', '../willow/practices.js?v=c127'].map(u => fetch(u, {cache:'no-cache'}).then(r => { if (!r.ok) throw 0; return r.text(); })))
+  WC_WAIT = Promise.all([['/willow/checkin.js', '../willow/checkin.js'], ['/willow/faith.js', '../willow/faith.js?v=c116'], ['/willow/practices.js', '../willow/practices.js?v=c127']].map(([f, u]) => vtText(f, u))) // BLD 1202: sealed in the vault
     .then(([a, b, c]) => {
       const run = src => { const w = {}; new Function('window', src)(w); return w; };
       const C = run(a).WILLOW_CHECKIN, F = run(b).WILLOW_FAITH, P = run(c).WILLOW_PRACTICES;
@@ -10118,8 +10170,8 @@ let HD = null, HD_WAIT = null, HD_FAIL = false;
 function htLoad(){
   if (HD || HD_WAIT) return;
   HD_FAIL = false;
-  HD_WAIT = Promise.all(['../maple/guides.js?v=c289', '../aspen/guides.js?v=c288', '../oak/guides.js?v=c289', '../willow/guides.js?v=c258', '../sequoia/guides.js?v=c289', '../pine/guides.js?v=c288', '../birch/guides.js?v=c289'].map(u => fetch(u, {cache:'no-cache'}).then(r => { if (!r.ok) throw 0; return r.text(); }))
-    .concat([fetch('vault/guides-eol.js?v=c289', {cache:'no-cache'}).then(r => r.ok ? r.text() : '').catch(() => '')])) // BLD 1199: the end of life guides rest in the vault
+  HD_WAIT = Promise.all(['../maple/guides.js?v=c289', '../aspen/guides.js?v=c288', '../oak/guides.js?v=c289', '', '../sequoia/guides.js?v=c289', '../pine/guides.js?v=c288', '../birch/guides.js?v=c289'].map(u => u ? fetch(u, {cache:'no-cache'}).then(r => { if (!r.ok) throw 0; return r.text(); }) : vtText('/willow/guides.js', '../willow/guides.js?v=c258'))
+    .concat([vtText('/field-guide/vault/guides-eol.js', 'vault/guides-eol.js?v=c289').catch(() => '')])) // BLD 1199: the end of life guides rest in the vault; BLD 1202: Willow's guides and these are sealed
     .then(([a, b, c, d, e, f, g, h]) => {
       const run = src => { const w = {}; new Function('window', src)(w); return w; };
       const sp = run(a).MAPLE_GUIDES, sa = run(b).ASPEN_GUIDES, st = run(c).OAK_GUIDES;
