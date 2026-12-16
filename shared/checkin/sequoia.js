@@ -41,7 +41,7 @@
     '/shared/gg-parts.js?v=c212',
     '/shared/gg-life.js?v=c197',
     '/shared/practice-rhythm.js?v=c209',
-    '/shared/gg-guided.js?v=c212',
+    '/shared/gg-guided.js?v=c291',
     '/shared/guided/sequoia.js?v=b949'
   ];
   var PART_ORDER = ['roots', 'trunk', 'bark', 'branches', 'leaves', 'fruit'];          // sequoia/app.js:195

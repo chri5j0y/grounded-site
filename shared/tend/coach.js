@@ -16,10 +16,10 @@ let KEY = null, HK = null, AK = null, keyRaw = '';
 const cache = new Map();
 let el = null, cur = null, musicEl = null, cntEl = null;
 // BLD 991 Sound and Music: shared/gg-sound.js gives one AudioContext for the voice's counts, the music, and the cues, and a
-// bus that dips the music under Ava's lines (4 dB, 3 under her counts). Workout music plays as a playlist of its group
+// bus that dips the music under Ava's lines (4 dB, 3 under her counts). Workout music plays as a playlist of the calm set
 // (shared/tend/health.js musicFor), crossfading over 4 seconds, through a Web Audio gain (phones ignore an audio volume).
 // BLD 1020: a root address, so this file works from any folder (it lives in shared/tend/).
-const SND_JS = '/shared/gg-sound.js?v=c271';
+const SND_JS = '/shared/gg-sound.js?v=c291';
 let sndP = null;
 function needSnd(){ if (window.GGSound) return Promise.resolve(window.GGSound); if (sndP) return sndP; sndP = new Promise(ok => { const s = document.createElement('script'); s.src = SND_JS; s.onload = () => ok(window.GGSound || null); s.onerror = () => { sndP = null; ok(null); }; document.head.appendChild(s); }); return sndP; }
 const G = () => window.GGSound || null;
@@ -41,7 +41,8 @@ const SOFT = {
 // Warm-up to the main moves, a new round, the Cooldown) is the singing bowl; a timer's end is the bell.
 const SOFT_TURN = ['bell', 'kalimba', 'wood', 'low'];
 let softI = 0, softAt = 0;
-const MU_LEVEL = 0.14, MU_X = 4;
+// BLD 1205: the calm set sits about 3.4 dB lower than before (0.14), well under the voice.
+const MU_LEVEL = 0.095, MU_X = 4;
 const PL = {key: '', list: [], i: 0, k: 0, E: [], on: false, played: new Set(), x: false};
 function plEl(){
   const a = new Audio(); a.crossOrigin = 'anonymous'; a.preload = 'auto'; const e = {a, g: null};
@@ -263,7 +264,7 @@ const V = window.GGVoice = {
       plStop(0.4);
       if (musicEl && musicEl.dataset.src === src){ musicEl.play().catch(() => {}); return; }
       if (musicEl) musicEl.pause();
-      musicEl = new Audio(src); musicEl.dataset.src = src; musicEl.loop = true; musicEl.volume = 0.14; musicEl.play().catch(() => {});
+      musicEl = new Audio(src); musicEl.dataset.src = src; musicEl.loop = true; musicEl.volume = MU_LEVEL; musicEl.play().catch(() => {});
     } catch(e){}
   },
   // BLD 991: the tracks this session played (their credits show on the finish screen).

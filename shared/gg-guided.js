@@ -214,16 +214,28 @@
   }
 
   /* ---------- music: the soft Learn music under the voice ---------- */
+  // BLD 1205: one calm set for every check-in, the same seven tracks as shared/gg-learn.js (MUSIC.calm, read from there when
+  // it is on the page; this copy serves pages without it). Each tree and kind keeps the same track. Soft sits about 3.3 dB
+  // under the old Soft, so the music rests well under the voice.
   var MU = { el: null, ctx: null, gain: null, fade: 0 };
-  var MOODN = 7, LEVEL = { soft: 0.11, medium: 0.18 };
+  var MU2 = 'https://audio.growwithgrounded.com/music/v2/';
+  var CALM = [
+    { src: MU2 + 'move-world-2.mp3', credit: "\"Kalimba Relaxation Music\" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0; loudness evened" },
+    { src: MU2 + 'move-earth-1.mp3', credit: "\"Rain Sleep Meditation\" by HoliznaCC0, from Free Music Archive, CC0 1.0, with thanks" },
+    { src: '/audio/music/willow-2.mp3', credit: "\"Beautiful Piano and Cello\" by denis-pavlov-music, Pixabay" },
+    { src: MU2 + 'move-earth-5.mp3', credit: "\"Wind of the Rainforest\" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0; loudness evened" },
+    { src: MU2 + 'move-world-4.mp3', credit: "\"The Rice Fields\" by Geoff Harvey, Purple Planet Music, from Free Music Archive, licensed under Creative Commons Attribution 4.0; loudness evened" },
+    { src: MU2 + 'move-earth-4.mp3', credit: "\"Garden Music\" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0; loudness evened" },
+    { src: '/audio/music/calm-4.mp3', credit: "\"Soft Ambient Textures with Subtle Bird Chirps\" by desifreemusic, Pixabay" }
+  ];
+  var LEVEL = { soft: 0.075, medium: 0.18 };
   function musicVol() { var v = lsGet('gg-music'); return v === 'off' ? 'off' : v === 'medium' ? 'medium' : 'soft'; }
   function musicOn() { return musicVol() !== 'off'; }
-  function moodOf(o) { return o.kid || o.tree === 'maple' || o.tree === 'aspen' ? 'kids' : o.tree === 'willow' ? 'willow' : 'calm'; }
   function musicTrack(o) {
-    var mood = moodOf(o), list = window.GGLearn && GGLearn.music && GGLearn.music[mood], key = (o.tree || 'home') + '|' + (o.kind || ''), h = 0;
+    var list = window.GGLearn && GGLearn.music && GGLearn.music.calm && GGLearn.music.calm.length ? GGLearn.music.calm : CALM, key = (o.tree || 'home') + '|' + (o.kind || ''), h = 0;
     for (var i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) >>> 0;
-    if (list && list.length) { var m = list[h % list.length]; return { src: ROOT + m.src + '?v=mu2', credit: m.credit || '' }; }
-    return { src: ROOT + '/audio/music/' + mood + '-' + (1 + h % MOODN) + '.mp3?v=mu2', credit: '' };
+    var m = list[h % list.length];
+    return { src: /^https?:/.test(m.src) ? m.src : ROOT + m.src + '?v=mu2', credit: m.credit || '' };
   }
   function muVol(v) { if (MU.gain) MU.gain.gain.value = v; else if (MU.el) MU.el.volume = v; }
   function muNow() { return MU.gain ? MU.gain.gain.value : MU.el ? MU.el.volume : 0; }

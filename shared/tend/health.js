@@ -2007,44 +2007,37 @@ async function fitsRest(o, l){ const V = VO(); if (!V || !V.on()) return true; c
   const p = o.pre, need = p && p.dur != null ? p.dur + PRE_MARGIN : lineSecs(LN.set(2, 3)) + lineSecs(LN.go) + PRE_MARGIN;
   const room = (o.end - Date.now()) / 1000 - need - .4; const ok = len <= room; lg(o, {e: ok ? 'rline' : 'rskip', len: Math.round(len * 100) / 100, room: Math.round(room * 100) / 100}); return ok; }
 function motLine(o){ const m = MOT(); if (!m.length) return ''; if (o.mi == null){ const d = new Date(); o.mi = (d.getDate() * 7 + d.getMonth() * 3) % m.length; } return m[o.mi++ % m.length]; }
-// BLD 991 Sound and Music (music-plan.json): Breath and Form music matched to the session, from R2 (music/v2): lofi for
-// Strength, lofi and two softly pulsing guitar tracks for Cardio, folk for Walk, earth for Gentle, world for Yoga and Balance,
-// folk and earth for Stretch, morning music for the morning Flow (earth after noon), morning and folk for kids, lofi and folk
-// for teens, folk and morning for group sessions, classical for meditations. Each session starts on a track set by its id and
-// the date, then plays the group as a playlist (GGVoice.music crossfades).
+// BLD 991 Sound and Music, one calm set since BLD 1205 (Chris, December 16, 2026: "calm, warm, peaceful, meditative ... barely
+// notice it's there until you turn it off"): every workout, Flow, cooldown, and meditation plays the calm set, the same seven
+// tracks as the videos (shared/gg-learn.js MUSIC.calm). A Walk opens on Windswept, then the calm set. Each session starts on
+// a track set by its id and the date, then plays the set as a playlist (GGVoice.music crossfades). Music Off leaves the room
+// for a person's own music.
 const MU2 = 'https://audio.growwithgrounded.com/music/v2/';
-const muFiles = g => Array.from({length: g === 'classical' ? 15 : 7}, (x, k) => (g === 'classical' ? 'calm-classical-' : g + '-') + (k + 1) + '.mp3');
+const CALM_MU = () => [MU2 + 'move-world-2.mp3', MU2 + 'move-earth-1.mp3', asset('audio/music/willow-2.mp3'), MU2 + 'move-earth-5.mp3',
+  MU2 + 'move-world-4.mp3', MU2 + 'move-earth-4.mp3', asset('audio/music/calm-4.mp3')];
+const WALK_MU = [MU2 + 'move-folk-5.mp3'];
 function musicGroupFiles(o){
-  if (o.med) return muFiles('classical');
-  if (o.prac) return CALM_MU.slice();   // BLD 1052: every Flow plays the calm group
-  if (o.young) return KID_BANDS.includes(o.young) ? muFiles('move-morning').concat(muFiles('move-folk')) : muFiles('move-lofi').concat(muFiles('move-folk'));
-  if (/\bgroup\b/i.test(o.title || '')) return muFiles('move-folk').concat(muFiles('move-morning'));
+  if (o.med || o.prac) return CALM_MU();
   let ses = null; try { ses = sesById(o.s); } catch(e){}
-  const k = moveKind(o.s, ses, o.gentle ? 'gentle' : '');
-  if (k === 'walk') return muFiles('move-folk');
-  if (k === 'taichi') return muFiles('move-world');
-  if (k === 'gentle') return muFiles('move-earth');
-  if (k === 'cardio') return muFiles('move-lofi').concat(['move-folk-5.mp3', 'move-folk-6.mp3']);
-  return muFiles('move-lofi');
+  // An open Gentle session (shared/gentle-public.js) has no program entry, so its own title stands in.
+  if (moveKind(o.s, ses || {title: o.title || ''}, o.gentle ? 'gentle' : '') === 'walk') return WALK_MU.concat(CALM_MU());
+  return CALM_MU();
 }
-// BLD 1052 (Kayti, November 21, 2026: "Music is to fast beat for the calm down flow needs to be calm meditative not jazz"):
-// every Flow, and the cooldown of every workout, plays the calm group: five slow ambient tracks with no beat, already on R2
-// and credited in shared/gg-sources.js (chosen by measuring each track's pulse and drum energy; patches/bld1052/music.md).
-// At the first cooldown move the workout's music crossfades to it (GGVoice.music, 4 seconds).
-const CALM_MU = ['move-earth-1.mp3', 'move-earth-5.mp3', 'move-world-2.mp3', 'move-world-4.mp3', 'move-earth-7.mp3'];
-function calmMusic(o){ if (!o || o.prac || o.med || o.calm) return; o.calm = true; o.music = CALM_MU.map(f => MU2 + f); o.mstart = 0;
+// BLD 1052 (Kayti, November 21, 2026): the cooldown of every workout plays the calm set; a Walk crossfades from Windswept
+// into it at the first cooldown move (GGVoice.music, 4 seconds). Every other workout already plays it, so nothing changes.
+function calmMusic(o){ if (!o || o.prac || o.med || o.calm) return; o.calm = true; const cm = CALM_MU(); if (o.music && o.music[0] === cm[0] && o.music.length === cm.length) return; o.music = cm; o.mstart = 0;
   const V = VO(); if (V && V.musicOn && V.musicOn()) V.music(o.music, 0); }
 function musicFor(o){
-  const L = musicGroupFiles(o).map(f => MU2 + f), key = String(o.key || '') + ':' + String(o.s || o.title || '') + ':' + ymd(new Date());
+  const L = musicGroupFiles(o), walk = L[0] === WALK_MU[0], key = String(o.key || '') + ':' + String(o.s || o.title || '') + ':' + ymd(new Date());
   let h = 0; for (let i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) >>> 0;
-  return {list: L, start: h % L.length};
+  return {list: L, start: walk ? 0 : h % L.length};
 }
 // The Music line for a session: its group's tracks on the start screen (What is in it), the tracks it played on the finish screen.
 let SRCL = 0;
 function musicSrc(files){
   try { if (window.GGSources && GGSources.audio){ const h = GGSources.audio(files, {tag: 'p'}); if (h) return `<div class="hj-src">${h}</div>`; return ''; } } catch(e){}
   // the credits file loads the first time a session shows, then the screen draws again
-  if (!SRCL && typeof document !== 'undefined' && document.head && document.head.appendChild){ SRCL = 1; try { const s = document.createElement('script'); s.src = asset('shared/gg-sources.js?v=c278'); s.onload = () => rerender(true); s.onerror = () => { SRCL = 0; }; document.head.appendChild(s); } catch(e){ SRCL = 0; } }
+  if (!SRCL && typeof document !== 'undefined' && document.head && document.head.appendChild){ SRCL = 1; try { const s = document.createElement('script'); s.src = asset('shared/gg-sources.js?v=c291'); s.onload = () => rerender(true); s.onerror = () => { SRCL = 0; }; document.head.appendChild(s); } catch(e){ SRCL = 0; } }
   return '';
 }
 async function runSession(o){
@@ -2508,6 +2501,7 @@ function vStart(o, top){
     ${o.young && (YG(o.young) || {}).safety ? `<p class="hj-note" style="text-align:left">${esc(YG(o.young).safety)}</p>` : ''}
     ${o.gentle && ((GLIB() || {}).gentle || {}).safety ? `<p class="hj-note" style="text-align:left">${esc(GLIB().gentle.safety)}</p>` : ''}
     ${toggles(o)}
+    <p class="hj-note hj-munote">Calm music plays softly under the voice. Prefer your own? Tap Music Off and play yours alongside.</p>
     ${bwAsk(o) ? bwCard(o) : ''}
     ${!o.prac && o.hands !== false ? `<p class="hj-note hj-hfnote">Auto Flow: the session moves on its own, start to finish, with every set counted or timed for you. Need more time? Tap Pause anytime.</p>` : ''}
     ${resumeCard(o)}<button type="button" class="btn ${resumeOf(o) ? 'btn-line' : 'btn-gold'} hj-go" data-hja="play">${resumeOf(o) ? 'Start From the Top' : `Play ${o.med ? 'Meditation' : o.prac ? 'Flow' : 'Session'}`}</button>
@@ -5064,7 +5058,7 @@ function vLog(mode){
     ${N.length ? `<div class="tn-notes">${N.map(n => `<div class="hj-entry"><b>${nice(n.date)}</b><p>${esc(n.text).replace(/\n/g, '<br>')}</p></div>`).join('')}</div>` : ''}</div>`;
   return `<div class="tn-sec a-plate">${plate}${note}</div>`;
 }
-function voiceCard(){ return `<div class="tn-card" id="tn-voice"><div class="tn-hd">${badge('bell', 'a-move', 'med-m5')}<div><div class="tn-k a-move">Voice and Music</div><div class="tn-sub">The calm voice, the music, and the soft bell for workouts, quiet times, and the kitchen guide.</div></div></div>${toggles(null)}</div>`; }
+function voiceCard(){ return `<div class="tn-card" id="tn-voice"><div class="tn-hd">${badge('bell', 'a-move', 'med-m5')}<div><div class="tn-k a-move">Voice and Music</div><div class="tn-sub">The calm voice, the music, and the soft bell for workouts, quiet times, and the kitchen guide. Prefer your own music? Turn Music Off and play yours alongside.</div></div></div>${toggles(null)}</div>`; }
 function houseCard(){
   const h = H(), s = h.set, pub = PUB(), kids = pub ? KIDS().length : 0, a = pub ? Math.max(1, +((s.house || {}).adults) || 1) : Math.max(1, +s.household || 1);
   return `<div class="tn-card" id="tn-hh"><div class="tn-hd">${badge('people', 'p-branches')}<div><div class="tn-k p-branches">Household</div><div class="tn-sub">Recipes and the shopping list fit your table.</div></div></div>
@@ -5666,7 +5660,7 @@ const CSS = `
 .hj-tm{display:flex;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap;}.hj-tdone{color:var(--hj);font-weight:600;font-size:14px;}
 .hj-ing{columns:2 220px;padding-left:18px;margin:0;}.hj-ing li{margin:3px 0;break-inside:avoid;}
 .hj-did{display:block;margin:10px auto 0;}
-.hj-tg{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0;}.hj-tg .chip{min-height:40px;font-size:14px;}
+.hj-tg{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0;}.hj-note.hj-munote{background:none;border:0;padding:0;margin:-6px 0 14px;font-size:13px;text-align:center;color:var(--ink-soft,inherit);opacity:.85;}.hj-tg .chip{min-height:40px;font-size:14px;}
 .hj-sess{display:flex;justify-content:space-between;color:var(--ink-soft);font-size:14px;margin-top:6px;font-variant-numeric:tabular-nums;}.hj-sess span:first-child{font-weight:700;color:var(--ink);}
 .hj-fig{width:min(190px,48vw);margin:0 auto -4px;color:var(--hj);}.hj-fig svg{width:100%;height:auto;display:block;}
 .hj-ctl .btn{min-width:110px;}

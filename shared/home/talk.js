@@ -119,8 +119,8 @@
       return f ? f.t.title : 'When Life Changes';
     },
     files: function (tree) {
-      return ['/shared/gg-parts.js?v=c212', '/shared/gg-life.js?v=c197', '/shared/gg-shelf.js?v=c289', '/shared/gg-sources.js?v=c278', '/shared/gg-pdf.js?v=c278',
-        '/read.js?v=c288', '/shared/gg-learn.js?v=c289', '/' + tree + '/life.js?v=b907', SRC[tree][0], '/shared/home/kidsdata.js?v=' + V, '/shared/home/kidkit.js?v=' + V];
+      return ['/shared/gg-parts.js?v=c212', '/shared/gg-life.js?v=c197', '/shared/gg-shelf.js?v=c289', '/shared/gg-sources.js?v=c291', '/shared/gg-pdf.js?v=c278',
+        '/read.js?v=c288', '/shared/gg-learn.js?v=c291', '/' + tree + '/life.js?v=b907', SRC[tree][0], '/shared/home/kidsdata.js?v=' + V, '/shared/home/kidkit.js?v=' + V];
     },
     open: function (ctx) {
       var K = window.GGKidKit, tree = ctx.tree, id = ctx.talk, host = ctx.host;
