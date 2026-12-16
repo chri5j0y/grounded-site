@@ -2993,7 +2993,11 @@
     });
     // BLD 1075: a tree in a Grounded Account is locked with the account password on every device it signs in on
     if (oneHere()) r = r.map(function (x) { return x[0] === 'privacy' ? [x[0], x[1], x[2], 'Locked with your password, on every device you sign in on'] : x; });
+    // BLD 1202 (Chris, December 16, 2026): Field Guide, last, only on a device where a Founder unlocked the Field Guide. The
+    // Field Guide sets this small flag on a Founder unlock and clears it on a reset or when the Founder unlock is gone; it holds no secret.
+    if (fgFounder() && !isYoung(S.p)) r.push(['fieldguide', 'key', 'Field Guide', 'For founders']);
     return r; }
+  function fgFounder() { try { return localStorage.getItem('gg-fg-founder') === '1'; } catch (e) { return false; } }
   // BLD 1041: a young tree's sheet has no Membership or Numbers (and a kid's no Household), so an old address opens the sheet itself.
   function sheetFor(sub) { return S.p && ((isYoung(S.p) && (sub === 'membership' || sub === 'numbers')) || (isKid(S.p) && sub === 'household')) ? '' : sub; }
   function openSheet(sub) {
@@ -3125,6 +3129,7 @@
     if (t.hasAttribute('data-hm-me')) {
       var ms = t.getAttribute('data-hm-me');
       if (ms === 'switch') { leaveSheet(); openWho(); return; }
+      if (ms === 'fieldguide') { if (fgFounder()) location.href = '/field-guide/'; return; }   // BLD 1202
       if (ms === 'howto') { howItWorks(); return; }
       if (!ms && S.sheetDepth > 1) { S.sheetDepth--; history.back(); return; }
       S.sheetDepth = (S.sheetDepth || 0) + 1; S.sheetPushed = 1; location.hash = ms ? '#me=' + ms : '#me'; return;
