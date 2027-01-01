@@ -1005,6 +1005,12 @@ const AISLE_GROCER = ['Coffee', 'Dry Goods', 'Canned Goods', 'Rice and Pasta', '
 const AISLES = {costco: AISLE_COSTCO, grocer: AISLE_GROCER};
 const AISLE_OLD = {'Eggs, Dairy, and Milks': 'Dairy and Eggs', Proteins: 'Meat and Fish', Spices: 'Dry Goods'};
 const GG_TAG = 'Grab and Go'; // the small tag on a Grab and Go item's row
+// BLD 1232: every cinnamon on a list shows as one bold Ceylon cinnamon line with its note (shared/gg-tend-plan.js shopName), in
+// both stores, Both, and Copy for a Text; the note's sources sit under the list when the line is there.
+const shopNm = n => { const P = window.GGTendPlan; return P && P.shopName ? P.shopName(n) : String(n || ''); };
+const ceyOn = n => { const P = window.GGTendPlan; return !!(P && P.isCeylon && P.isCeylon(n)); };
+const ceyNote = () => (window.GGTendPlan || {}).CEYLON_NOTE || '';
+const CEY_SRC = ['tend-bfr-coumarin', 'tend-efsa-coumarin'];
 const AK = {
   paper: /\b(paper|towels?|toilet|tissues?|napkins?|plates|paper cups|plastic cups|foil|plastic wrap|cling wrap|wax paper|parchment|(?:trash|garbage|freezer|storage|sandwich|snack|lunch|zip\w*) bags?|ziplocs?|filters?)\b/i,
   clean: /\b(detergent|soap|dish|dishes|dishwasher|cleaners?|cleaning|wipes|sponges?|laundry|bleach|dryer sheets|scrub\w*|mop|broom|shampoo|conditioner|toothpaste|toothbrush\w*|floss|deodorant|lotion|batter(?:y|ies)|light ?bulbs?|household)\b/i,
@@ -1013,7 +1019,7 @@ const AK = {
   canned: /\b(canned|cans?|tinned|crushed tomato(?:es)?|diced tomato(?:es)?|tomato paste|tomato sauce|broth|stock|chiles|tuna|sardines|coconut milk)\b/i,
   beans: /\bbeans?\b/i, dry: /\b(dry|dried)\b/i,
   pasta: /\b(rice|pasta|quinoa|barley|couscous|noodles?|spaghetti|macaroni|penne|orzo|farro)\b/i,
-  goods: /\b(oats|oatmeal|nuts|almonds|walnuts|pecans?|pistachios|cashews|peanuts|seeds|peanut butter|almond butter|nut butter|dates|raisins|flour|yeast|baking|spices?|salt|popcorn|crackers|maple syrup|syrup|honey|oils?|vinegar|cocoa|vanilla|flaxseed|chia|tahini|tamari|soy sauce|sugar|cereal|granola|bars|snacks?|lentils)\b/i,
+  goods: /\b(oats|oatmeal|hemp|nuts|almonds|walnuts|pecans?|pistachios|cashews|peanuts|seeds|peanut butter|almond butter|nut butter|dates|raisins|flour|yeast|baking|spices?|salt|popcorn|crackers|maple syrup|syrup|honey|oils?|vinegar|cocoa|vanilla|flaxseed|chia|tahini|tamari|soy sauce|sugar|cereal|granola|bars|snacks?|lentils)\b/i,
   bread: /\b(bread|tortillas?|buns?|pitas?|bagels?|english muffins|rolls)\b/i};
 // The Pantry, split by name: Coffee, Canned Goods (cans, tomatoes, broth, any beans that are not dry), Rice and Pasta, else Dry Goods.
 function aislePantry(name, amt){ const t = String(name || ''), a = String(amt || '');
@@ -1078,8 +1084,9 @@ function vShop(){
   ${PUB() ? `<p class="hj-note">This list follows your plan for Food Week ${fwl(n)}: dinners, plus your breakfasts, lunches, and snacks. ${pubHH() > 1 ? `Amounts fit your household of ${pubHH()}.` : pubHH() ? 'Amounts fit a table of two: one meal now and one for tomorrow.' : 'Amounts fit a table of six.'}</p>` : hh && hh !== 6 ? `<p class="hj-note">Amounts are for six. For ${hh}, buy about ${Math.round(hh / 6 * 100)}% of each.</p>` : ''}
   <div class="hj-shopbar"><div class="hj-chips" style="margin:0">${(PUB() ? [] : ['costco', 'grocer', 'all']).map(s => `<button type="button" class="chip${st === s ? ' on' : ''}" aria-pressed="${st === s}" data-hja="store" data-hjv="${s}">${s === 'all' ? 'Both' : STORES[s]}</button>`).join('')}<button type="button" class="chip${S.hideDone ? ' on' : ''}" aria-pressed="${!!S.hideDone}" data-hja="hide">Hide In Cart</button></div>
     <div class="hj-tot"><span><b>${left.length}</b> of ${vis.length} left</span>${PUB() && !tot ? '' : `<span>In cart <b>$${cart.toFixed(2)}</b> of about $${tot.toFixed(2)}</span>`}</div><div class="hj-prog"><span style="width:${vis.length ? 100 * (vis.length - left.length) / vis.length : 0}%"></span></div></div>
-  ${groups.map(G => { const [s, g] = G, shown = S.hideDone ? g.filter(x => !x.done) : g; if (!shown.length) return G.store ? `<h3 class="hj-store">${esc(G.store)}</h3>` : ''; return (G.store ? `<h3 class="hj-store">${esc(G.store)}</h3>` : '') + `<h4 class="hj-sec">${esc(s)}<small>${g.filter(x => !x.done).length} left</small></h4>` + shown.map(x => `<div class="hj-it${x.done ? ' done' : ''}"><button type="button" class="hj-agck" data-hja="buy" data-hjv="${esc(x.id)}" aria-pressed="${!!x.done}" aria-label="In cart: ${esc(x.name)}">${x.done ? '&#10003;' : ''}</button><button type="button" class="hj-itt" data-hja="shoped" data-hjv="${esc(x.id)}"><b>${esc(x.name)}</b><small>${x.sec === 'Grab and Go' && !PUB() ? `<span class="hj-ggt">${esc(GG_TAG)}</span>` : ''}${esc(mmAmt(x))}${mmFor(x) ? ' · ' + esc(mmFor(x)) : ''}${(q => q ? ' · ' + esc(q.sf) + ' g sat fat' + (q.per ? ' per ' + esc(q.per) : '') : '')(nutOf(x, n))}</small></button><span class="hj-pr">${x.price ? '$' + (+x.price).toFixed(2) : ''}</span></div>` + (ed === x.id ? `<div class="hj-ed">${(q => q ? `<p class="hj-sub hj-nl">${q.per ? 'Per ' + esc(q.per) + ': ' : ''}${nLine(q)}</p>` : '')(nutOf(x, n))}<label class="hj-fld"><span>Item</span><input data-hjsh="name" value="${esc(x.name)}"></label><div class="hj-g3"><label class="hj-fld"><span>Amount</span><input data-hjsh="amt" value="${esc(x.amt)}"></label><label class="hj-fld"><span>Price</span><input data-hjsh="price" inputmode="decimal" value="${esc(x.price || '')}"></label>${PUB() ? '' : `<label class="hj-fld"><span>Store</span><select data-hjsh="store"><option value="costco"${x.store === 'costco' ? ' selected' : ''}>Costco</option><option value="grocer"${x.store === 'grocer' ? ' selected' : ''}>Your Grocer</option></select></label>`}</div>
+  ${groups.map(G => { const [s, g] = G, shown = S.hideDone ? g.filter(x => !x.done) : g; if (!shown.length) return G.store ? `<h3 class="hj-store">${esc(G.store)}</h3>` : ''; return (G.store ? `<h3 class="hj-store">${esc(G.store)}</h3>` : '') + `<h4 class="hj-sec">${esc(s)}<small>${g.filter(x => !x.done).length} left</small></h4>` + shown.map(x => `<div class="hj-it${x.done ? ' done' : ''}"><button type="button" class="hj-agck" data-hja="buy" data-hjv="${esc(x.id)}" aria-pressed="${!!x.done}" aria-label="In cart: ${esc(shopNm(x.name))}">${x.done ? '&#10003;' : ''}</button><button type="button" class="hj-itt" data-hja="shoped" data-hjv="${esc(x.id)}"><b>${esc(shopNm(x.name))}</b>${ceyOn(x.name) ? `<small class="hj-shnote">${esc(ceyNote())}</small>` : ''}<small>${x.sec === 'Grab and Go' && !PUB() ? `<span class="hj-ggt">${esc(GG_TAG)}</span>` : ''}${esc(mmAmt(x))}${mmFor(x) ? ' · ' + esc(mmFor(x)) : ''}${(q => q ? ' · ' + esc(q.sf) + ' g sat fat' + (q.per ? ' per ' + esc(q.per) : '') : '')(nutOf(x, n))}</small></button><span class="hj-pr">${x.price ? '$' + (+x.price).toFixed(2) : ''}</span></div>` + (ed === x.id ? `<div class="hj-ed">${(q => q ? `<p class="hj-sub hj-nl">${q.per ? 'Per ' + esc(q.per) + ': ' : ''}${nLine(q)}</p>` : '')(nutOf(x, n))}<label class="hj-fld"><span>Item</span><input data-hjsh="name" value="${esc(x.name)}"></label><div class="hj-g3"><label class="hj-fld"><span>Amount</span><input data-hjsh="amt" value="${esc(x.amt)}"></label><label class="hj-fld"><span>Price</span><input data-hjsh="price" inputmode="decimal" value="${esc(x.price || '')}"></label>${PUB() ? '' : `<label class="hj-fld"><span>Store</span><select data-hjsh="store"><option value="costco"${x.store === 'costco' ? ' selected' : ''}>Costco</option><option value="grocer"${x.store === 'grocer' ? ' selected' : ''}>Your Grocer</option></select></label>`}</div>
       <div class="row"><button type="button" class="btn btn-gold btn-sm" data-hja="shopsave" data-hjv="${esc(x.id)}">Save</button><button type="button" class="btn btn-line btn-sm" data-hja="shopclose">Close</button><button type="button" class="linkbtn" data-hja="shopdel" data-hjv="${esc(x.id)}">Remove</button></div></div>` : '')).join(''); }).join('')}
+  ${vis.some(x => ceyOn(x.name)) ? srcLine(CEY_SRC) : ''}
   <div class="hj-add"><input id="hj-addname" placeholder="Add an item" autocomplete="off"><button type="button" class="btn btn-gold btn-sm" data-hja="shopadd">Add</button></div>
   ${ownShopPanel(n)}
   <div class="row" style="margin-top:12px"><button type="button" class="btn btn-gold btn-sm" data-hja="shopcopy">Copy for a Text</button><button type="button" class="btn btn-line btn-sm" data-hja="shopreset">${S.sureReset ? 'Tap Again to Clear the Checks' : 'Start Over'}</button></div>
@@ -1098,7 +1105,7 @@ function shopText(n){
   const L = shopList(n), st = PUB() ? 'all' : S.store || 'costco', out = [];
   (PUB() ? [''] : [st]).forEach(s => { const g = (s ? shopVis(L.items, s) : L.items).filter(x => !x.done); if (!g.length) return; if (s && s !== 'all') out.push(STORES[s].toUpperCase());
     const secs = s ? AISLES[s === 'grocer' ? 'grocer' : 'costco'] : SECX(), sec0 = x => s ? aisleOf(x, n) : (SECX().includes(x.sec) ? x.sec : 'Other'); // BLD 945: the store's own walking order, Both in Costco order
-    secs.forEach(sec => { const r = g.filter(x => sec0(x) === sec).sort((a, b) => a.n - b.n); if (!r.length) return; out.push('', sec + ':'); r.forEach(x => out.push('[ ] ' + x.name + (mmAmt(x) ? ' (' + mmAmt(x) + ')' : ''))); }); out.push(''); });
+    secs.forEach(sec => { const r = g.filter(x => sec0(x) === sec).sort((a, b) => a.n - b.n); if (!r.length) return; out.push('', sec + ':'); r.forEach(x => out.push('[ ] ' + shopNm(x.name) + (mmAmt(x) ? ' (' + mmAmt(x) + ')' : '') + (ceyOn(x.name) ? '. ' + ceyNote() : ''))); }); out.push(''); });
   return out.join('\n').trim() || 'Everything is in the cart.';
 }
 // ---------- overlays: workout, cook, prep, meditation ----------
@@ -1185,7 +1192,7 @@ function vOv(){
       ${o.k === 'prep' && x.items947 ? piList(o, String(o.key).split(':')[1], +String(o.key).split(':')[2]) : `<ol class="hj-steps">${steps.map((s, i) => { const t = typeof s === 'string' ? {t: s} : s, on = !!dn[i], tm = +t.min || 0, running = o.run && o.ti === i;
         return `<li class="${on ? 'on' : ''}"><button type="button" class="hj-agck" data-hja="step" data-hjv="${i}" aria-pressed="${on}">${on ? '&#10003;' : i + 1}</button><div>${t.kick ? `<span class="hj-at">${esc(t.kick)}</span> ` : t.at ? `<span class="hj-at">${esc(t.at)}</span> ` : ''}${esc(t.t || '')}${amtsH(t)}
           ${tm ? `<div class="hj-tm">${running ? `<span class="hj-clock sm" data-hjclock>${clock(o.end - Date.now())}</span><button type="button" class="btn btn-line btn-sm" data-hja="tstop">Stop</button>` : tdone[i] ? `<span class="hj-tdone">Timer done</span>` : `<button type="button" class="btn btn-line btn-sm" data-hja="stime" data-hjv="${i}">Start ${tm} min Timer</button>`}</div>` : ''}</div></li>`; }).join('')}</ol>`}
-      ${x.serve ? `<p class="hj-sub"><b>Serve:</b> ${esc(x.serve)}</p>` : ''}${x.tip ? `<p class="hj-sub"><b>Tip:</b> ${esc(x.tip)}</p>` : ''}${x.kid ? `<p class="hj-sub"><b>For kids:</b> ${esc(x.kid)}</p>` : ''}${x.swaps && typeof x.swaps === 'object' ? Object.entries(x.swaps).filter(([, t]) => t).map(([k, t]) => `<p class="hj-sub"><b>Swap for ${esc((arr((PLIB() || {}).needs).find(z => z.id === k) || {}).name || k.replace(/([A-Z])/g, ' $1').toLowerCase())}:</b> ${esc(t)}</p>`).join('') : ''}${x.keeps ? `<p class="hj-sub"><b>Leftovers:</b> ${esc(x.keeps)}</p>` : ''}${PUB() && x.serves ? `<p class="hj-sub">Serves ${esc(x.serves)}.${hhNote(x.serves)}</p>` : ''}
+      ${x.serve ? `<p class="hj-sub"><b>Serve:</b> ${esc(x.serve)}</p>` : ''}${x.tip ? `<p class="hj-sub"><b>Tip:</b> ${esc(x.tip)}</p>` : ''}${x.kid ? `<p class="hj-sub"><b>For kids:</b> ${esc(x.kid)}</p>` : ''}${x.swaps && typeof x.swaps === 'object' ? Object.entries(x.swaps).filter(([, t]) => t).map(([k, t]) => `<p class="hj-sub"><b>Swap for ${esc((arr((PLIB() || {}).needs).find(z => z.id === k) || {}).name || k.replace(/([A-Z])/g, ' $1').toLowerCase())}:</b> ${esc(t)}</p>`).join('') : ''}${x.keeps ? `<p class="hj-sub"><b>Leftovers:</b> ${esc(x.keeps)}</p>` : ''}${arr(x.sources).length ? srcLine(x.sources) : ''}${PUB() && x.serves ? `<p class="hj-sub">Serves ${esc(x.serves)}.${hhNote(x.serves)}</p>` : ''}
       ${arr(x.yields).length ? `<p class="hj-sub"><b>Ready after:</b> ${arr(x.yields).map(esc).join(', ')}</p>` : ''}
       <button type="button" class="btn btn-gold hj-go" data-hja="cdone">${o.peek ? 'Ready for Tomorrow' : o.idea ? 'All Done' : o.k === 'cook' ? 'Dinner Is Done' : 'Prep Is Done'}</button>${o.k === 'cook' && !o.peek ? `<button type="button" class="btn btn-line hj-go" data-hja="plate">Share My Plate</button>` : ''}</div>`;
   }
@@ -1464,7 +1471,7 @@ function progSrc(id){ const p = PROG(); if (!p || !p.sources) return []; for (co
 function srcLine(ids){ ids = arr(ids).filter(Boolean); if (!ids.length) return '';
   try { if (window.GGSources && GGSources.line){ const h = GGSources.line(ids); if (h) return `<div class="hj-src">${h}</div>`; } } catch(e){}
   const L = arr((PLIB() || {}).sources), xs = ids.map(i => L.find(x => x && x.id === i)).filter(Boolean); if (!xs.length) return '';
-  return `<p class="hj-src">${xs.length > 1 ? 'Sources' : 'Source'}: ${xs.map(x => `<a href="${esc(x.url || '')}" target="_blank" rel="noopener">${esc(x.t || '')}</a>${x.who ? ', ' + esc(x.who) : ''}`).join('; ')}</p>`; }
+  return `<p class="hj-src">${xs.length > 1 ? 'Sources' : 'Source'}: ${xs.map(x => `${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.t || '')}</a>` : esc(x.t || '')}${x.who ? ', ' + esc(x.who) : ''}`).join('; ')}</p>`; }
 const coachSrc = () => `<p class="hj-src">Sources: ${COACH_SRC.map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.t)}</a>, ${esc(x.who)}`).join('; ')}</p>`;
 // Feel it, Easier, Harder: shown on the card and in the rest (BLD 891).
 const modsBlock = (st, only) => { const f = !only || only.includes('feel'), e = !only || only.includes('easier'), h = !only || only.includes('harder');
@@ -2037,7 +2044,7 @@ let SRCL = 0;
 function musicSrc(files){
   try { if (window.GGSources && GGSources.audio){ const h = GGSources.audio(files, {tag: 'p'}); if (h) return `<div class="hj-src">${h}</div>`; return ''; } } catch(e){}
   // the credits file loads the first time a session shows, then the screen draws again
-  if (!SRCL && typeof document !== 'undefined' && document.head && document.head.appendChild){ SRCL = 1; try { const s = document.createElement('script'); s.src = asset('shared/gg-sources.js?v=c291'); s.onload = () => rerender(true); s.onerror = () => { SRCL = 0; }; document.head.appendChild(s); } catch(e){ SRCL = 0; } }
+  if (!SRCL && typeof document !== 'undefined' && document.head && document.head.appendChild){ SRCL = 1; try { const s = document.createElement('script'); s.src = asset('shared/gg-sources.js?v=c293'); s.onload = () => rerender(true); s.onerror = () => { SRCL = 0; }; document.head.appendChild(s); } catch(e){ SRCL = 0; } }
   return '';
 }
 async function runSession(o){
@@ -3434,7 +3441,7 @@ const PARTY_MEALS = ['party', 'drink', 'sauce']; // BLD 903: Sauces and Dressing
 function partyRecs(){ if (PUB()) return []; const P = window.GGTendPublic; if (!P){ partyLoad(); return []; } return arr(P.recipes).filter(r => r && PARTY_MEALS.includes(r.meal) && arr(r.steps).length); }
 function partyLoad(){
   if (partyLoad.p || PUB() || window.GGTendPublic) return; partyLoad.p = 1;
-  try { const el = document.createElement('script'); el.src = asset('shared/tending-public.js?v=c261'); el.async = true; el.onload = () => { try { rerender(true); } catch(e){} }; document.head.appendChild(el); } catch(e){}
+  try { const el = document.createElement('script'); el.src = asset('shared/tending-public.js?v=c293'); el.async = true; el.onload = () => { try { rerender(true); } catch(e){} }; document.head.appendChild(el); } catch(e){}
 }
 function recipesShown(all){
   const m = S.rMeal || 'all', g = arr(S.rGoals), f = arr(S.rFits), q = String(S.rq || '').toLowerCase().split(/\s+/).filter(Boolean);
@@ -5620,6 +5627,7 @@ const CSS = `
 .hj-sec{font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--gold);font-size:14px;margin:16px 0 2px;display:flex;justify-content:space-between;}.hj-sec small{font-family:'Barlow',sans-serif;letter-spacing:0;text-transform:none;color:var(--ink-soft);font-weight:500;}
 .hj-pr{font-weight:600;white-space:nowrap;font-size:15px;}
 .hj-store{font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:1px;text-transform:uppercase;font-size:18px;margin:22px 0 0;padding-bottom:4px;border-bottom:2px solid var(--gold);}
+.hj-itt small.hj-shnote{color:var(--ink);font-weight:700;}
 .hj-ggt{display:inline-block;font-size:12px;line-height:1.3;padding:1px 7px;margin-right:6px;border-radius:999px;border:1px solid var(--gold);color:var(--ink-soft);}
 .hj-ed{background:var(--bg-deep);border-radius:12px;padding:10px 12px;margin:0 0 8px;}
 .hj-add{display:flex;gap:8px;margin-top:12px;}.hj-add input{flex:1;min-width:0;}
@@ -6639,15 +6647,15 @@ function mmIngs(R, N){
 // One shopping line from an ingredient line, for the Field Guide (public Tending uses GGTendPlan.shopList, the plan's own merge).
 const MM_AMT = /^((?:about\s+)?(?:\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:\.\d+)?)(?:\s*(?:to|or)\s*(?:\d+\/\d+|\d+(?:\.\d+)?))?(?:\s*\([^)]*\))?(?:\s+(?:cans?|cups?|tbsp|tsp|lbs?|pounds?|oz|ounces?|cloves?|bunch(?:es)?|heads?|packages?|bags?|jars?|cartons?|pints?|quarts?|slices?|stalks?|sprigs?|handfuls?|pinch(?:es)?|containers?|blocks?|fillets?|large|medium|small|whole|dozen)\b)?)\s+(?:of\s+)?(.+)$/i;
 const MM_SEC = [['Produce', /\b(lettuce|spinach|kale|greens|cabbage|broccoli|cauliflower|carrots?|celery|onions?|garlic|ginger|peppers?|tomato(es)?|cucumbers?|zucchini|squash|potato(es)?|mushrooms?|beans? green|green beans|asparagus|avocados?|lemons?|limes?|oranges?|apples?|bananas?|berries|grapes|pears?|cilantro|parsley|basil|dill|mint|thyme|rosemary|scallions?|herbs|fruit|vegetables|clementines?|pumpkin)\b/i],
-  ['Meat and Fish', /\b(chicken|turkey|beef|pork|salmon|cod|shrimp|fish|tuna|trout|sausage|steak)\b/i], ['Eggs, Dairy, and Milks', /\b(eggs?|milk|yogurt|cheese|butter|kefir)\b/i], ['Bread and Tortillas', /\b(bread|tortillas?|buns?|pitas?|toast)\b/i], ['Frozen', /\bfrozen\b/i]];
+  ['Meat and Fish', /\b(chicken|turkey|beef|pork|salmon|cod|shrimp|fish|tuna|trout|sausage|steak)\b/i], ['Eggs, Dairy, and Milks', /\b(eggs?|milk|yogurt|cheese|(?<!(?:almond|peanut|nut|seed|cashew|sunflower|apple) )butter|kefir)\b/i], ['Bread and Tortillas', /\b(bread|tortillas?|buns?|pitas?|toast)\b/i], ['Frozen', /\bfrozen\b/i]];
 function mmParse(line){
   const t = String(line || '').replace(/\s+/g, ' ').trim(); if (!t) return null; const m = MM_AMT.exec(t); let amt = '', name = t; if (m){ amt = m[1].trim(); name = m[2]; }
   name = name.replace(/\([^)]*\)/g, '').split(/,| for | plus /)[0].replace(/^(?:fresh|plain)\s+/i, '').trim(); if (!name || /^(water|ice|hot water|cold water)$/i.test(name)) return null;
-  const sx = PUB() ? null : MM_SEC.find(([, re]) => re.test(name)); return {name: mmCap(name), amt, sec: sx ? sx[0] : PUB() ? 'Pantry' : 'Pantry'}; }
+  const sx = PUB() ? null : MM_SEC.find(([, re]) => re.test(name)); return {name: mmCap(shopNm(name)), amt, sec: sx ? sx[0] : PUB() ? 'Pantry' : 'Pantry'}; }
 // A holiday recipe's ingredients come written as amounts and aisles, sized the way the holiday list sizes them.
 function mmHolRows(R, N){ const G = holUse(), s = R.set, f = s.scale === false ? 1 : N / (+R.m.serves || +s.serves || N);
   return arr(R.m.ingredients).filter(g => g && g.item).map(g => { const q = g.qty == null ? null : G.scale(+g.qty * f, 1, g.unit || ''); return {name: mmCap(g.item), amt: q == null ? (g.unit || '') : G.amt(q, g.unit || ''), sec: g.aisle || 'Other'}; }); }
-const mmKey = n => String(n).toLowerCase().replace(/[^a-z0-9 ]/g, '').split(/\s+/).filter(Boolean).map(w => w.length > 3 && /ies$/.test(w) ? w.slice(0, -3) + 'y' : w.length > 3 && /oes$/.test(w) ? w.slice(0, -2) : w.length > 3 && /[^s]s$/.test(w) ? w.slice(0, -1) : w).join(' ');
+const mmKey = n => String(shopNm(n)).toLowerCase().replace(/[^a-z0-9 ]/g, '').split(/\s+/).filter(Boolean).map(w => w.length > 3 && /ies$/.test(w) ? w.slice(0, -3) + 'y' : w.length > 3 && /oes$/.test(w) ? w.slice(0, -2) : w.length > 3 && /[^s]s$/.test(w) ? w.slice(0, -1) : w).join(' ');
 const MM_FR = [[0.25, '1/4'], [1 / 3, '1/3'], [0.5, '1/2'], [2 / 3, '2/3'], [0.75, '3/4']];
 const mmNum = s => { let m = /^(\d+)\s+(\d+)\/(\d+)$/.exec(s); if (m) return +m[1] + m[2] / m[3]; m = /^(\d+)\/(\d+)$/.exec(s); if (m) return m[1] / m[2]; return isFinite(+s) ? +s : null; };
 const mmFmt = n => { const w = Math.floor(n + 1e-9), f = n - w, fr = MM_FR.find(([v]) => Math.abs(f - v) < 0.04); return f < 0.04 ? String(w) : fr ? (w ? w + ' ' : '') + fr[1] : String(Math.round(n * 10) / 10); };

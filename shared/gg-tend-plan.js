@@ -239,6 +239,13 @@ function parseIng(line){
   const um = /^((?:about\s+)?\S+)\s*(.*)$/.exec(amt || ''), q = um ? toNum(um[1].replace(/^about\s+/i, '')) : null;
   return {name: name.replace(/^./, c => c.toUpperCase()), amt, q, unit: um ? um[2].toLowerCase().replace(/s$/, '') : ''};
 }
+// BLD 1232 (Chris, January 1, 2027: "update our shopping list for this new kind of cinnamon, and maybe make it like bold-faced with
+// a note to get the right cinnamon"): every cinnamon a recipe calls for (ground, a pinch, or sticks) joins one Ceylon line on the list.
+// Recipes keep their own wording; only the list line changes.
+const CEYLON_NOTE = 'Get Ceylon cinnamon. Saigon and cassia are high in coumarin, which adds up with daily use.';
+const CIN_RE = /^(?:(?:ground|ceylon|saigon|cassia|true)\s+)*cinnamon(\s+sticks?)?$/i;
+const shopName = n => { const t = String(n || '').trim(), m = CIN_RE.exec(t); return m ? (m[1] ? 'Ceylon cinnamon sticks' : 'Ceylon cinnamon') : String(n || ''); };
+const isCeylon = n => /^Ceylon cinnamon( sticks)?$/.test(shopName(n));
 const keyOf = n => String(n).toLowerCase().replace(/[^a-z0-9 ]/g, '').split(/\s+/).filter(Boolean).map(w => w.length > 3 && /ies$/.test(w) ? w.slice(0, -3) + 'y' : w.length > 3 && /oes$/.test(w) ? w.slice(0, -2) : w.length > 3 && /[^s]s$/.test(w) ? w.slice(0, -1) : w).join(' ');
 // weeks: the planWeeks weeks object (or one week's {dinners}); week: 'A' to 'D'; extras: more recipes (breakfasts, lunches, snacks) to add.
 function shopList(weeks, week, extras){
@@ -248,6 +255,7 @@ function shopList(weeks, week, extras){
     const lines = arr(r.shop).length ? arr(r.shop).map(s => ({name: s.name, amt: s.amt || '', sec: s.sec, q: null, unit: ''})) : arr(r.ingredients).map(parseIng).filter(Boolean);
     lines.forEach(x => {
       if (/^(water|ice|hot water|cold water)$/i.test(x.name)) return;
+      x = Object.assign({}, x, {name: shopName(x.name)}); // BLD 1232: one Ceylon cinnamon line
       const k = keyOf(x.name), sec = SECTIONS.includes(x.sec) ? x.sec : secOf(x.name), cur = map.get(k);
       if (!cur){ map.set(k, {name: x.name, amts: [x], sec, for: [r.name]}); return; }
       cur.amts.push(x); if (!cur.for.includes(r.name)) cur.for.push(r.name);
@@ -618,7 +626,7 @@ function ldlRange(base, levers, picks, opts){
     at: (weeks, which) => { const r = 1 - Math.exp(-Math.max(0, weeks) / 2.5), p = which === 'lo' ? lo : which === 'hi' ? hi : mid; return B * (1 - p * r); }};
 }
 
-const API = {needOk, fitsAll, tagOf: tg, runCost, allergyOk, allergyWords, planWeeks, weeksFromIds, weekStats, swapDinner, planMeals, planDay, swapMeal, shopList, parseIng, SECTIONS,
+const API = {needOk, fitsAll, tagOf: tg, runCost, allergyOk, allergyWords, planWeeks, weeksFromIds, weekStats, swapDinner, planMeals, planDay, swapMeal, shopList, parseIng, SECTIONS, shopName, isCeylon, CEYLON_NOTE,
   buildSessions, moveFam, FAM_ON, estimate, setClock, clock: null, FINISH, FINISH_SETS, SP_MOVES, finishKind, finishItems, steps, lineSecs, LN, targets, kidAims, ldlRange, DAYS, WEEKS, LEFT, REST_MAX,
   GEAR, PLACE_GEAR, gearOk, gearPlace, PHASES, phaseOfWeek, cardioSlots};
 if (typeof module === 'object' && module.exports) module.exports = API;
