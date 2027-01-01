@@ -52,10 +52,10 @@
 (function () {
   'use strict';
   if (window.GGRecipes && window.GGRecipes.mount) return; // a second copy of this file: the first one serves
-  var VER = 'c291';   // BLD 1205: the calm set in the kitchen guide   // BLD 1070: each step's own amounts beside its words, sized for the table   // BLD 1014 draft 3: the 106 Complete Cookbook paintings on their recipes   // BLD 1014b: the egg dishes back to whole eggs only   // BLD 1014: Cookbook fixes (holiday salt and sugar, Maple Cider Dijon Vinaigrette)   // BLD 1013: Recipes All in One Place (one list, the holidays inside it, a Holidays and Gatherings chip, the cuts)   // BLD 1009: Recipes Round Four (51 more, the data only; 420 in all)   // BLD 1008: Recipes Round Three (51 more, the data only)   // BLD 1007: Recipes Round Two (51 more; a jar of Basics opens at its own size; Pressure Cooker)   // BLD 1006: Sides, Breads, Desserts, and Basics; nutrition computed from USDA FoodData Central; headnotes, contains, seasons   // BLD 966: On Your Week; BLD 967: Share My Plate; BLD 970: each recipe's own painting; BLD 976: each category tile its own
+  var VER = 'c293';   // BLD 1232: tending-public.js sources; BLD 1205: the calm set in the kitchen guide   // BLD 1070: each step's own amounts beside its words, sized for the table   // BLD 1014 draft 3: the 106 Complete Cookbook paintings on their recipes   // BLD 1014b: the egg dishes back to whole eggs only   // BLD 1014: Cookbook fixes (holiday salt and sugar, Maple Cider Dijon Vinaigrette)   // BLD 1013: Recipes All in One Place (one list, the holidays inside it, a Holidays and Gatherings chip, the cuts)   // BLD 1009: Recipes Round Four (51 more, the data only; 420 in all)   // BLD 1008: Recipes Round Three (51 more, the data only)   // BLD 1007: Recipes Round Two (51 more; a jar of Basics opens at its own size; Pressure Cooker)   // BLD 1006: Sides, Breads, Desserts, and Basics; nutrition computed from USDA FoodData Central; headnotes, contains, seasons   // BLD 966: On Your Week; BLD 967: Share My Plate; BLD 970: each recipe's own painting; BLD 976: each category tile its own
   // What the page loads for Grounded Recipes, in order (recipes/index.html), with the global each one sets.
   var FILES = [
-    ['/shared/tending-public.js?v=c261', 'GGTendPublic'],
+    ['/shared/tending-public.js?v=c293', 'GGTendPublic'],
     ['/shared/tend/stage.js?v=c246', 'GGStage'],
     ['/shared/tend/coach.js?v=c291', 'GGVoice'],
     ['/shared/gg-scale.js?v=c261', 'GGScale'],
@@ -462,6 +462,12 @@
       return '<div class="card rc-pairs"><h3>Pairs With</h3><ul>' + L.map(function (x) { return '<li><a href="#' + esc(x.id) + '">' + esc(x.name) + '</a></li>'; }).join('') + '</ul></div>';
     }
     function note(title, body) { return body ? '<div class="card"><h3>' + esc(title) + '</h3><p>' + esc(body) + '</p></div>' : ''; }
+    // BLD 1232: a recipe that names research (r.sources, ids in GGTendPublic.sources) carries one quiet Sources line.
+    function srcHTML(r) {
+      var L = ((window.GGTendPublic || {}).sources) || [], xs = (r.sources || []).map(function (i) { return L.filter(function (x) { return x && x.id === i; })[0]; }).filter(Boolean);
+      if (!xs.length) return '';
+      return '<p class="rc-src" style="font-size:13px;color:var(--ink-soft,#5b5b5b);margin:12px 0 0">' + (xs.length > 1 ? 'Sources: ' : 'Source: ') + xs.map(function (x) { return (x.url ? '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.t) + '</a>' : esc(x.t)) + (x.who ? ', ' + esc(x.who) : ''); }).join('; ') + '.</p>';
+    }
 
     // BLD 899: the recipe opens on its meal's painting (a dinner by its main: fish, chili and stews, or Today's Plate).
     function bandHTML(r) {
@@ -495,7 +501,7 @@
         '<ul class="rc-ing" id="rc-ing" aria-live="polite">' + ingHTML(r) + '</ul>' + (r.contains ? '<p class="rc-contains">' + esc(containsLine(r.contains)) + '</p>' : '') + '</div>' +
         '<div class="card"><h3>Steps</h3><ol class="rc-steps" id="rc-steps" aria-live="polite">' + steps + '</ol></div></div>' +
         '<div class="rc-notes">' + note('To Serve', r.serve) + note('Tip', r.tip) + note('Make Ahead', r.makeAhead) + note('Keeps', r.keeps) + note('Freezer', r.freezer) + note('In Season', seasonText(r.season)) + note('For Kids', r.kid) + pairsHTML(r) +
-        (swaps.length ? '<div class="card"><h3>Swaps</h3>' + swaps.map(function (s) { return '<p>' + esc(s) + '</p>'; }).join('') + '</div>' : '') + '</div>' +
+        (swaps.length ? '<div class="card"><h3>Swaps</h3>' + swaps.map(function (s) { return '<p>' + esc(s) + '</p>'; }).join('') + '</div>' : '') + '</div>' + srcHTML(r) +
         '<div class="rc-plates" id="rc-plates" data-rc-plates="' + esc(r.id) + '"></div>' +
         '<div class="rc-low"><div class="card"><h3>Nutrition per Serving</h3><table class="rc-nut"><caption>' + esc(NUT_LINE) + '</caption><tbody>' +
         rows.map(function (x) { return '<tr><th scope="row">' + x[0] + '</th><td>' + x[1] + x[2] + '</td></tr>'; }).join('') + '</tbody></table></div>' +
