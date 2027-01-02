@@ -12,6 +12,8 @@
 //    today: {checks: [{id, label, sub}], week: {mon..sun: {move, food}}}}
 // A Founder's own plan rides in the Founder library as FDR.healthMine:
 //   {title, lead, food: [...], fitness: [...], start: {labs: [{date, ldl, total, hdl, trig, note}], weight, goalLdl, nextLabs}}
+//   (BLD 1235: also todayLines [{id, when, title, sub, btn, href}] for the owner's Today, ldlOff [lever ids set aside on My LDL
+//   Path], and supplements [{name, when, note, lever}], where lever 'psyllium' or 'sterols' names what a supplement carries)
 // and the second founder's as FDR.healthKayti (BLD 855, same shape, who: 'Kayti'; start.weightDate dates the starting weight;
 // yNote adds a line to the Y evening card).
 // Everything personal lives in DATA.health on this device, encrypted with the rest of the Field Guide's records and
@@ -237,6 +239,8 @@ const LDL_LV = [
   {id: 'soy', t: 'Soy Milk', sub: 'Soy protein', e: [0.02, 0.01, 0.04], src: 'Blanco Mejia S and others, Journal of Nutrition, 2019'},
   {id: 'move', t: 'Movement', sub: 'Strength and walks', e: [0.02, 0, 0.04], mv: 1, src: 'Source unknown'}
 ];
+// BLD 1235: a plan may set levers aside (FDR.healthMine.ldlOff ['soy']: Chris uses unsweetened almond milk, so no soy milk lever).
+const LDL_USE = () => { const m = MINE(), off = new Set(arr(m && m.ldlOff).map(String)); return off.size ? LDL_LV.filter(lv => !off.has(lv.id)) : LDL_LV; };
 // A per-person override (BLD 860, the lead for Chris): coming off keto with heavy cream in coffee (28 to 40 g of saturated fat a day
 // from cream alone, toward a plan of 13 to 15 g a day), the saturated fat lever is larger for that plan's owner.
 const SATFAT_BIG = {who: 'Chris', central: 0.18, low: 0.12, high: 0.28, note: 'Coming off keto, this change is often larger'};
@@ -252,7 +256,7 @@ function ldlAdh(){
   const share = on => { const kept = days.filter(d => ymd(d) !== tk || on(d) > 0); if (kept.length < 7) return {a: LDL_ASSUME, est: 1};
     return {a: kept.reduce((s, d) => s + on(d), 0) / kept.length, est: 0, n: kept.length}; };
   const out = {}, sp = supps(), hiSf = tHi(targets().sf) || 15;
-  LDL_LV.forEach(lv => {
+  LDL_USE().forEach(lv => {
     // BLD 861: Today's Plate. The saturated fat lever is the share of logged days at or under the target (today counts once it is past it).
     if (lv.id === 'satfat'){ const L = days.filter(d => { const t = totals(ymd(d)); return t.n > 0 && (ymd(d) !== tk || t.sf > hiSf); });
       out[lv.id] = L.length < 7 ? {a: LDL_ASSUME, est: 1} : {a: L.filter(d => totals(ymd(d)).sf <= hiSf).length / L.length, est: 0, n: L.length}; }
@@ -271,7 +275,7 @@ function ldlModel(){
   const s0 = startMon(), sk = ymd(s0), wk = d => (day0(d) - s0) / (7 * DAYMS);
   const base = L.filter(x => x.date <= sk).pop() || L[0], B = +base.ldl, adh = ldlAdh();
   const ramp = (lv, t) => t <= 0 ? 0 : (1 - Math.exp(-t / LDL_TAU)) * (lv.dose ? (t < 1 ? 0.25 : t < 2 ? 0.5 : 1) : 1);
-  const K = {c: 0, k: 1, b: 2}, raw = (t, k) => B * LDL_LV.reduce((p, lv) => p * (1 - ldlE(lv)[K[k]] * (k === 'b' ? 1 : adh[lv.id].a) * ramp(lv, t)), 1);
+  const K = {c: 0, k: 1, b: 2}, raw = (t, k) => B * LDL_USE().reduce((p, lv) => p * (1 - ldlE(lv)[K[k]] * (k === 'b' ? 1 : adh[lv.id].a) * ramp(lv, t)), 1);
   const tNow = Math.max(0, wk(new Date()));
   const after = L.filter(x => x.date > sk && x !== base), cal = after.length ? after[after.length - 1] : null;
   const tL = cal ? Math.max(1 / 7, wk(parseD(cal.date))) : 0, pred = cal ? raw(tL, 'c') : 0, ratio = cal ? +cal.ldl / pred : 1;
@@ -280,8 +284,8 @@ function ldlModel(){
   const med = (t, m) => t < tNow ? null : f(t, 'c') * (1 - (m == null ? LDL_MED[0] : m) * (1 - Math.exp(-(t - tNow) / LDL_TAU)));
   const cross = fn => { for (let t = 0; t <= 156; t += 0.1){ const v = fn(t); if (v != null && v <= LDL_GOAL) return t; } return null; };
   const level = f(520, 'c'), drop = B * ratio - level;
-  const lns = LDL_LV.map(lv => Math.log(1 - ldlE(lv)[0] * adh[lv.id].a)), lsum = lns.reduce((a, b) => a + b, 0) || 1;
-  const levers = LDL_LV.map((lv, i) => ({lv, a: adh[lv.id], mg: drop * lns[i] / lsum})).sort((a, b) => b.mg - a.mg);
+  const lns = LDL_USE().map(lv => Math.log(1 - ldlE(lv)[0] * adh[lv.id].a)), lsum = lns.reduce((a, b) => a + b, 0) || 1;
+  const levers = LDL_USE().map((lv, i) => ({lv, a: adh[lv.id], mg: drop * lns[i] / lsum})).sort((a, b) => b.mg - a.mg);
   const pts = L.map(x => ({x, t: x === base ? 0 : wk(parseD(x.date))})).filter(p => p.x === base || p.t > 0);
   const maxW = Math.min(104, Math.max(26, Math.ceil((tNow + 6) / 2) * 2, cal ? Math.ceil((tL + 4) / 2) * 2 : 0));
   return {B, base, s0, tNow, cal, pred, ratio, f, med, level, best: f(520, 'b'), careful: f(520, 'k'), now: f(tNow, 'c'),
@@ -343,7 +347,7 @@ function ldlPath(){
   const wkLine = (t, who) => `${who} reaches 100 near week ${Math.ceil(t)}, around ${esc(wkDate(m, t))}.`;
   const tile = (l, v, s) => `<div class="hj-lpk"><small>${esc(l)}</small><b>${v}</b>${s ? `<span>${esc(s)}</span>` : ''}</div>`;
   const maxMg = Math.max(...m.levers.map(x => x.mg), 1);
-  const srcs = LDL_LV.map(lv => `${lv.t}: ${lv.src}.`).concat(`Medicine estimate: ${LDL_MED_SRC}.`).join(' ');
+  const srcs = LDL_USE().map(lv => `${lv.t}: ${lv.src}.`).concat(`Medicine estimate: ${LDL_MED_SRC}.`).join(' ');
   return `<div class="hj-blk hj-lp">${kick('My LDL Path')}
     <div class="hj-lpks">${tile('Start', r0(m.B), short(m.base.date))}${tile('Estimate now', r0(m.now), m.tNow > 0 ? 'week ' + Math.floor(m.tNow) : 'plan start')}${tile('Food plan levels off near', r0(m.level), r0(m.best) + ' to ' + r0(m.careful))}${tile('Target', LDL_GOAL, '')}</div>
     <p class="hj-sub">${m.tC != null ? wkLine(m.tC, 'The food plan estimate') : `Food changes alone level off near ${r0(m.level)}.`} ${m.tM != null ? wkLine(m.tM, 'With a medicine, the estimate') : `With a medicine, the estimate levels off near ${r0(m.medLevel)}.`}</p>
@@ -2763,18 +2767,29 @@ function plateGroups(d){
 const plateV = () => H().set.plate === 'f' ? 'f' : 'h';
 const eatOf = k => arr((H().days[k] || {}).eat);
 // ---- My Supplements: seeded from the plan (supplements, else the add-ons), edited on this device ----
-const lever = s => /psyllium/i.test(s.name || '') ? 'psyllium' : /sterol/i.test(s.name || '') ? 'sterols' : '';
+// BLD 1235: a plan's supplement may name its lever (Chris's Supply Shot carries his psyllium); otherwise the name says it.
+const lever = s => s && /^(psyllium|sterols)$/.test(s.lever || '') ? s.lever : /psyllium/i.test(s.name || '') ? 'psyllium' : /sterol/i.test(s.name || '') ? 'sterols' : '';
 const suppId = s => 'sp:' + s.id;
 function seedSupps(){
-  const m = MINE(), mk = (name, when, note) => ({id: slug(name) + '-' + when, name, when, note: note || ''});
+  const m = MINE(), mk = (name, when, note, lv) => Object.assign({id: slug(name) + '-' + when, name, when, note: note || ''}, /^(psyllium|sterols)$/.test(lv || '') ? {lever: lv} : {});
   // BLD 926: one entry for each name at each time of day (two doses of the same one join, notes together).
-  if (m && arr(m.supplements).length) return m.supplements.filter(s => s && s.name).map(s => mk(s.name, s.when === 'evening' ? 'evening' : 'morning', s.note))
+  if (m && arr(m.supplements).length) return m.supplements.filter(s => s && s.name).map(s => mk(s.name, s.when === 'evening' ? 'evening' : 'morning', s.note, s.lever))
     .reduce((L, s) => { const o = L.find(x => x.id === s.id); if (!o) L.push(s); else if (s.note && o.note !== s.note) o.note = o.note ? o.note + '; ' + s.note : s.note; return L; }, []);
   const out = []; arr(m && m.addons).forEach(a => { const l = lever(a); if (l === 'psyllium') out.push(mk('Psyllium', 'morning', 'Before breakfast'), mk('Psyllium', 'evening', 'Before dinner'));
     if (l === 'sterols') out.push(mk('Plant sterols', 'morning', 'With breakfast'), mk('Plant sterols', 'evening', 'With dinner')); });
   return out;
 }
 function supps(){ const h = H(); return h.supps && Array.isArray(h.supps.list) ? h.supps.list : seedSupps(); }
+// BLD 1235: a plan's own Today lines, FDR.healthMine.todayLines [{id, when: 'morning' or 'evening', title, sub, btn, href}], on the
+// plan owner's device only (MINE), for example his breakfast beside his morning Supply Shot with its recipe. The button opens the
+// link (a Grounded Recipes link opens inside The Grounded Way where the host can) and checks the line off for today.
+const planLines = () => arr((MINE() || {}).todayLines).filter(x => x && x.id && x.title).map(x => ({id: String(x.id), key: 'pl:' + x.id, when: x.when === 'evening' ? 'evening' : 'morning',
+  hour: x.when === 'evening' ? 20.4 : 6.3, title: String(x.title), sub: String(x.sub || ''), btn: String(x.btn || 'Open'), href: String(x.href || '')}));
+function plGo(id){ const x = planLines().find(y => y.id === id); if (!x) return null; if (!isDone(new Date(), x.key)) markDone(x.key);
+  const p = x.href.replace(/^https:\/\/growwithgrounded\.com(?=\/)/, ''); let ok = false;
+  try { ok = !!(p && typeof C.openPage === 'function' && C.openPage(p)); } catch(e){}
+  if (!ok && /^(https:\/\/|\/)/.test(x.href)) { try { window.open(x.href, '_blank', 'noopener'); } catch(e){} }
+  rerender(true); return {done: true}; }
 // BLD 926: Today names each supplement once (case aside), even when a list holds it twice.
 const suppLine = L => { const seen = {}; return L.filter(s => { const k = String(s && s.name || '').trim().toLowerCase(); if (!k || seen[k]) return false; seen[k] = 1; return true; }).map(s => s.name).join(', ') + '.'; };
 function keepSupps(list){ H().supps = {list, u: Date.now()}; save(); }
@@ -3314,8 +3329,8 @@ function fruitCards(){
 
 // ---------- Today ----------
 const partOf = x => x.k === 'work' || x.k === 'prac' || x.k === 'mark' ? 'move' : x.k === 'med' ? 'mind' : ['cook', 'shop', 'prep', 'hol', 'menu'].includes(x.k) ? 'food' : '';
-const ACC = {work: 'a-move', prac: 'a-move', mark: 'a-move', med: 'p-bark', cook: 'a-kitchen', shop: 'a-kitchen', prep: 'a-kitchen', quiet: 'p-roots', supp: 'a-today'};
-const SCN = {work: 'work', prac: 'practice', mark: 'work', med: 'practice', cook: 'cook', shop: 'bowl', prep: 'cook', quiet: 'dawn', supp: 'night'};
+const ACC = {work: 'a-move', prac: 'a-move', mark: 'a-move', med: 'p-bark', cook: 'a-kitchen', shop: 'a-kitchen', prep: 'a-kitchen', quiet: 'p-roots', supp: 'a-today', pl: 'a-kitchen'};
+const SCN = {work: 'work', prac: 'practice', mark: 'work', med: 'practice', cook: 'cook', shop: 'bowl', prep: 'cook', quiet: 'dawn', supp: 'night', pl: 'cook'};
 function habitList(){
   const lib = FLDH() || {}, mine = MINE(), sp = supps(), lv = new Set(sp.map(lever).filter(Boolean));
   const all = (arr(lib.today && lib.today.checks).length ? lib.today.checks : PUB() ? CHECKS_P : CHECKS).concat(arr(mine && mine.checks));
@@ -3331,6 +3346,7 @@ function vTodayT(lib){
   const nowList = ag.slice();
   if (U('spirit') && !kit) nowList.push({key: 'quiet', k: 'quiet', hour: 6, kick: 'Morning', title: t.spirit.h, sub: t.spirit.invite, btn: 'Quiet Timer', done: !!c.quiet});
   ['morning', 'evening'].forEach(w => { const L = spOf(w); if (L.length) nowList.push({key: 'supp:' + w, k: 'supp', v: w, hour: w === 'morning' ? 6.2 : 20.5, kick: w === 'morning' ? 'This morning' : 'This evening', title: (w === 'morning' ? 'Morning' : 'Evening') + ' Supplements', sub: suppLine(L), btn: 'All Taken', done: allOn(L)}); });
+  if (!kit) planLines().forEach(x => nowList.push({key: x.key, k: 'pl', v: x.id, hour: x.hour, kick: x.when === 'evening' ? 'This evening' : 'This morning', title: x.title, sub: x.sub, btn: x.btn, done: isDone(d, x.key)}));   // BLD 1235
   if (!kit) ownNow(d).forEach(x => nowList.push(x));   // BLD 896: My Own Items
   nowList.sort((a, b) => a.hour - b.hour);
   const open = nowList.filter(x => !x.done), due = open.filter(x => x.hour <= hr + 0.25), cur = due.length ? due[due.length - 1] : open[0];
@@ -3340,7 +3356,7 @@ function vTodayT(lib){
   const chips = kit || plan ? (before ? `<span class="tn-chip">Starts ${esc(shortDate(s0))}</span>` : `<span class="tn-chip">${U('move') && workOn() && progOn() && progWeek(d) >= 1 ? 'Fitness: ' + esc(progLabel(d).split(' · ')[0]) : 'Week ' + n}</span>${U('food') ? `<span class="tn-chip g">${ic('leaf')}Meals: Food Week ${fwl(foodWeek(d))}</span>` : ''}`) : '';
   const hero = `<div class="tn-hero"><svg class="tn-sky" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">${outdoors(skyAt(hr), 400, 300, {flip: true})}</svg>
     <div class="in"><div class="greet">${ic(hr < 17 ? 'sunrise' : 'moon')}<span>${esc(greet)}</span></div><h2 class="day">${esc(DOWL[d.getDay()])}</h2><div class="date">${esc(MONTHS[d.getMonth()] + ' ' + d.getDate())}</div>${chips ? `<div class="chips">${chips}</div>` : ''}</div></div>`;
-  const nowBtn = x => x.k === 'quiet' ? `data-hja="quiet" data-hjv=""` : x.key === 'walk' ? `data-hja="toggle" data-hjv="walk"` : x.k === 'supp' ? `data-hja="suppall" data-hjv="${esc(x.v)}"` : `data-hja="go" data-hjv="${esc(x.key)}"`;
+  const nowBtn = x => x.k === 'quiet' ? `data-hja="quiet" data-hjv=""` : x.key === 'walk' ? `data-hja="toggle" data-hjv="walk"` : x.k === 'supp' ? `data-hja="suppall" data-hjv="${esc(x.v)}"` : x.k === 'pl' ? `data-hja="plgo" data-hjv="${esc(x.v)}"` : `data-hja="go" data-hjv="${esc(x.key)}"`;
   const nowCardT = cur ? `<div class="tn-card tn-now ${ACC[cur.k] || 'a-today'}"><div class="tn-k">Right Now · ${esc(cur.kick)}</div><div class="row"><div style="min-width:0;flex:1"><h3>${esc(cur.title)}</h3><div class="tn-sub">${esc(cur.sub || '')}</div></div><div class="art">${scene(SCN[cur.k] || 'work', cur.hour)}</div></div>
       <button type="button" class="tn-btn big pulse" ${nowBtn(cur)}>${ic(cur.k === 'quiet' ? 'clock' : cur.k === 'supp' ? 'check' : 'play')}<span>${esc(cur.btn)}</span></button>${cur.did ? `<button type="button" class="linkbtn tn-did" data-hja="toggle" data-hjv="${esc(cur.key)}">I Did It on My Own</button>` : ''}</div>`
     : `<div class="tn-card tn-now a-today"><div class="tn-k">Right Now</div><h3>Everything for today is tended.</h3><p class="tn-sub">Rest well. Tomorrow keeps growing.</p></div>`;
@@ -3352,6 +3368,8 @@ function vTodayT(lib){
     if (!mv.length && !kit){ tally('move', c.move); body.push(`<div class="tn-card tn-edge a-move"><div class="tn-hd">${badge('move', '', 'ppl-rest-day-sq')}<div><div class="tn-k">Movement</div><div class="tn-sub">A rest day on the plan. Move in a way that feels good.</div></div></div><div class="tn-list">${tck('check', 'move', c.move, 'Moved with purpose', PUB() ? 'A walk, a stretch, fresh air' : 'A walk, the dog, fresh air')}</div></div>`); } }
   if (U('food')){ const pl = vPlate('today'); if (pl){ tally('food', arr(day.eat).length); body.push(pl); }
     ag.filter(x => partOf(x) === 'food').forEach(x => body.push(cardFor(x))); }
+  if (!kit) planLines().forEach(x => { const dn = isDone(d, x.key); tally('food', dn);   // BLD 1235: the plan's own Today lines
+    body.push(planCard({cls: 'a-kitchen', done: dn, scene: 'cook', hour: x.hour, time: x.when === 'evening' ? 'This evening' : 'This morning', title: x.title, sub: x.sub, btn: x.btn, ba: 'plgo', bv: x.id, bi: 'leaf', ck: tck('toggle', x.key, dn, 'Done')})); });
   if (sp.length){ sp.forEach(s => tally('supps', c[suppId(s)]));
     const col = w => { const L = spOf(w); return L.length ? `<div><div class="tn-k">${ic(w === 'morning' ? 'sunrise' : 'moon')}${w === 'morning' ? 'Morning' : 'Evening'}</div><div class="tn-list">${L.map(s => tck('check', suppId(s), c[suppId(s)], s.name, s.note)).join('')}</div></div>` : ''; };
     body.push(`<article class="tn-card a-today" id="tn-supps"><div class="tn-hd">${badge('capsule')}<div><div class="tn-k">Supplements</div><div class="tn-sub">Morning and evening, with a full glass of water</div></div></div><div class="tn-split">${col('morning')}${col('evening')}</div></article>`); }
@@ -3441,7 +3459,7 @@ const PARTY_MEALS = ['party', 'drink', 'sauce']; // BLD 903: Sauces and Dressing
 function partyRecs(){ if (PUB()) return []; const P = window.GGTendPublic; if (!P){ partyLoad(); return []; } return arr(P.recipes).filter(r => r && PARTY_MEALS.includes(r.meal) && arr(r.steps).length); }
 function partyLoad(){
   if (partyLoad.p || PUB() || window.GGTendPublic) return; partyLoad.p = 1;
-  try { const el = document.createElement('script'); el.src = asset('shared/tending-public.js?v=c294'); el.async = true; el.onload = () => { try { rerender(true); } catch(e){} }; document.head.appendChild(el); } catch(e){}
+  try { const el = document.createElement('script'); el.src = asset('shared/tending-public.js?v=c298'); el.async = true; el.onload = () => { try { rerender(true); } catch(e){} }; document.head.appendChild(el); } catch(e){}
 }
 function recipesShown(all){
   const m = S.rMeal || 'all', g = arr(S.rGoals), f = arr(S.rFits), q = String(S.rq || '').toLowerCase().split(/\s+/).filter(Boolean);
@@ -3768,6 +3786,7 @@ function act(a, v){
     case 'qmin': { const o = S.ov; if (o && o.k === 'quiet'){ o.mins = +v || 5; o.tot = o.mins * 60000; o.left = 0; o.run = false; h.set.quietMins = o.mins; save(); } rerender(true); return; }
     case 'qstart': { const o = S.ov; if (o){ startTimer(o, (o.left && o.left < o.mins * 60000 ? o.left : o.mins * 60000) / 1000); o.tot = o.mins * 60000; } rerender(true); return; }
     case 'qdone': { const o = S.ov; checkOn('quiet'); if (o){ o.run = false; o.fin = true; } rerender(true); return; }
+    case 'plgo': plGo(String(v)); return;   // BLD 1235
     case 'suppall': { const t = today(), d = h.days[t] = h.days[t] || {checks: {}}; d.checks = d.checks || {}; supps().filter(s => (s.when === 'evening') === (v === 'evening')).forEach(s => { d.checks[suppId(s)] = true; }); d.u = Date.now(); save(); toast('Checked off. Well done.'); rerender(true); return; }
     case 'fruittable': S.fruitTable = !S.fruitTable; rerender(true); return;
     case 'check': { const t = today(), d = h.days[t] = h.days[t] || {checks: {}}; d.checks = d.checks || {}; d.checks[v] = !d.checks[v]; d.u = Date.now(); save(); rerender(true); return; }
@@ -5319,6 +5338,7 @@ function apiToday(date){
   out.forEach(x => { x.image = x.kind === 'workout' ? (x.art ? WAY(x.art) : moveArt(x.key)) : x.kind === 'practice' ? WAY(flowArtName(practiceFor(d))) : x.kind === 'meditation' ? WAY(medArtFor(d))
     : x.kind === 'prep' && /^prep:batch:/.test(x.key) ? WAY(ITEM_ART.batch) : x.kind === 'cook' && dinnerArtName(dinnerFor(d)) ? WAY(dinnerArtName(dinnerFor(d)))
     : WAY(ITEM_ART[x.kind] || 'tend-body'); });
+  planLines().forEach(x => push({key: x.key, when: x.when === 'evening' ? 'This evening' : 'This morning', hour: x.hour, title: x.title, sub: x.sub, btn: x.btn, tint: TINT.meals, done: isDone(d, x.key), kind: 'meal'}));   // BLD 1235
   ownToday(d).forEach(x => out.push(x));   // BLD 896: My Own Items
   return out.map((x, i) => [x, i]).sort((a, b) => (a[0].hour - b[0].hour) || (a[1] - b[1])).map(x => x[0]);
 }
@@ -5332,7 +5352,7 @@ function apiToggle(key){
     if (on && (/^(work|wl):/.test(key) || key === 'walk')) checkOn('move'); if (on && (key === 'prac' || key === 'med' || /^(pracid|medid):/.test(key))) checkOn('still'); save(); }
   rerender(true); return {done: !!on};
 }
-const ITEM_RE = /^(menu|own|ownedit|setup|quiet|med|prac|work|wl|pracid|medid|cook|prep|prepsec|shop|idea|head|supp|out|y|rem|walk|hol|holset|holrec|holedit)(:|$)/;
+const ITEM_RE = /^(pl|menu|own|ownedit|setup|quiet|med|prac|work|wl|pracid|medid|cook|prep|prepsec|shop|idea|head|supp|out|y|rem|walk|hol|holset|holrec|holedit)(:|$)/;
 function apiAct(key){
   key = String(key || ''); const [k, a, b] = key.split(':'); if (!H() || !FLDH()) return null;
   if (key === 'setup'){ S.setup = true; S.ck = null; S.set = null; if (PUB()) ckDraft(); if (bareOn()){ toSetup(); return {section: 'setup'}; } return want('setup'); }
@@ -5341,6 +5361,7 @@ function apiAct(key){
   // BLD 896: 'own' opens My Own Items, 'own:<id>' checks one off today, 'ownedit:<id>' opens it to edit.
   if (k === 'own'){ if (a) return apiToggle(key); S.ownF = null; S.ownEd = null; return want('own'); }
   if (k === 'ownedit'){ const x = OWN().items.find(i => i.id === a); S.ownF = x ? JSON.parse(JSON.stringify(x)) : null; S.ownEd = x ? x.id : null; return want('own'); }
+  if (k === 'pl') return plGo(a);   // BLD 1235: a plan's own Today line opens its link and checks it off
   if (k === 'supp' || k === 'out' || k === 'y' || k === 'rem' || k === 'walk') return apiToggle(key);
   if (k === 'idea' && !ideaOv(a, b)) return apiToggle(key);
   if (/^hol(set|rec|edit)?$/.test(k)){ const r = holAct(key); if (r) return r; }
