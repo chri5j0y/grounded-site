@@ -57,7 +57,7 @@
   'use strict';
   if (window.GGHome) return;
   var V = 'c223';   // shared/gg-scale.js (BLD 1070: step amounts)
-  var TEND_SRC = ['/shared/tend/moves.js?v=c272', '/shared/tend/stage.js?v=c246', '/shared/tend/coach.js?v=c291', '/shared/tend/health.js?v=c293', '/shared/gg-scale.js?v=' + V, '/shared/gg-meal-tags.js?v=c195', '/shared/gg-tend-plan.js?v=c293', '/shared/tending-public.js?v=c293', '/shared/gentle-public.js?v=c151'];
+  var TEND_SRC = ['/shared/tend/moves.js?v=c272', '/shared/tend/stage.js?v=c246', '/shared/tend/coach.js?v=c291', '/shared/tend/health.js?v=c294', '/shared/gg-scale.js?v=' + V, '/shared/gg-meal-tags.js?v=c195', '/shared/gg-tend-plan.js?v=c293', '/shared/tending-public.js?v=c294', '/shared/gentle-public.js?v=c151'];
   var WORDS_SRC = '/shared/sober-words.js?v=b916';
   var GGN_SRC = '/shared/ggn.js?v=c293';
   var MONEY_SRC = '/shared/gg-money.js?v=c121';
@@ -2891,7 +2891,7 @@
     // BLD 935 (audit M13): a teen's More to Explore keeps the everyday ones and The Grove (no Willow, no Heartwood).
     if (isYoung(S.p)) more = more.filter(function (m) { return m[0] !== '/heartwood/'; });
     // BLD 1050: Members find The Complete Grounded Cookbook here once its download opens (shared/gg-books.js COOKBOOK_ON).
-    if (member() && window.GG_BOOKS && window.GG_BOOKS.COOKBOOK_ON === true) more.push(['/cookbook', '/shared/books/complete-cookbook-cover-600.webp', 'The Complete Grounded Cookbook', 'All 400 recipes, PDF and EPUB, included with Membership']);
+    if (member() && window.GG_BOOKS && window.GG_BOOKS.COOKBOOK_ON === true) more.push(['/cookbook', '/shared/books/complete-cookbook-cover-600.webp?v=c294', 'The Complete Grounded Cookbook', 'All 401 recipes, PDF and EPUB, included with Membership']);
     if (soberDate() || homeRec().parts.indexOf('sober') >= 0) more.unshift(['/living-sober.html', PIMG + 'sober-explore-card.webp', 'Living Sober', 'Today, Ride the Wave, milestones']);
     var h = homeRec(); if (h.season && TREES[h.season] && !TREES[h.season].vault) more.unshift([TREES[h.season].href, treeArt(h.season), TREES[h.season].n, TREES[h.season].who]);
     return '<label class="hm-search"><span>Search everything</span><input type="search" id="hm-q" placeholder="Grief, salmon, sleep, a Morning Quiet" autocomplete="off" enterkeyhint="search"></label>' +
@@ -2930,7 +2930,7 @@
     void t;
   }
   /* BLD 912: Grounded Recipes runs in Home's own window (GGRecipes.mount, recipes/recipes.js), the same recipe design as /recipes/. */
-  var RECIPES_JS = '/recipes/recipes.js?v=c293';
+  var RECIPES_JS = '/recipes/recipes.js?v=c294';
   function openRecipe(id) {
     var hh = tableOf();
     mDialog('Grounded Recipes', '<p class="hm-loading">Opening Grounded Recipes…</p>');
