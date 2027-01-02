@@ -1652,6 +1652,9 @@
       if (!kidP) html += link('/home/#me=membership', 'Membership');
       if (!kidP) html += link('/home/#me=household', 'Household');
       html += link('/home/#me=settings', 'Settings');
+      // BLD 1236 (Chris, January 2, 2027: "we should have a link to the field guide"): Field Guide sits after Settings, before
+      // Sign Out, for every grown-up with a profile open (no kid or teen tree). The Field Guide's lock screen says who it is for.
+      if (!kidP && p.age !== 'pine') html += link('/field-guide/', 'Field Guide');
       if (inA) html += item('signout', 'Sign Out');
       html += '<div class="ggp-h">Your Grounded Way</div>';
       // BLD 935 (audit M6): inside The Grounded Way the menu skips Open The Grounded Way; My Growth Plan replaces the old tree app name.

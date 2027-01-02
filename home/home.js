@@ -57,7 +57,7 @@
   'use strict';
   if (window.GGHome) return;
   var V = 'c223';   // shared/gg-scale.js (BLD 1070: step amounts)
-  var TEND_SRC = ['/shared/tend/moves.js?v=c272', '/shared/tend/stage.js?v=c246', '/shared/tend/coach.js?v=c291', '/shared/tend/health.js?v=c294', '/shared/gg-scale.js?v=' + V, '/shared/gg-meal-tags.js?v=c195', '/shared/gg-tend-plan.js?v=c293', '/shared/tending-public.js?v=c294', '/shared/gentle-public.js?v=c151'];
+  var TEND_SRC = ['/shared/tend/moves.js?v=c272', '/shared/tend/stage.js?v=c246', '/shared/tend/coach.js?v=c291', '/shared/tend/health.js?v=c296', '/shared/gg-scale.js?v=' + V, '/shared/gg-meal-tags.js?v=c195', '/shared/gg-tend-plan.js?v=c293', '/shared/tending-public.js?v=c294', '/shared/gentle-public.js?v=c151'];
   var WORDS_SRC = '/shared/sober-words.js?v=b916';
   var GGN_SRC = '/shared/ggn.js?v=c293';
   var MONEY_SRC = '/shared/gg-money.js?v=c121';
@@ -2993,11 +2993,10 @@
     });
     // BLD 1075: a tree in a Grounded Account is locked with the account password on every device it signs in on
     if (oneHere()) r = r.map(function (x) { return x[0] === 'privacy' ? [x[0], x[1], x[2], 'Locked with your password, on every device you sign in on'] : x; });
-    // BLD 1202 (Chris, December 16, 2026): Field Guide, last, only on a device where a Founder unlocked the Field Guide. The
-    // Field Guide sets this small flag on a Founder unlock and clears it on a reset or when the Founder unlock is gone; it holds no secret.
-    if (fgFounder() && !isYoung(S.p)) r.push(['fieldguide', 'key', 'Field Guide', 'For founders']);
+    // BLD 1236 (Chris, January 2, 2027: "we should have a link to the field guide"): Field Guide, last, for every grown-up.
+    // It opens the Field Guide, whose lock screen says it is for the founders and takes their access code (BLD 1202).
+    if (!isYoung(S.p)) r.push(['fieldguide', 'key', 'Field Guide', 'For founders']);
     return r; }
-  function fgFounder() { try { return localStorage.getItem('gg-fg-founder') === '1'; } catch (e) { return false; } }
   // BLD 1041: a young tree's sheet has no Membership or Numbers (and a kid's no Household), so an old address opens the sheet itself.
   function sheetFor(sub) { return S.p && ((isYoung(S.p) && (sub === 'membership' || sub === 'numbers')) || (isKid(S.p) && sub === 'household')) ? '' : sub; }
   function openSheet(sub) {
@@ -3129,7 +3128,7 @@
     if (t.hasAttribute('data-hm-me')) {
       var ms = t.getAttribute('data-hm-me');
       if (ms === 'switch') { leaveSheet(); openWho(); return; }
-      if (ms === 'fieldguide') { if (fgFounder()) location.href = '/field-guide/'; return; }   // BLD 1202
+      if (ms === 'fieldguide') { location.href = '/field-guide/'; return; }   // BLD 1236: for every grown-up
       if (ms === 'howto') { howItWorks(); return; }
       if (!ms && S.sheetDepth > 1) { S.sheetDepth--; history.back(); return; }
       S.sheetDepth = (S.sheetDepth || 0) + 1; S.sheetPushed = 1; location.hash = ms ? '#me=' + ms : '#me'; return;
