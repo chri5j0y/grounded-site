@@ -704,6 +704,7 @@ body.cd-noscroll{overflow:hidden;}
 <script src="live-fg.js?v=c184"></script>
 <script src="../shared/gg-stories.js?v=c293"></script>
 <script src="vault.js?v=c278"></script>
+<script src="acupressure.js?v=c294"></script>
 <script src="offline.js?v=b798"></script>
 <script>
 // Load the code and library files fresh every time, so an upload from the Access manager is picked up right away.
@@ -1311,6 +1312,9 @@ if (window.GGHw) GGHw.init({data: () => DATA, lib: () => LIB, tier: () => TIER, 
   pendingPlain: l => pendingPlain(l), updBusy: () => !!UPD, setUpd: u => { UPD = u; render(); setTimeout(() => { const el = $('#upd-card'); if (el) el.scrollIntoView({block:'start'}); }, 60); }});
 // GWG BLD 949 hook: Membership on the Account (member-acct.js, GGMa): Members, seats, renewals, and the Member key, Founders only.
 if (window.GGMa) GGMa.init({tier: () => TIER, mKey: () => mKey(), render: () => render(), toast: m => toast(m)});
+// GWG BLD 1235 hook: Acupressure for Home and Family (acupressure.js, GGAcu), in the Founder tab on every Founder device. Its words come
+// sealed in the Founder library (FDR.acupressure); its lessons and Quick Routines play here in Learn with Ava's locked clips.
+if (window.GGAcu) GGAcu.init({fdr: () => FDR, tier: () => TIER, done: () => lnData().done, render: () => render(), open: () => { SEC.founder = 'acu'; go('founder'); }});
 if (window.GGLiveFG) GGLiveFG.init({data: () => DATA, save: () => save(), render: () => render(), toast: m => toast(m)}); // GWG BLD 1036 hook: Grounded Live
 // GWG BLD 784 hook: the Story Vault (vault.js, GGVault): Founders only, in the Founder tab. Its edits go into FDR.storyVault and
 // fdrKeep seals the Founder library into "Ready to Upload" (lib-founder.js), the way Seal It does.
@@ -2401,6 +2405,7 @@ function vFounder(){
     B ? {k: 'biz', title: 'Business Documents', desc: 'Sealed documents and Founder decks, to read, save, or print.', n: bizN + (bizN === 1 ? ' document' : ' documents')} : null,
     window.GGMa && TIER === 'founder' ? GGMa.card() : null, // GWG BLD 949 hook
     window.GGLiveFG && TIER === 'founder' ? GGLiveFG.founderCard() : null, // GWG BLD 1036 hook: Grounded Insights
+    window.GGAcu && TIER === 'founder' ? GGAcu.card() : null, // GWG BLD 1235 hook: Acupressure for Home and Family
     {k: 'pricing', title: 'Private Pricing', desc: 'Rates and pricing notes for Chris and Kayti.'},
     {k: 'guide', title: 'What Guides See', desc: 'Which guides are open to Guides, Orientation, and the welcome.'},
     FLD ? {k: 'guides', title: 'Maple, Aspen, Pine, Birch, Sequoia, and Willow', desc: 'Open each guide to Guides, and keep the reporting info current.', n: mapleDue ? 'Maple reporting info is due for a recheck' : '', hot: !!mapleDue} : null
@@ -2415,6 +2420,7 @@ function vFounder(){
   if (C2 === 'vtools') return back(vtView()); // GWG BLD 1198
   if (C2 === 'macct' && window.GGMa) return back(GGMa.view()); // GWG BLD 949 hook
   if (C2 === 'liveins' && window.GGLiveFG) return back(GGLiveFG.founderView()); // GWG BLD 1036 hook
+  if (C2 === 'acu' && window.GGAcu) return back(GGAcu.view()); // GWG BLD 1235 hook
   if (C2 === 'speak') return back(vSpeak());
   if (C2 === 'biz') return back(vBiz());
   if (C2 === 'pricing') return back(priceH);
@@ -2623,6 +2629,8 @@ function lnTracks(){
   add(typeof FLD !== 'undefined' ? FLD : null);
   if (TIER !== 'guide') add(typeof LIB !== 'undefined' ? LIB : null);
   if (TIER === 'founder') add(typeof FDR !== 'undefined' ? FDR : null);
+  // GWG BLD 1235: the acupressure course (FDR.acupressure) plays here too; Learn's own lists leave it out (acu: true), since it lives in the Founder tab.
+  if (TIER === 'founder' && window.GGAcu) GGAcu.tracks().forEach(t => { if (!out.some(x => x.id === t.id)) out.push(t); });
   out.sort((a, b) => (a.order || 0) - (b.order || 0));
   // Get Set Up (a good voice) comes first on every device, from the shared player.
   // Get Set Up (the device voice video) is retired, Chris, October 10, 2026.
@@ -2635,7 +2643,7 @@ let LN = null;
 const lnCertable = t => window.GGLearn ? GGLearn.certable(t) : (t.lessons || []).length >= 3;
 function vLearn(){
   if (window.GGLearn) GGLearn.css();
-  const tracks = lnTracks(), D = lnData();
+  const tracks = lnTracks().filter(t => !t.acu), D = lnData(); // BLD 1235: the acupressure course opens from the Founder tab
   if (V.ln){ const f = lnFind(V.ln); if (f) return vLesson(f.t, f.l); }
   if (V.lnq && lnQT()) return V.lnq.done ? vLnQuizResult() : vLnQuiz();
   if (V.wfg) return vWFG();
@@ -2684,7 +2692,7 @@ function vLesson(t, l){
   const body = reading ? `<div class="card ln-read"><div class="wfg-body">${l.read.map((p, i) => `<h3>${i + 1}. ${esc(p.h)}</h3>${(p.b || []).map(blk).join('')}`).join('')}
     <h3>${l.read.length + 1}. Sources</h3>${(window.GGSources && GGSources.lesson('', l)) || '<p class="muted">No outside sources.</p>'}</div>
     ${D_DONE(l.id) ? '' : `<div class="row" style="margin-top:12px"><button class="btn btn-gold btn-sm" data-act="ln-readdone" data-v="${esc(l.id)}">Mark as Read</button></div>`}</div>` : `<div id="ln-host"></div>`;
-  return `<div class="ggl"><div class="page-head"><button class="linkbtn" data-act="ln-home">&larr; All lessons</button><div class="eyebrow" style="margin-top:8px">${esc(t.title)}, Lesson ${esc(String(l.n || ''))}</div><h1>${esc(l.title)}</h1></div>${body}
+  return `<div class="ggl"><div class="page-head"><button class="linkbtn" data-act="${t.acu ? 'acu-back' : 'ln-home'}">&larr; ${t.acu ? 'Back to Acupressure' : 'All lessons'}</button><div class="eyebrow" style="margin-top:8px">${t.acu && t.kind === 'support' ? 'Quick Routine' : `${esc(t.title)}, Lesson ${esc(String(l.n || ''))}`}</div><h1>${esc(l.title)}</h1></div>${body}
    ${rd ? `<div class="row" style="margin-top:14px"><button class="btn btn-line btn-sm" data-act="ln-readmode" data-v="${reading ? '' : esc(l.id)}">${reading ? icon('play') + ' Watch the Video' : 'Read the Full Section'}</button></div>` : ''}</div>`;
 }
 const D_DONE = id => !!lnData().done[id];
@@ -2692,12 +2700,13 @@ function lnMount(t, l){
   const host = $('#ln-host'); if (!host) return;
   if (!window.GGLearn){ host.innerHTML = `<div class="card"><p>The lesson player didn't load. Check your connection and open this lesson again.</p></div>`; return; }
   const D = lnData();
-  const SK = fgSealed(lnLib(t)); if (SK) SK.voice = l.voice || t.voice || (t.kind === 'walkthrough' && walkLevel(t) === 'staff' ? 'jenny' : SK.voice); // the lesson's own voice, then the track's, then Brian (BLD 797)
-  LN = GGLearn.player(host, {sealed: SK, mark: {name: 'Field Guide'}, lesson: l, track: t, tracks: lnTracks(), done: D.done, at: D.at[l.id] || 0, accent: '#8B5E1A',
+  const AC = !!(window.GGAcu && GGAcu.isAcu(t)); // BLD 1235: Ava's locked clips through GGAcu.clip, and its own course as the closing's list
+  const SK = AC ? null : fgSealed(lnLib(t)); if (SK) SK.voice = l.voice || t.voice || (t.kind === 'walkthrough' && walkLevel(t) === 'staff' ? 'jenny' : SK.voice); // the lesson's own voice, then the track's, then Brian (BLD 797)
+  LN = GGLearn.player(host, {sealed: SK, clip: AC ? GGAcu.clip : undefined, mark: {name: 'Field Guide'}, lesson: l, track: t, tracks: AC ? [t] : lnTracks(), done: D.done, at: D.at[l.id] || 0, accent: '#8B5E1A',
     onAt: i => { lnData().at[l.id] = i; save(); },
     onDone: id => { const d = lnData(); if (!d.done[id]){ d.done[id] = today(); save(); certCheck(); } },
     open: id => { LN = null; go('learn', {ln: id}); },
-    home: () => { LN = null; go('learn'); },
+    home: () => { LN = null; if (AC) GGAcu.back(); else go('learn'); },
     cert: tr => lnCert(tr)});
 }
 function lnStop(){ if (LN && LN.stop) LN.stop(); LN = null; }
@@ -11464,6 +11473,8 @@ document.addEventListener('click', async e => {
   if (a && a.startsWith('sl-') && slAct(a, v)) return;
   if (a && a.startsWith('ma-') && window.GGMa && GGMa.act(a, v)) return; // GWG BLD 949 hook
   if (a && a.startsWith('lv-') && window.GGLiveFG && GGLiveFG.act(a, v)) return; // GWG BLD 1036 hook: Grounded Live
+  if (a === 'acu-back' && window.GGAcu){ lnStop(); GGAcu.back(); return; } // GWG BLD 1235 hook
+  if (a && a.startsWith('acu-') && window.GGAcu && GGAcu.act(a, v)) return; // GWG BLD 1235 hook
   if (a && a.startsWith('acc-') && await accAct(a, v)) return;
   if (a && (a.startsWith('ln-') || a.startsWith('lc-')) && lnAct(a, v, t)) return;
   if (a && a.startsWith('wfg-') && wfgAct(a, v, t)) return;
