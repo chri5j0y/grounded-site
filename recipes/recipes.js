@@ -1,6 +1,6 @@
 /* =====================================================================
    GROUNDED RECIPES (GWG BLD 875, one recipe view in BLD 877): the public Recipes page, /recipes/.
-   Reads window.GGTendPublic.recipes (shared/tending-public.js, public on purpose).
+   Reads window.GGTendPublic.recipes and pageRecipes (shared/tending-public.js, public on purpose; BLD 1234).
    A list with meal, goal, and fit chips and a search box; each recipe opens a detail view at /recipes/#<recipe id>
    (deep links work on load, Back returns to the list). BLD 877: a gold Guide Me, Step by Step button (BLD 907: named Grounded Cooking) opens a full screen
    guided mode right on this page: one step at a time in the recorded kitchen voice (shared/tend/coach.js, GGVoice, with the
@@ -52,10 +52,10 @@
 (function () {
   'use strict';
   if (window.GGRecipes && window.GGRecipes.mount) return; // a second copy of this file: the first one serves
-  var VER = 'c293';   // BLD 1232: tending-public.js sources; BLD 1205: the calm set in the kitchen guide   // BLD 1070: each step's own amounts beside its words, sized for the table   // BLD 1014 draft 3: the 106 Complete Cookbook paintings on their recipes   // BLD 1014b: the egg dishes back to whole eggs only   // BLD 1014: Cookbook fixes (holiday salt and sugar, Maple Cider Dijon Vinaigrette)   // BLD 1013: Recipes All in One Place (one list, the holidays inside it, a Holidays and Gatherings chip, the cuts)   // BLD 1009: Recipes Round Four (51 more, the data only; 420 in all)   // BLD 1008: Recipes Round Three (51 more, the data only)   // BLD 1007: Recipes Round Two (51 more; a jar of Basics opens at its own size; Pressure Cooker)   // BLD 1006: Sides, Breads, Desserts, and Basics; nutrition computed from USDA FoodData Central; headnotes, contains, seasons   // BLD 966: On Your Week; BLD 967: Share My Plate; BLD 970: each recipe's own painting; BLD 976: each category tile its own
+  var VER = 'c294';   // BLD 1234: Morning Oats on this page (pageRecipes); BLD 1232: tending-public.js sources; BLD 1205: the calm set in the kitchen guide   // BLD 1070: each step's own amounts beside its words, sized for the table   // BLD 1014 draft 3: the 106 Complete Cookbook paintings on their recipes   // BLD 1014b: the egg dishes back to whole eggs only   // BLD 1014: Cookbook fixes (holiday salt and sugar, Maple Cider Dijon Vinaigrette)   // BLD 1013: Recipes All in One Place (one list, the holidays inside it, a Holidays and Gatherings chip, the cuts)   // BLD 1009: Recipes Round Four (51 more, the data only; 420 in all)   // BLD 1008: Recipes Round Three (51 more, the data only)   // BLD 1007: Recipes Round Two (51 more; a jar of Basics opens at its own size; Pressure Cooker)   // BLD 1006: Sides, Breads, Desserts, and Basics; nutrition computed from USDA FoodData Central; headnotes, contains, seasons   // BLD 966: On Your Week; BLD 967: Share My Plate; BLD 970: each recipe's own painting; BLD 976: each category tile its own
   // What the page loads for Grounded Recipes, in order (recipes/index.html), with the global each one sets.
   var FILES = [
-    ['/shared/tending-public.js?v=c293', 'GGTendPublic'],
+    ['/shared/tending-public.js?v=c294', 'GGTendPublic'],
     ['/shared/tend/stage.js?v=c246', 'GGStage'],
     ['/shared/tend/coach.js?v=c291', 'GGVoice'],
     ['/shared/gg-scale.js?v=c261', 'GGScale'],
@@ -245,7 +245,9 @@
   function App(cfg) {
     var MNT = !!cfg.root, opts = cfg.opts || {}, root = MNT ? cfg.root : document;
     var T = window.GGTendPublic || {};
-    var ALL = (T.recipes || []).slice();
+    // BLD 1234: GGTendPublic.pageRecipes live on this page only (their clips are public; Tending and My Menu read recipes only,
+    // so a page recipe carries no Add to My Menu until it joins recipes).
+    var ALL = (T.recipes || []).concat((T.pageRecipes || []).map(function (r) { return Object.assign({}, r, { pageOnly: true }); }));
     var ek = function (x) { return window.CSS && CSS.escape ? CSS.escape(x) : x; };
     var $ = MNT ? function (id) { return root.querySelector('#' + ek(id)); } : function (id) { return document.getElementById(id); };
     var q1 = function (sel) { return root.querySelector(sel); };
@@ -494,7 +496,7 @@
         '<div class="rc-meta"><span class="rc-tag">' + esc(minsText(r.mins)) + ' total</span>' + (r.active && r.active !== r.mins ? '<span class="rc-tag">' + r.active + ' min hands on</span>' : '') +
         '<span class="rc-tag" id="rc-serves">Serves ' + (window.GGScale ? sv(r) : r.serves) + '</span>' + (r.quick ? '<span class="rc-tag">30 Minutes or Less</span>' : '') +
         (r.soup ? '<span class="rc-tag">Soups and Stews</span>' : '') + (r.equipment || []).map(function (e) { return EQUIP[e] ? '<span class="rc-tag">' + esc(EQUIP[e][0]) + '</span>' : ''; }).join('') + (r.freezer ? '<span class="rc-tag">Freezer Friendly</span>' : '') + fits + goals + '</div>' +
-        '<div class="rc-go"><button type="button" class="btn btn-primary rc-guide-btn" data-rc-guide>' + PLAY + 'Grounded Cooking</button>' + menuBtn('r:' + r.id) + shareBtn('r:' + r.id) + plateBtn(r.id) + '<span>Step by step, with a voice to guide you.</span></div><p class="rc-shnote" data-rc-shnote="' + esc('r:' + r.id) + '" role="status" hidden></p><div class="rc-mnote" data-rc-mnote="r:' + esc(r.id) + '" hidden></div>' +
+        '<div class="rc-go"><button type="button" class="btn btn-primary rc-guide-btn" data-rc-guide>' + PLAY + 'Grounded Cooking</button>' + (r.pageOnly ? '' : menuBtn('r:' + r.id)) + shareBtn('r:' + r.id) + plateBtn(r.id) + '<span>Step by step, with a voice to guide you.</span></div><p class="rc-shnote" data-rc-shnote="' + esc('r:' + r.id) + '" role="status" hidden></p><div class="rc-mnote" data-rc-mnote="r:' + esc(r.id) + '" hidden></div>' +
         '<div class="rc-cols"><div class="card"><h3>Ingredients</h3>' +
         (window.GGScale ? '<div class="rc-size"><div class="rc-row" role="group" aria-labelledby="rc-l-size"><span class="rc-lab" id="rc-l-size">Serves</span>' + sizeChips(sv(r)) + '</div>' +
           '<p class="rc-size-note">' + (isBatch(r) ? (r.meal === 'drink' ? 'A full pitcher.' : r.meal === 'bread' ? 'A full batch.' : 'A full jar.') + ' Choose a smaller batch any time; the steps fit every size.' : (r.steps || []).some(function (x) { return x && x.uses; }) ? 'Amounts scale to your table, in the list and beside each step.' : 'Amounts scale to your table. The steps fit every size.') + '</p></div>' : '') +
@@ -665,7 +667,7 @@
     function plateOf(id) { var r = byId(id); return r ? { id: r.id, name: r.name, url: '/recipes/r/' + r.id + '.html' } : null; }
     function fillPlates(r) { var el = $('rc-plates'); if (!el || !r) return; platesLoad().then(function (ok) { if (ok && el.isConnected) GGPlates.section(el, plateOf(r.id)); }); }
     function shareBtn(ref) { return '<button type="button" class="btn btn-secondary rc-share-btn" data-rc-share="' + esc(ref) + '">' + SHARE_ICON + 'Share</button>'; }
-    var PUB = {}; ((window.GGTendPublic || {}).recipes || []).forEach(function (r) { if (r && r.id && !r.member) PUB[r.id] = 1; });
+    var PUB = {}; ((window.GGTendPublic || {}).recipes || []).concat((window.GGTendPublic || {}).pageRecipes || []).forEach(function (r) { if (r && r.id && !r.member) PUB[r.id] = 1; });
     // BLD 934: two Sober Drinks are Sparklers; their share pages use the new names (patches/bld917/gen-recipe-pages.py FILE_NAME).
     var FILE_NAME = { 'dr-apple-ginger-spritz': 'dr-apple-ginger-sparkler', 'dr-cranberry-rosemary-spritz': 'dr-cranberry-rosemary-sparkler' };
     var OPENPUB = !!(window.GGTendPublic && window.GGTendPublic.public !== false && !window.GGTendPublic.member);
